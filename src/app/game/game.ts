@@ -6,7 +6,7 @@
  */
 import { Battle } from '../../sim/combat/battle';
 import type { BattleResult, UnitSpec } from '../../sim/combat/types';
-import { findEmployee, workforceCapOf, type Company } from '../../sim/company/company';
+import { findEmployee, setFormation, workforceCapOf, type Company } from '../../sim/company/company';
 import { GEAR } from '../../sim/company/content';
 import { dismiss } from '../../sim/company/discipline';
 import { salaryOf, type Employee } from '../../sim/company/employee';
@@ -28,6 +28,9 @@ import {
 } from './fmt';
 import { corporate, dashboard, inventory, personnel } from './panels';
 import { saves } from './store';
+import { applySettings, loadSettings, saveSettings, type Settings } from './settings';
+import { SoundBoard, sfxForEvent } from './sfx';
+import { defeatExplanation, hintFor } from './hints';
 import eventSeeds from '../../../content/seeds/events.json';
 
 type Tab = 'floor' | 'personnel' | 'inventory' | 'corporate' | 'log';
@@ -48,9 +51,15 @@ export class Game {
   private last = 0;
   private raf = 0;
   private hasSave = false;
-  private readonly opts: RenderOptions = { showAllNumbers: false, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  private settings: Settings = loadSettings();
+  private settingsOpen = false;
+  private readonly sfx = new SoundBoard(() => this.settings);
+  private get opts(): RenderOptions {
+    return { showAllNumbers: this.settings.showAllNumbers, reducedMotion: this.settings.reducedMotion };
+  }
 
   constructor(private readonly root: HTMLElement, private readonly openLab: () => void) {
+    applySettings(this.settings);
     root.addEventListener('click', (e) => this.onClick(e));
     root.addEventListener('change', (e) => this.onChange(e));
     window.addEventListener('keydown', (e) => this.onKey(e));
@@ -102,6 +111,19 @@ export class Game {
 
   private onChange(e: Event): void {
     const t = e.target as HTMLSelectElement;
+    const setting = (t as HTMLElement).dataset.setting as keyof Settings | undefined;
+    if (setting) {
+      const input = t as unknown as HTMLInputElement;
+      const v = input.type === 'checkbox' ? input.checked : input.type === 'range' ? Number(input.value) : Number(input.value);
+      this.updateSettings({ [setting]: v } as Partial<Settings>);
+      if (setting === 'sfxVolume' || setting === 'masterVolume') this.sfx.play('hit');
+      return;
+    }
+    if (t.dataset.formation && this.run) {
+      const id = t.dataset.formation;
+      const row = t.value === 'auto' ? null : (t.value as 'front' | 'mid' | 'back');
+      return this.apply(R.withCompany(this.run, (c) => setFormation(c, id, row)), 'Formation updated.');
+    }
     if (t.dataset.equip && t.value && this.run) {
       const inst = t.dataset.equip;
       const pv = previewEquip(this.run.company, inst, t.value);
@@ -117,7 +139,15 @@ export class Game {
     const act = btn.dataset.act!;
     const arg = btn.dataset.arg ?? '';
     const run = this.run;
+    this.sfx.unlock();
+    if (act !== 'speed') this.sfx.play('click');
     switch (act) {
+      case 'settings': this.settingsOpen = true; return this.render();
+      case 'settings-close': this.settingsOpen = false; return this.render();
+      case 'hints-reset': this.updateSettings({ hintsSeen: [], hints: true }); return this.flash('Janet will show her tips again.');
+      case 'hint-ok': return this.updateSettings({ hintsSeen: [...this.settings.hintsSeen, arg] });
+      case 'hint-off': return this.updateSettings({ hints: false });
+      case 'sound-test': return this.sfx.play('payday');
       // menu & setup
       case 'menu': return this.toMenu();
       case 'continue': return void this.continueRun();
@@ -143,12 +173,12 @@ export class Game {
       case 'choose-event': return this.apply(R.chooseEvent(run, arg));
       case 'hire-event': return this.apply(R.hireEventCandidate(run));
       case 'leave': this.tab = 'floor'; return this.apply(R.leaveActivity(run));
-      case 'buy': return this.company((c) => buy(c, Number(arg)), 'Purchased.');
+      case 'buy': this.sfx.play('buy'); return this.company((c) => buy(c, Number(arg)), 'Purchased.');
       case 'reroll-shop': return this.company((c) => reroll(c), 'Shelves restocked.');
       case 'hire-agency': return this.company((c) => hireFromAgency(c, arg), 'Hired!');
       case 'elite-yes': return this.apply(R.answerEliteOffer(run, true));
       case 'elite-no': return this.apply(R.answerEliteOffer(run, false));
-      case 'payday': return this.apply(R.settlePayday(run));
+      case 'payday': this.sfx.play('payday'); return this.apply(R.settlePayday(run));
       case 'em-sell': return this.apply(R.emergencySellItem(run, arg));
       case 'em-giveup': if (confirm('Declare bankruptcy? The run ends.')) this.apply(R.tryResolveEmergency(run, true)); return;
       case 'em-retry': return this.apply(R.tryResolveEmergency(run));
@@ -156,7 +186,7 @@ export class Game {
       case 'unequip': return this.company((c) => unequip(c, arg), 'Unequipped.');
       case 'sell': return this.company((c) => sell(c, arg), 'Sold.');
       case 'upgrade': return this.company((c) => upgrade(c, arg, 'maintenance'), 'Upgraded!');
-      case 'level': { const [id, offer, i] = arg.split('|'); return this.company((c) => resolveLevelOffer(c, id!, offer!, Number(i))); }
+      case 'level': { const [id, offer, i] = arg.split('|'); this.sfx.play('levelup'); return this.company((c) => resolveLevelOffer(c, id!, offer!, Number(i))); }
       case 'promote': return this.company((c) => promote(c, arg), 'Promoted! Their salary went up.');
       case 'startMastery': return this.company((c) => startMastery(c, arg));
       case 'mastery': { const [id, ch] = arg.split('|'); return this.company((c) => resolveMastery(c, id!, ch!)); }
@@ -239,9 +269,15 @@ export class Game {
         this.acc += dt * this.speed;
         while (this.acc >= 10 && this.battle.step()) {
           this.acc -= 10;
-          this.renderer.ingest(this.battle, this.battle.drainEvents(), now, this.opts);
+          const evs = this.battle.drainEvents();
+          this.renderer.ingest(this.battle, evs, now, this.opts);
+          this.playBattleSounds(evs);
         }
-        if (this.battle.done) this.renderer.ingest(this.battle, this.battle.drainEvents(), now, this.opts);
+        if (this.battle.done) {
+          const evs = this.battle.drainEvents();
+          this.renderer.ingest(this.battle, evs, now, this.opts);
+          this.playBattleSounds(evs);
+        }
       }
       this.renderer.draw(this.battle, this.opts);
       const done = this.root.querySelector<HTMLButtonElement>('#battle-done');
@@ -253,6 +289,35 @@ export class Game {
       this.raf = requestAnimationFrame(frame);
     };
     this.raf = requestAnimationFrame(frame);
+  }
+
+  private playBattleSounds(evs: ReturnType<Battle['drainEvents']>): void {
+    for (const e of evs) {
+      const k = sfxForEvent(e as never, e.type === 'ko' && e.unit.startsWith('player:'));
+      if (k) this.sfx.play(k);
+    }
+  }
+
+  private updateSettings(patch: Partial<Settings>): void {
+    this.settings = { ...this.settings, ...patch };
+    saveSettings(this.settings);
+    applySettings(this.settings);
+    if (this.battle) {
+      // Never rebuild the arena mid-fight; just dismiss the overlay.
+      this.root.querySelectorAll('.janet, .settings-dlg').forEach((el) => el.remove());
+      return;
+    }
+    this.render();
+  }
+
+  /** Settings dialog + Janet's tip card, layered over whichever screen is showing. */
+  private overlays(screen: 'setup' | 'game' | 'battle'): string {
+    if (this.settingsOpen) return settingsDialog(this.settings);
+    if (!this.settings.hints) return '';
+    const h = hintFor(this.run, screen, this.settings.hintsSeen);
+    if (!h) return '';
+    return `<aside class="janet" role="dialog" aria-label="Tip from Janet"><div class="janet-face" aria-hidden="true">👩‍💼</div><div><div class="janet-h">Janet: ${esc(h.title)}</div><p>${esc(h.text)}</p>
+      <button class="primary" data-act="hint-ok" data-arg="${h.id}">Got it</button> <button data-act="hint-off">Skip all tips</button></div></aside>`;
   }
 
   private setSpeed(s: number): void {
@@ -293,7 +358,7 @@ export class Game {
       this.tab === 'personnel' ? personnel(run, manage) : this.tab === 'inventory' ? inventory(run, manage) : this.tab === 'corporate' ? corporate(run, manage) : this.tab === 'log' ? logView(run) : this.floorScreen(run);
     this.root.innerHTML = `
     <div class="win game">
-      <div class="titlebar">Incorporated.exe — ${esc(run.company.name)} <span class="tag-dim">internal build M4 · placeholder art</span><button class="tb-btn" data-act="menu" type="button">☰ Menu</button></div>
+      <div class="titlebar">Incorporated.exe — ${esc(run.company.name)} <span class="tag-dim">internal build M6 · placeholder art</span><button class="tb-btn" data-act="menu" type="button">☰ Menu</button><button class="tb-btn" data-act="settings" type="button" aria-label="Settings">⚙</button></div>
       <div class="game-body">
         ${dashboard(run)}
         <section class="main">
@@ -302,7 +367,7 @@ export class Game {
         </section>
       </div>
       <div id="toast" class="toast" role="status" aria-live="polite">${esc(this.toast)}</div>
-    </div>`;
+    </div>${this.overlays('game')}`;
     this.toast = '';
   }
 
@@ -316,12 +381,13 @@ export class Game {
         <div class="menu-buttons">
           ${this.hasSave ? '<button class="primary" data-act="continue">▶ Continue run</button>' : ''}
           <button class="${this.hasSave ? '' : 'primary'}" data-act="new">＋ New run</button>
-          <button data-act="lab">⚙ Combat Lab (internal)</button>
+          <button data-act="settings">⚙ Settings</button>
+          <button data-act="lab">🧪 Combat Lab (internal)</button>
         </div>
-        <p class="dim small">Internal build (M4): placeholder stick figures and copy. Your run saves automatically on this device.</p>
+        <p class="dim small">Internal build (M6): placeholder stick figures and copy. Works offline once loaded. Your run saves automatically on this device.</p>
       </div>
       <div id="toast" class="toast" role="status">${esc(this.toast)}</div>
-    </div>`;
+    </div>${this.settingsOpen ? settingsDialog(this.settings) : ''}`;
   }
 
   private renderSetup(): void {
@@ -330,7 +396,7 @@ export class Game {
     const emp = (e: Employee) => `<li><strong>${esc(e.name)}</strong>${e.uniqueId ? ' ★' : ''} — ${deptName(e.department)}, ${persName(e.personality)} <span class="dim">${money(salaryOf(e))}/act</span><div class="traits">${e.traits.map((t) => `<span class="trait ${traitPolarity(t)}">${esc(traitName(t))}</span>`).join('')}</div></li>`;
     this.root.innerHTML = `
     <div class="win setup">
-      <div class="titlebar">New Company Registration Form <button class="tb-btn" data-act="menu" type="button">✕</button></div>
+      <div class="titlebar">New Company Registration Form <button class="tb-btn" data-act="menu" type="button">✕</button><button class="tb-btn" data-act="settings" type="button" aria-label="Settings">⚙</button></div>
       <div class="setup-body">
         <fieldset><legend>1. Company</legend>
           <label>Name <input id="setup-name" maxlength="28" value="${esc(s.name)}"></label>
@@ -345,7 +411,7 @@ export class Game {
         </fieldset>
         <div class="setup-go"><button class="primary" data-act="begin">Incorporate! ▸</button></div>
       </div>
-    </div>`;
+    </div>${this.settingsOpen ? settingsDialog(this.settings) : this.overlays('setup')}`;
   }
 
   private renderBattle(): void {
@@ -364,7 +430,7 @@ export class Game {
         <button id="battle-done" class="primary" data-act="commit-battle" hidden>Continue ▸</button>
       </div>
       <canvas id="arena" aria-label="Battle arena"></canvas>
-    </div>`;
+    </div>${this.overlays('battle')}`;
   }
 
   // ------------------------------------------------------------------ floor screens
@@ -408,11 +474,11 @@ export class Game {
           ${threats.length ? `<div class="threats"><strong>Known threats</strong><ul>${threats.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${(b.repeat ?? 0) > 0 ? '<div class="warn-t small">Rematch: tougher, with an extra trick.</div>' : ''}</div>` : ''}
           ${kind !== 'standard' ? '<p class="warn-t">Losing this fight ends the run.</p>' : ''}
           <div class="versus">
-            <div><h3>Your team</h3>${rosterList(c.employees.map((e) => ({ name: e.name, dept: e.department, level: e.level, rank: e.rank, hp: e.hpBp, weapon: e.slots.weapon ? gearName(c.gear.find((g) => g.instanceId === e.slots.weapon)!.defId) : 'Unarmed' })))}</div>
+            <div><h3>Your team <span class="dim small">(formation)</span></h3>${formationList(c)}</div>
             <div class="vs">VS</div>
             <div><h3>Opponents</h3>${rosterList(enemy.map((u) => ({ name: u.name, dept: u.department, level: u.level, rank: u.rank, hp: 10000, weapon: u.weaponId ? gearName(u.weaponId) : 'Unarmed' })))}</div>
           </div>
-          <p class="dim small">Formation is automatic. Combat is fully automatic and deterministic; speed and instant resolution never change the result.</p>
+          <p class="dim small">Rows are chosen automatically unless you set one (your choice is kept for later fights). Combat is fully automatic and deterministic; speed and instant resolution never change the result.</p>
           ${run.phase === 'encounter' ? '<button class="primary big" data-act="start-battle">Start meeting ▸</button>' : `<p>Win for a premium reward choice. You can decline safely.</p><button class="primary" data-act="elite-yes">Accept the challenge</button> <button data-act="elite-no">Decline</button>`}
         </div>`;
       }
@@ -520,15 +586,52 @@ function reportView(run: RunState): string {
 function logView(run: RunState): string {
   return `<div class="log">${[...run.log].reverse().map((l) => `<div><span class="dim">F${l.floor}</span> ${esc(l.text)}</div>`).join('') || '<p class="dim">Nothing yet.</p>'}</div>`;
 }
+function formationList(c: Company): string {
+  return `<ul class="roster">${c.employees
+    .map((e) => {
+      const row = c.formation?.[e.id] ?? 'auto';
+      const weapon = e.slots.weapon ? gearName(c.gear.find((g) => g.instanceId === e.slots.weapon)!.defId) : 'Unarmed';
+      return `<li><strong>${esc(e.name)}</strong> <span class="dim">${deptName(e.department)} · Lv ${e.level} ${rankName(e.rank)}</span>
+      <select class="row-sel" data-formation="${e.id}" aria-label="Formation row for ${esc(e.name)}">${(['auto', 'front', 'mid', 'back'] as const).map((r) => `<option value="${r}" ${r === row ? 'selected' : ''}>${r === 'auto' ? 'Auto' : r[0]!.toUpperCase() + r.slice(1)}</option>`).join('')}</select>
+      <br><span class="small">${esc(weapon)} · HP ${pct(e.hpBp)}</span></li>`;
+    })
+    .join('')}</ul>`;
+}
+
+function settingsDialog(s: Settings): string {
+  const chk = (k: keyof Settings, label: string) => `<label class="set-row"><input type="checkbox" data-setting="${k}" ${s[k] ? 'checked' : ''}> ${label}</label>`;
+  const rng = (k: 'masterVolume' | 'sfxVolume', label: string) => `<label class="set-row">${label} <input type="range" min="0" max="100" step="5" value="${s[k]}" data-setting="${k}"> <span class="dim">${s[k]}%</span></label>`;
+  return `<div class="settings-dlg" role="dialog" aria-modal="true" aria-label="Settings"><div class="win">
+    <div class="titlebar">Settings <button class="tb-btn" data-act="settings-close" type="button">✕</button></div>
+    <div class="set-body">
+      <fieldset><legend>Display</legend>
+        <label class="set-row">Text size <select data-setting="textScale">${[100, 115, 130].map((v) => `<option value="${v}" ${v === s.textScale ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
+        ${chk('highContrast', 'High contrast')}
+        ${chk('reducedMotion', 'Reduced motion (no shake, bounce or floating text drift)')}
+        ${chk('showAllNumbers', 'Show every damage number')}
+      </fieldset>
+      <fieldset><legend>Sound</legend>
+        ${rng('masterVolume', 'Master volume')}
+        ${rng('sfxVolume', 'Sound effects')}
+        ${chk('muted', 'Mute everything')}
+        <button data-act="sound-test">Test sound</button> <span class="dim small">Music: coming later.</span>
+      </fieldset>
+      <fieldset><legend>Janet's tips</legend>
+        ${chk('hints', 'Show tips the first time something new happens')}
+        <button data-act="hints-reset">Show all tips again</button>
+      </fieldset>
+      <div class="row"><span class="grow"></span><button class="primary" data-act="settings-close">Done</button></div>
+    </div></div></div>`;
+}
+
 function endView(run: RunState): string {
   const s = run.stats;
   const won = run.phase === 'victory';
-  const reason: Record<string, string> = {
-    combat_defeat: 'Your team was defeated in a hostile takeover.', elite_defeat: 'The elite rivals were too much.', boss_defeat: 'The boss meeting did not go your way.',
-    bankrupt: 'The company went bankrupt.', loan_default: 'You defaulted on a loan — immediate bankruptcy.', all_employees_removed: 'There is nobody left on the payroll.',
-  };
+  const why = won ? null : defeatExplanation(run);
   return `<div class="floor end"><h2>${won ? '🏆 Corporate domination achieved!' : '📉 Company dissolved'}</h2>
-    <p>${won ? 'You overruled the Board of Directors on floor 50.' : esc(reason[run.outcome?.reason ?? ''] ?? run.outcome?.reason ?? '')}</p>
+    <p>${won ? 'You overruled the Board of Directors on floor 50.' : esc(why!.headline)}</p>
+    ${why && why.details.length ? `<div class="explain"><strong>What happened</strong><ul>${why.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
+    ${why && why.tips.length ? `<div class="explain tips"><strong>Janet's notes for next time</strong><ul>${why.tips.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
     <dl class="kv"><dt>Floor reached</dt><dd>${run.company.floor}</dd><dt>Fights won</dt><dd>${s.battlesWon} (${s.elitesWon} elite, ${s.bossesWon} boss)</dd><dt>Final cash</dt><dd>${money(run.company.ledger.balance)}</dd><dt>Staff</dt><dd>${run.company.employees.length} employed, ${run.company.alumni.length} former</dd></dl>
     <button class="primary" data-act="menu">Back to menu</button></div>`;
 }

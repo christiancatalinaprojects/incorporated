@@ -1,0 +1,16 @@
+{
+  "version": "art-1",
+  "status": "Empty until director art arrives (D-078). Add one entry per PNG in public/art/ and a matching row in provenance.v1.json. Missing parts fall back to the vector placeholder rig.",
+  "keys": {
+    "head/default": "Head without hair or face (skin colour). Pivot = head centre.",
+    "hair/<style>": "Hair overlay per style (short, long, ponytail, bun, bald, curly…). Pivot = head centre.",
+    "torso/default | torso/<DEPARTMENT>": "Shirt/torso from hip to shoulders. Pivot = hip (bottom centre).",
+    "outfit/<OUT-ID>": "Outfit drawn over the torso. Pivot = hip.",
+    "arm/default": "One arm, shoulder at top. Pivot = shoulder. Rotated by the game.",
+    "leg/default": "One leg, hip at top. Pivot = hip. Rotated by the game.",
+    "weapon/<WPN-ID> | weapon/<FAMILY>": "Held item. Pivot = grip (where the hand holds it).",
+    "accessory/<ACC-ID>": "Drawn on the chest. Pivot = centre.",
+    "boss/<BOSS-ID>": "Optional full override head for a boss. Pivot = head centre."
+  },
+  "parts": {}
+}

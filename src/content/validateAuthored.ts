@@ -9,6 +9,8 @@ import { BOSSES } from '../sim/run/enemies';
 import bossData from '../../content/authored/bosses.v1.json';
 import eliteData from '../../content/authored/elites.v1.json';
 import eliteSeeds from '../../content/seeds/elites.json';
+import artManifest from '../../content/art/manifest.v1.json';
+import artProvenance from '../../content/art/provenance.v1.json';
 import { z } from 'zod';
 import { STAT_KEYS } from '../sim/combat/stats';
 import { WEAPONS, UNARMED } from '../sim/combat/weapons';
@@ -166,6 +168,7 @@ export function validateAuthored(): string[] {
   }
   errors.push(...validateEvents());
   errors.push(...validateBossesAndElites());
+  errors.push(...validateArtManifest());
   for (const b of BOSSES) if (!GEAR.get(b.mythic) || GEAR.get(b.mythic)!.rarity !== 'mythic') errors.push(`${b.id}: mythic ${b.mythic} missing`);
   return errors;
 }
@@ -293,6 +296,24 @@ function validateBossesAndElites(): string[] {
     if (!d.threats.length) errors.push(`${e.id}: threats must be disclosed`);
     if (!d.leader.length) errors.push(`${e.id}: needs an exclusive mechanic`);
     checkAbilities(e.id, [...d.leader, ...d.members]);
+  }
+  return errors;
+}
+
+// ---------------------------------------------------------------- art (M6, D-078)
+
+/** Every manifest part needs a valid key, a pivot inside sane bounds and a provenance row (CLAUDE.md asset rule). */
+export function validateArtManifest(manifest = artManifest as { parts: Record<string, { file: string; pivot: number[] }> }, provenance = artProvenance as { assets: Array<{ file: string; author: string; license: string }> }): string[] {
+  const errors: string[] = [];
+  const keyOk = /^(head\/default|hair\/[a-z]+|torso\/(default|SALES|SECURITY|IT|HR|ACCOUNTING|MARKETING)|outfit\/OUT-\d{3}|arm\/default|leg\/default|weapon\/(WPN-\d{3}|MYTH-[A-Z-]+|[A-Z]+)|accessory\/ACC-\d{3}|boss\/BOSS-[A-Z-]+)$/;
+  const provenanceFiles = new Map(provenance.assets.map((a) => [a.file, a]));
+  for (const [key, part] of Object.entries(manifest.parts)) {
+    if (!keyOk.test(key)) errors.push(`art ${key}: unknown part key`);
+    if (!/^art\/[A-Za-z0-9_.-]+\.png$/.test(part.file)) errors.push(`art ${key}: file must be art/<name>.png`);
+    if (part.pivot.length !== 2 || part.pivot.some((v) => !Number.isInteger(v) || v < 0 || v > 512)) errors.push(`art ${key}: bad pivot`);
+    const prov = provenanceFiles.get(part.file);
+    if (!prov) errors.push(`art ${key}: no provenance record for ${part.file}`);
+    else if (!prov.author || !['original', 'licensed', 'commissioned'].includes(prov.license)) errors.push(`art ${key}: provenance must name an author and an original/licensed/commissioned license`);
   }
   return errors;
 }

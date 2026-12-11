@@ -1,0 +1,67 @@
+{
+ "parts": {
+  "head/default": {
+   "file": "art/head__default.png",
+   "pivot": [
+    32,
+    32
+   ]
+  },
+  "hair/short": {
+   "file": "art/hair__short.png",
+   "pivot": [
+    36,
+    40
+   ]
+  },
+  "torso/default": {
+   "file": "art/torso__default.png",
+   "pivot": [
+    20,
+    44
+   ]
+  },
+  "outfit/OUT-001": {
+   "file": "art/outfit__OUT-001.png",
+   "pivot": [
+    22,
+    48
+   ]
+  },
+  "arm/default": {
+   "file": "art/arm__default.png",
+   "pivot": [
+    8,
+    4
+   ]
+  },
+  "leg/default": {
+   "file": "art/leg__default.png",
+   "pivot": [
+    10,
+    4
+   ]
+  },
+  "weapon/WPN-001": {
+   "file": "art/weapon__WPN-001.png",
+   "pivot": [
+    16,
+    48
+   ]
+  },
+  "accessory/ACC-001": {
+   "file": "art/accessory__ACC-001.png",
+   "pivot": [
+    16,
+    16
+   ]
+  },
+  "boss/BOSS-HUSTLE-BRO": {
+   "file": "art/boss__BOSS-HUSTLE-BRO.png",
+   "pivot": [
+    40,
+    40
+   ]
+  }
+ }
+}

@@ -130,3 +130,28 @@ fieldset label { margin-right: 14px; }
 .threats { background: #fff3f3; border: 2px solid #c92a2a; padding: 6px 10px; margin: 6px 0; font-size: 13px; }
 .threats ul, .threats-inline { margin: 4px 0 0; padding-left: 18px; }
 .threats-inline { font-size: 12px; color: #444; }
+
+/* M6: settings, Janet, formation, defeat explanation, accessibility */
+#app { zoom: var(--ui-scale, 1); }
+.settings-dlg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: grid; place-items: center; z-index: 50; }
+.settings-dlg .win { max-width: 560px; width: 92%; max-height: 92vh; overflow: auto; }
+.set-body { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+.set-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 14px; }
+.set-row input[type='checkbox'] { width: 20px; height: 20px; }
+.set-row input[type='range'] { flex: 1; }
+.janet { position: fixed; right: 14px; bottom: 14px; max-width: 420px; z-index: 40; display: flex; gap: 10px; background: #fffbe6; border: 2px outset #fff; box-shadow: 3px 3px 0 #000; padding: 10px 12px; font-size: 14px; }
+.janet-face { font-size: 38px; line-height: 1; }
+.janet-h { font-weight: 800; margin-bottom: 2px; }
+.janet p { margin: 4px 0 8px; }
+.row-sel { min-height: 28px; font-size: 12px; margin-left: 6px; }
+.explain { background: #fff; border: 1px solid #aaa; padding: 6px 10px; margin: 8px 0; font-size: 14px; }
+.explain.tips { background: #fffbe6; border-color: #e0c36a; }
+.explain ul { margin: 4px 0 0; padding-left: 18px; }
+html.high-contrast { --panel: #fff; --ink: #000; }
+html.high-contrast body, html.high-contrast .pane, html.high-contrast .dash { background: #fff; color: #000; }
+html.high-contrast .dim { color: #222; }
+html.high-contrast button { border: 2px solid #000; background: #fff; color: #000; }
+html.high-contrast button.primary { background: #000; color: #fff; }
+html.high-contrast .trait, html.high-contrast .chip, html.high-contrast .rarity { border-width: 2px; color: #000; }
+html.reduced-motion * { transition: none !important; animation: none !important; }
+@media (max-height: 500px) { .janet { max-width: 340px; font-size: 12px; padding: 6px 8px; } .janet-face { font-size: 26px; } }

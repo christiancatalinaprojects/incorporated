@@ -1,0 +1,12 @@
+{
+  "name": "Incorporated",
+  "short_name": "Incorporated",
+  "description": "Corporate management auto-battler roguelite (internal build).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#3b6e8f",
+  "theme_color": "#1f3a6b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -157,6 +157,10 @@ export interface UnitSpec {
   tags?: string[];
   /** Salary per act (minor units); boss mechanics may target high earners. */
   salary?: number;
+  /** Presentation only (never read by the simulation): appearance and visible gear for the art rig. */
+  look?: { skin: number; hair: string; hairColor: string };
+  outfitId?: string | null;
+  accessoryId?: string | null;
 }
 
 export interface BattleSetup {

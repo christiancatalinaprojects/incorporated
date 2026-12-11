@@ -3,6 +3,7 @@
  * COM-004 snapshot semantics). All operations elsewhere are pure: they take a
  * Company and return a new Company or a rejection, never a half-applied state.
  */
+import { salaryOf } from './employee';
 import { BP } from '../core/fixed';
 import { createRngBank, type RngBank } from '../core/rng';
 import { createLedger, post, type Ledger } from '../economy/ledger';
@@ -71,6 +72,8 @@ export interface Company {
   shop: ShopState | null;
   agency: AgencyState | null;
   workforceActBonus: number;
+  /** Manual formation override per employee (COM-001); absent = automatic. Retained between fights. */
+  formation?: Record<string, 'front' | 'mid' | 'back'>;
 }
 
 export const MAX_WORKFORCE = 8;
@@ -252,6 +255,11 @@ export function buildBattleTeam(c: Company): UnitSpec[] {
       healReceivedBp: healReceived,
       startHpBp: e.hpBp,
       reviveOnce: revive > 0 ? { hpBp: revive } : null,
+      salary: salaryOf(e),
+      look: { skin: e.look.skin, hair: e.look.hair, hairColor: e.look.hairColor },
+      outfitId: g.outfit?.def.id ?? null,
+      accessoryId: g.accessory?.def.id ?? null,
+      ...(c.formation?.[e.id] ? { row: c.formation[e.id] } : {}),
     };
   });
 }
@@ -264,4 +272,13 @@ export function buildPlayerSide(c: Company): { player: UnitSpec[]; playerCash: n
     playerSharedKoPrevention: companyMeta(c, 'sharedKoPrevention'),
     playerSharedReviveBp: companyMeta(c, 'sharedReviveBp'),
   };
+}
+
+/** Set or clear (row = null → automatic) one employee's formation row. Pure; ignores unknown employees. */
+export function setFormation(c: Company, employeeId: string, row: 'front' | 'mid' | 'back' | null): Company {
+  if (!c.employees.some((e) => e.id === employeeId)) return c;
+  const formation = { ...(c.formation ?? {}) };
+  if (row) formation[employeeId] = row;
+  else delete formation[employeeId];
+  return { ...c, formation };
 }

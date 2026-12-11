@@ -13,3 +13,8 @@ const game = new Game(app, () => {
   });
 });
 void game.start();
+
+// Offline support (SAV-06): production builds register the generated service worker.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => undefined));
+}

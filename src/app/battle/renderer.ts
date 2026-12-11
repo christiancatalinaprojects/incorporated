@@ -6,6 +6,7 @@
 import type { Battle, BattleEvent, UnitState } from '../../sim/combat/battle';
 import type { Department, Family, StatusId } from '../../sim/combat/types';
 import combatConfig from '../../../content/config/combat.v1.json';
+import { ART_PARTS, ArtLibrary } from './art';
 
 export const VIEW_W = 1280;
 export const VIEW_H = 560;
@@ -59,6 +60,7 @@ export class BattleRenderer {
   private lastReaction = new Map<string, number>();
   private banner: { text: string; born: number; style?: 'phase' | 'telegraph' | 'boss' | 'arena' } | null = null;
   private wall = 0;
+  private readonly art: ArtLibrary | null = typeof Image !== 'undefined' && Object.keys(ART_PARTS).length ? new ArtLibrary() : null;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext('2d');
@@ -314,46 +316,51 @@ export class BattleRenderer {
     const shoulderY = feet - 70;
     const headY = feet - 98;
 
-    c.lineCap = 'round';
-    c.strokeStyle = hitFlash ? '#fff' : '#222';
-    c.lineWidth = 5;
-    // Legs (walk cycle from x position — cosmetic).
-    const stride = Math.sin(u.x / 6000) * 8;
-    c.beginPath();
-    c.moveTo(x, hipY);
-    c.lineTo(x - 8 + stride, feet);
-    c.moveTo(x, hipY);
-    c.lineTo(x + 8 - stride, feet);
-    c.stroke();
-    // Torso in department color (outfit placeholder).
-    c.strokeStyle = hitFlash ? '#fff' : color;
-    c.lineWidth = 12;
-    c.beginPath();
-    c.moveTo(x, hipY);
-    c.lineTo(x, shoulderY);
-    c.stroke();
-    // Arms: front arm swings when attacking.
-    c.strokeStyle = hitFlash ? '#fff' : '#222';
-    c.lineWidth = 5;
-    const reach = attacking ? 30 : 16;
-    const handX = x + facing * reach;
-    const handY = shoulderY + (attacking ? -6 : 16);
-    c.beginPath();
-    c.moveTo(x, shoulderY + 4);
-    c.lineTo(x - facing * 12, shoulderY + 24);
-    c.moveTo(x, shoulderY + 4);
-    c.lineTo(handX, handY);
-    c.stroke();
-    // Weapon placeholder by family.
-    this.drawWeapon(u.weapon.family, u.spec.weaponId === null, handX, handY, facing, attacking);
-    // Big head.
-    c.fillStyle = hitFlash ? '#fff' : '#f1d3b3';
-    c.strokeStyle = color;
-    c.lineWidth = 4;
-    c.beginPath();
-    c.arc(x, headY, 24, 0, Math.PI * 2);
-    c.fill();
-    c.stroke();
+    const art = this.art?.hasBody(u.spec.department) ? this.art : null;
+    if (art) {
+      this.drawArtBody(art, u, x, feet, facing, attacking, hitFlash);
+    } else {
+      c.lineCap = 'round';
+      c.strokeStyle = hitFlash ? '#fff' : '#222';
+      c.lineWidth = 5;
+      // Legs (walk cycle from x position — cosmetic).
+      const stride = Math.sin(u.x / 6000) * 8;
+      c.beginPath();
+      c.moveTo(x, hipY);
+      c.lineTo(x - 8 + stride, feet);
+      c.moveTo(x, hipY);
+      c.lineTo(x + 8 - stride, feet);
+      c.stroke();
+      // Torso in department color (outfit placeholder).
+      c.strokeStyle = hitFlash ? '#fff' : color;
+      c.lineWidth = 12;
+      c.beginPath();
+      c.moveTo(x, hipY);
+      c.lineTo(x, shoulderY);
+      c.stroke();
+      // Arms: front arm swings when attacking.
+      c.strokeStyle = hitFlash ? '#fff' : '#222';
+      c.lineWidth = 5;
+      const reach = attacking ? 30 : 16;
+      const handX = x + facing * reach;
+      const handY = shoulderY + (attacking ? -6 : 16);
+      c.beginPath();
+      c.moveTo(x, shoulderY + 4);
+      c.lineTo(x - facing * 12, shoulderY + 24);
+      c.moveTo(x, shoulderY + 4);
+      c.lineTo(handX, handY);
+      c.stroke();
+      // Weapon placeholder by family.
+      this.drawWeapon(u.weapon.family, u.spec.weaponId === null, handX, handY, facing, attacking);
+      // Big head.
+      c.fillStyle = hitFlash ? '#fff' : '#f1d3b3';
+      c.strokeStyle = color;
+      c.lineWidth = 4;
+      c.beginPath();
+      c.arc(x, headY, 24, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+    }
     // Face.
     c.fillStyle = '#222';
     const eyeX = x + facing * 8;
@@ -438,6 +445,44 @@ export class BattleRenderer {
       c.fillStyle = '#111';
       c.font = 'bold 10px system-ui';
       c.fillText(`×${stacks}`, cx + 12, cy - 8);
+    }
+  }
+
+  /** Image rig (D-078): legs, torso/outfit, arms, weapon, head, hair, accessory, assembled on the rig points. */
+  private drawArtBody(art: ArtLibrary, u: UnitState, x: number, feet: number, facing: number, attacking: boolean, hitFlash: boolean): void {
+    const c = this.ctx;
+    const hipY = feet - 38;
+    const shoulderY = feet - 70;
+    const headY = feet - 98;
+    const stride = Math.sin(u.x / 6000) * 0.25;
+    const leg = art.pick('leg/default')!;
+    art.draw(c, leg, x, hipY, -stride, facing);
+    art.draw(c, leg, x, hipY, stride, facing);
+    const back = art.pick('arm/default')!;
+    art.draw(c, back, x, shoulderY + 4, 0.5, facing);
+    art.draw(c, art.pick(`torso/${u.spec.department}`, 'torso/default')!, x, hipY, 0, facing);
+    const outfitId = u.spec.outfitId;
+    const outfit = outfitId ? art.pick(`outfit/${outfitId}`) : null;
+    if (outfit) art.draw(c, outfit, x, hipY, 0, facing);
+    const acc = u.spec.accessoryId ? art.pick(`accessory/${u.spec.accessoryId}`) : null;
+    if (acc) art.draw(c, acc, x + facing * 6, shoulderY + 12, 0, facing);
+    const armAngle = attacking ? -1.3 : -0.4;
+    art.draw(c, back, x, shoulderY + 4, armAngle, facing);
+    const handX = x + facing * (attacking ? 30 : 16);
+    const handY = shoulderY + (attacking ? -6 : 16);
+    const weapon = u.spec.weaponId ? art.pick(`weapon/${u.spec.weaponId}`, `weapon/${u.weapon.family}`) : null;
+    if (weapon) art.draw(c, weapon, handX, handY, attacking ? -0.4 : 0.6, facing);
+    else this.drawWeapon(u.weapon.family, u.spec.weaponId === null, handX, handY, facing, attacking);
+    const bossId = u.spec.tags?.find((t) => t.startsWith('BOSS-'));
+    const head = (bossId && art.pick(`boss/${bossId}`)) || art.pick('head/default')!;
+    art.draw(c, head, x, headY, 0, facing);
+    const hair = u.spec.look ? art.pick(`hair/${u.spec.look.hair}`) : null;
+    if (hair) art.draw(c, hair, x, headY, 0, facing);
+    if (hitFlash) {
+      c.fillStyle = 'rgba(255,255,255,0.5)';
+      c.beginPath();
+      c.arc(x, headY, 26, 0, Math.PI * 2);
+      c.fill();
     }
   }
 
