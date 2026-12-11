@@ -359,7 +359,7 @@ export class BattleRenderer {
     c.font = '13px system-ui, sans-serif';
     c.textAlign = 'center';
     c.fillStyle = '#111';
-    c.fillText(`${u.name} · ${DEPT_SHORT[u.spec.department]}`, x, barY - 8);
+    c.fillText(`${u.name.split(" ")[0]} · ${DEPT_SHORT[u.spec.department]}`, x, barY - 8);
 
     // Status chips.
     const ids = (Object.keys(u.statuses) as StatusId[]).filter((s) => s !== 'barrier' || bar > 0);

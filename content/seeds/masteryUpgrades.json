@@ -2,7 +2,7 @@
   {
     "id": "MAS-001",
     "name": "Finishing Line",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Low-HP target output",
     "source": "CONTENT_REGISTER MAS-001",
     "reviewFlags": [],
@@ -11,7 +11,7 @@
   {
     "id": "MAS-002",
     "name": "Closing Argument",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical damage",
     "source": "CONTENT_REGISTER MAS-002",
     "reviewFlags": [],
@@ -20,7 +20,7 @@
   {
     "id": "MAS-003",
     "name": "Pipeline Focus",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_REGISTER MAS-003",
     "reviewFlags": [],
@@ -29,7 +29,7 @@
   {
     "id": "MAS-004",
     "name": "Final Pitch",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded finishing attack",
     "source": "CONTENT_REGISTER MAS-004",
     "reviewFlags": [],
@@ -38,7 +38,7 @@
   {
     "id": "MAS-005",
     "name": "Signed Contract",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Execution payoff after valid KO",
     "source": "CONTENT_REGISTER MAS-005",
     "reviewFlags": [],
@@ -47,7 +47,7 @@
   {
     "id": "MAS-006",
     "name": "Quick Pitch",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER MAS-006",
     "reviewFlags": [],
@@ -56,7 +56,7 @@
   {
     "id": "MAS-007",
     "name": "Momentum",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded haste after KO",
     "source": "CONTENT_REGISTER MAS-007",
     "reviewFlags": [],
@@ -65,7 +65,7 @@
   {
     "id": "MAS-008",
     "name": "Sales Sprint",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement toward target",
     "source": "CONTENT_REGISTER MAS-008",
     "reviewFlags": [],
@@ -74,7 +74,7 @@
   {
     "id": "MAS-009",
     "name": "Follow-Up",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Shorter attack interval",
     "source": "CONTENT_REGISTER MAS-009",
     "reviewFlags": [],
@@ -83,7 +83,7 @@
   {
     "id": "MAS-010",
     "name": "Quarter Push",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Timed offensive burst",
     "source": "CONTENT_REGISTER MAS-010",
     "reviewFlags": [],
@@ -92,7 +92,7 @@
   {
     "id": "MAS-011",
     "name": "Commission",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded victory revenue",
     "source": "CONTENT_REGISTER MAS-011",
     "reviewFlags": [],
@@ -101,7 +101,7 @@
   {
     "id": "MAS-012",
     "name": "Lead Pipeline",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Offense vs marked targets",
     "source": "CONTENT_REGISTER MAS-012",
     "reviewFlags": [],
@@ -110,7 +110,7 @@
   {
     "id": "MAS-013",
     "name": "Cash Incentive",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Capped funds-derived output",
     "source": "CONTENT_REGISTER MAS-013",
     "reviewFlags": [],
@@ -119,7 +119,7 @@
   {
     "id": "MAS-014",
     "name": "Repeat Business",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Victory bonus condition",
     "source": "CONTENT_REGISTER MAS-014",
     "reviewFlags": [],
@@ -128,7 +128,7 @@
   {
     "id": "MAS-015",
     "name": "Premium Account",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue and combat tradeoff",
     "source": "CONTENT_REGISTER MAS-015",
     "reviewFlags": [],
@@ -137,7 +137,7 @@
   {
     "id": "MAS-016",
     "name": "Human Shield",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Interception",
     "source": "CONTENT_REGISTER MAS-016",
     "reviewFlags": [],
@@ -146,7 +146,7 @@
   {
     "id": "MAS-017",
     "name": "Protective Instinct",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Low-HP ally protection",
     "source": "CONTENT_REGISTER MAS-017",
     "reviewFlags": [],
@@ -155,7 +155,7 @@
   {
     "id": "MAS-018",
     "name": "Guardian’s Resolve",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Personal durability while guarding",
     "source": "CONTENT_REGISTER MAS-018",
     "reviewFlags": [],
@@ -164,7 +164,7 @@
   {
     "id": "MAS-019",
     "name": "Covering Position",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Barrier for endangered ally",
     "source": "CONTENT_REGISTER MAS-019",
     "reviewFlags": [],
@@ -173,7 +173,7 @@
   {
     "id": "MAS-020",
     "name": "Last Line",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded emergency protection",
     "source": "CONTENT_REGISTER MAS-020",
     "reviewFlags": [],
@@ -182,7 +182,7 @@
   {
     "id": "MAS-021",
     "name": "Heavy Hand",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Impact output",
     "source": "CONTENT_REGISTER MAS-021",
     "reviewFlags": [],
@@ -191,7 +191,7 @@
   {
     "id": "MAS-022",
     "name": "Crowd Control",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Stagger",
     "source": "CONTENT_REGISTER MAS-022",
     "reviewFlags": [],
@@ -200,7 +200,7 @@
   {
     "id": "MAS-023",
     "name": "Firm Warning",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Knockback control",
     "source": "CONTENT_REGISTER MAS-023",
     "reviewFlags": [],
@@ -209,7 +209,7 @@
   {
     "id": "MAS-024",
     "name": "Security Sweep",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Limited area hit",
     "source": "CONTENT_REGISTER MAS-024",
     "reviewFlags": [],
@@ -218,7 +218,7 @@
   {
     "id": "MAS-025",
     "name": "Final Warning",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Heavy attack against exposed target",
     "source": "CONTENT_REGISTER MAS-025",
     "reviewFlags": [],
@@ -227,7 +227,7 @@
   {
     "id": "MAS-026",
     "name": "Thick Armor",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER MAS-026",
     "reviewFlags": [],
@@ -236,7 +236,7 @@
   {
     "id": "MAS-027",
     "name": "Second Wind",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Low-HP self sustain",
     "source": "CONTENT_REGISTER MAS-027",
     "reviewFlags": [],
@@ -245,7 +245,7 @@
   {
     "id": "MAS-028",
     "name": "Steady Feet",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Control resistance",
     "source": "CONTENT_REGISTER MAS-028",
     "reviewFlags": [],
@@ -254,7 +254,7 @@
   {
     "id": "MAS-029",
     "name": "Reinforced Frame",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER MAS-029",
     "reviewFlags": [],
@@ -263,7 +263,7 @@
   {
     "id": "MAS-030",
     "name": "Endurance",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Overtime durability bounded",
     "source": "CONTENT_REGISTER MAS-030",
     "reviewFlags": [],
@@ -272,7 +272,7 @@
   {
     "id": "MAS-031",
     "name": "Packet Loss",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Enemy attack slowing",
     "source": "CONTENT_REGISTER MAS-031",
     "reviewFlags": [],
@@ -281,7 +281,7 @@
   {
     "id": "MAS-032",
     "name": "Access Denied",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Interrupt",
     "source": "CONTENT_REGISTER MAS-032",
     "reviewFlags": [],
@@ -290,7 +290,7 @@
   {
     "id": "MAS-033",
     "name": "Exploit Window",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Output vs disrupted targets",
     "source": "CONTENT_REGISTER MAS-033",
     "reviewFlags": [],
@@ -299,7 +299,7 @@
   {
     "id": "MAS-034",
     "name": "Firewall Breach",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Shock effectiveness",
     "source": "CONTENT_REGISTER MAS-034",
     "reviewFlags": [],
@@ -308,7 +308,7 @@
   {
     "id": "MAS-035",
     "name": "Root Access",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded multi-target suppression",
     "source": "CONTENT_REGISTER MAS-035",
     "reviewFlags": [],
@@ -317,7 +317,7 @@
   {
     "id": "MAS-036",
     "name": "Calibration",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Weapon efficiency",
     "source": "CONTENT_REGISTER MAS-036",
     "reviewFlags": [],
@@ -326,7 +326,7 @@
   {
     "id": "MAS-037",
     "name": "Upgrade Kit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Upgraded gear output",
     "source": "CONTENT_REGISTER MAS-037",
     "reviewFlags": [],
@@ -335,7 +335,7 @@
   {
     "id": "MAS-038",
     "name": "Circuit Optimization",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Electronic output",
     "source": "CONTENT_REGISTER MAS-038",
     "reviewFlags": [],
@@ -344,7 +344,7 @@
   {
     "id": "MAS-039",
     "name": "Machined Parts",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mechanical output",
     "source": "CONTENT_REGISTER MAS-039",
     "reviewFlags": [],
@@ -353,7 +353,7 @@
   {
     "id": "MAS-040",
     "name": "Prototype Lab",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Advanced tech output",
     "source": "CONTENT_REGISTER MAS-040",
     "reviewFlags": [],
@@ -362,7 +362,7 @@
   {
     "id": "MAS-041",
     "name": "Queue Manager",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cooldown reduction",
     "source": "CONTENT_REGISTER MAS-041",
     "reviewFlags": [],
@@ -371,7 +371,7 @@
   {
     "id": "MAS-042",
     "name": "Priority Ticket",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ally support",
     "source": "CONTENT_REGISTER MAS-042",
     "reviewFlags": [],
@@ -380,7 +380,7 @@
   {
     "id": "MAS-043",
     "name": "Load Balancer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Distribute capped support",
     "source": "CONTENT_REGISTER MAS-043",
     "reviewFlags": [],
@@ -389,7 +389,7 @@
   {
     "id": "MAS-044",
     "name": "Uptime",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Disruption resistance",
     "source": "CONTENT_REGISTER MAS-044",
     "reviewFlags": [],
@@ -398,7 +398,7 @@
   {
     "id": "MAS-045",
     "name": "System Restore",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded cooldown support",
     "source": "CONTENT_REGISTER MAS-045",
     "reviewFlags": [],
@@ -407,7 +407,7 @@
   {
     "id": "MAS-046",
     "name": "First Response",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing output",
     "source": "CONTENT_REGISTER MAS-046",
     "reviewFlags": [],
@@ -416,7 +416,7 @@
   {
     "id": "MAS-047",
     "name": "Triage",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Low-HP ally priority",
     "source": "CONTENT_REGISTER MAS-047",
     "reviewFlags": [],
@@ -425,7 +425,7 @@
   {
     "id": "MAS-048",
     "name": "Recovery Plan",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Living ally recovery",
     "source": "CONTENT_REGISTER MAS-048",
     "reviewFlags": [],
@@ -434,7 +434,7 @@
   {
     "id": "MAS-049",
     "name": "Efficient Treatment",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Heal cost/effect utility",
     "source": "CONTENT_REGISTER MAS-049",
     "reviewFlags": [],
@@ -443,7 +443,7 @@
   {
     "id": "MAS-050",
     "name": "Critical Care",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded emergency healing",
     "source": "CONTENT_REGISTER MAS-050",
     "reviewFlags": [],
@@ -452,7 +452,7 @@
   {
     "id": "MAS-051",
     "name": "Clear the Air",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Status cleanse",
     "source": "CONTENT_REGISTER MAS-051",
     "reviewFlags": [],
@@ -461,7 +461,7 @@
   {
     "id": "MAS-052",
     "name": "Stress Management",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Control resistance",
     "source": "CONTENT_REGISTER MAS-052",
     "reviewFlags": [],
@@ -470,7 +470,7 @@
   {
     "id": "MAS-053",
     "name": "Support Line",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Protection for affected ally",
     "source": "CONTENT_REGISTER MAS-053",
     "reviewFlags": [],
@@ -479,7 +479,7 @@
   {
     "id": "MAS-054",
     "name": "Conflict Buffer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded negative status mitigation",
     "source": "CONTENT_REGISTER MAS-054",
     "reviewFlags": [],
@@ -488,7 +488,7 @@
   {
     "id": "MAS-055",
     "name": "Intervention",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Emergency status protection",
     "source": "CONTENT_REGISTER MAS-055",
     "reviewFlags": [],
@@ -497,7 +497,7 @@
   {
     "id": "MAS-056",
     "name": "Pep Rally",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Offense buff",
     "source": "CONTENT_REGISTER MAS-056",
     "reviewFlags": [],
@@ -506,7 +506,7 @@
   {
     "id": "MAS-057",
     "name": "Positive Feedback",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buff duration",
     "source": "CONTENT_REGISTER MAS-057",
     "reviewFlags": [],
@@ -515,7 +515,7 @@
   {
     "id": "MAS-058",
     "name": "Team Spirit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support output",
     "source": "CONTENT_REGISTER MAS-058",
     "reviewFlags": [],
@@ -524,7 +524,7 @@
   {
     "id": "MAS-059",
     "name": "Employee Spotlight",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support low-output ally",
     "source": "CONTENT_REGISTER MAS-059",
     "reviewFlags": [],
@@ -533,7 +533,7 @@
   {
     "id": "MAS-060",
     "name": "Inspiring Speech",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded group amplification",
     "source": "CONTENT_REGISTER MAS-060",
     "reviewFlags": [],
@@ -542,7 +542,7 @@
   {
     "id": "MAS-061",
     "name": "Cash Reserve",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded cash-derived combat",
     "source": "CONTENT_REGISTER MAS-061",
     "reviewFlags": [],
@@ -551,7 +551,7 @@
   {
     "id": "MAS-062",
     "name": "Diversified Assets",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Capped asset-based output",
     "source": "CONTENT_REGISTER MAS-062",
     "reviewFlags": [],
@@ -560,7 +560,7 @@
   {
     "id": "MAS-063",
     "name": "Long Position",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Combat boost while cash reserve held",
     "source": "CONTENT_REGISTER MAS-063",
     "reviewFlags": [],
@@ -569,7 +569,7 @@
   {
     "id": "MAS-064",
     "name": "Risk Premium",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Tradeoff offense vs defense",
     "source": "CONTENT_REGISTER MAS-064",
     "reviewFlags": [],
@@ -578,7 +578,7 @@
   {
     "id": "MAS-065",
     "name": "Compound Advantage",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Diminishing bounded cash benefit",
     "source": "CONTENT_REGISTER MAS-065",
     "reviewFlags": [],
@@ -587,7 +587,7 @@
   {
     "id": "MAS-066",
     "name": "Risk Check",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mitigation",
     "source": "CONTENT_REGISTER MAS-066",
     "reviewFlags": [],
@@ -596,7 +596,7 @@
   {
     "id": "MAS-067",
     "name": "Cost Audit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ally damage reduction",
     "source": "CONTENT_REGISTER MAS-067",
     "reviewFlags": [],
@@ -605,7 +605,7 @@
   {
     "id": "MAS-068",
     "name": "Loss Control",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Low-HP defense",
     "source": "CONTENT_REGISTER MAS-068",
     "reviewFlags": [],
@@ -614,7 +614,7 @@
   {
     "id": "MAS-069",
     "name": "Compliance Review",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Status resistance",
     "source": "CONTENT_REGISTER MAS-069",
     "reviewFlags": [],
@@ -623,7 +623,7 @@
   {
     "id": "MAS-070",
     "name": "Audit Complete",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded protection",
     "source": "CONTENT_REGISTER MAS-070",
     "reviewFlags": [],
@@ -632,7 +632,7 @@
   {
     "id": "MAS-071",
     "name": "Margin Improvement",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Victory revenue",
     "source": "CONTENT_REGISTER MAS-071",
     "reviewFlags": [],
@@ -641,7 +641,7 @@
   {
     "id": "MAS-072",
     "name": "Expense Review",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible operating savings",
     "source": "CONTENT_REGISTER MAS-072",
     "reviewFlags": [],
@@ -650,7 +650,7 @@
   {
     "id": "MAS-073",
     "name": "Forecast",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Economic event option",
     "source": "CONTENT_REGISTER MAS-073",
     "reviewFlags": [],
@@ -659,7 +659,7 @@
   {
     "id": "MAS-074",
     "name": "Efficient Portfolio",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded passive returns",
     "source": "CONTENT_REGISTER MAS-074",
     "reviewFlags": [],
@@ -668,7 +668,7 @@
   {
     "id": "MAS-075",
     "name": "Quarterly Report",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Capped financial payoff",
     "source": "CONTENT_REGISTER MAS-075",
     "reviewFlags": [],
@@ -677,7 +677,7 @@
   {
     "id": "MAS-076",
     "name": "Audience Reach",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buff target reach",
     "source": "CONTENT_REGISTER MAS-076",
     "reviewFlags": [],
@@ -686,7 +686,7 @@
   {
     "id": "MAS-077",
     "name": "Engagement",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buff output",
     "source": "CONTENT_REGISTER MAS-077",
     "reviewFlags": [],
@@ -695,7 +695,7 @@
   {
     "id": "MAS-078",
     "name": "Share Button",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded copy effect",
     "source": "CONTENT_REGISTER MAS-078",
     "reviewFlags": [],
@@ -704,7 +704,7 @@
   {
     "id": "MAS-079",
     "name": "Trending",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buff duration",
     "source": "CONTENT_REGISTER MAS-079",
     "reviewFlags": [],
@@ -713,7 +713,7 @@
   {
     "id": "MAS-080",
     "name": "Viral Moment",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Nonrecursive group support",
     "source": "CONTENT_REGISTER MAS-080",
     "reviewFlags": [],
@@ -722,7 +722,7 @@
   {
     "id": "MAS-081",
     "name": "Bad Press",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Enemy debuff",
     "source": "CONTENT_REGISTER MAS-081",
     "reviewFlags": [],
@@ -731,7 +731,7 @@
   {
     "id": "MAS-082",
     "name": "Targeted Campaign",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Marked enemy vulnerability",
     "source": "CONTENT_REGISTER MAS-082",
     "reviewFlags": [],
@@ -740,7 +740,7 @@
   {
     "id": "MAS-083",
     "name": "Crisis Response",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Weakened duration",
     "source": "CONTENT_REGISTER MAS-083",
     "reviewFlags": [],
@@ -749,7 +749,7 @@
   {
     "id": "MAS-084",
     "name": "Market Pressure",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Exposed effectiveness",
     "source": "CONTENT_REGISTER MAS-084",
     "reviewFlags": [],
@@ -758,7 +758,7 @@
   {
     "id": "MAS-085",
     "name": "Headline",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded debuff burst",
     "source": "CONTENT_REGISTER MAS-085",
     "reviewFlags": [],
@@ -767,7 +767,7 @@
   {
     "id": "MAS-086",
     "name": "Odd Concept",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Improvised output",
     "source": "CONTENT_REGISTER MAS-086",
     "reviewFlags": [],
@@ -776,7 +776,7 @@
   {
     "id": "MAS-087",
     "name": "Visual Identity",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Unconventional gear effectiveness",
     "source": "CONTENT_REGISTER MAS-087",
     "reviewFlags": [],
@@ -785,7 +785,7 @@
   {
     "id": "MAS-088",
     "name": "Experimental Campaign",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Elemental status output",
     "source": "CONTENT_REGISTER MAS-088",
     "reviewFlags": [],
@@ -794,7 +794,7 @@
   {
     "id": "MAS-089",
     "name": "Creative Brief",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Magical ability output",
     "source": "CONTENT_REGISTER MAS-089",
     "reviewFlags": [],
@@ -803,7 +803,7 @@
   {
     "id": "MAS-090",
     "name": "Big Idea",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded unusual equipment synergy",
     "source": "CONTENT_REGISTER MAS-090",
     "reviewFlags": [],

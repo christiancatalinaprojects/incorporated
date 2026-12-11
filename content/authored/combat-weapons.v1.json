@@ -1,30 +1,1287 @@
 {
-  "version": "combat-weapons-1.0.0",
-  "status": "First-pass combat profiles for one weapon per family + department unarmed attacks (M1). TUNABLE. Remaining 80 weapons authored in M2.",
-  "weapons": [
-    { "id": "WPN-001", "family": "BLUNT", "behavior": "swing", "baseDamage": 44, "intervalMs": 1300, "range": 70, "scaling": "power", "cleave": 2, "knockback": 110, "staggerMs": 200 },
-    { "id": "WPN-010", "family": "BLADE", "behavior": "swing", "baseDamage": 30, "intervalMs": 850, "range": 65, "scaling": "power", "critMultBp": 5000 },
-    { "id": "WPN-013", "family": "UNARMED", "behavior": "combo", "baseDamage": 15, "intervalMs": 750, "range": 50, "scaling": "power", "hits": 2, "hitGapMs": 120 },
-    { "id": "WPN-019", "family": "OFFICE", "behavior": "projectile", "baseDamage": 24, "intervalMs": 900, "range": 280, "scaling": "power", "projectileSpeed": 900 },
-    { "id": "WPN-027", "family": "HEAVY", "behavior": "swing", "baseDamage": 82, "intervalMs": 2200, "range": 75, "scaling": "power", "knockback": 180, "staggerMs": 400 },
-    { "id": "WPN-032", "family": "BALLISTIC", "behavior": "projectile", "baseDamage": 34, "intervalMs": 1250, "range": 520, "scaling": "power", "projectileSpeed": 1400 },
-    { "id": "WPN-041", "family": "PRECISION", "behavior": "projectile", "baseDamage": 88, "intervalMs": 3000, "range": 900, "scaling": "power", "projectileSpeed": 2200, "critChanceBp": 1500 },
-    { "id": "WPN-046", "family": "EXPLOSIVE", "behavior": "projectile", "baseDamage": 42, "intervalMs": 2600, "range": 600, "scaling": "power", "projectileSpeed": 700, "splashRadius": 110, "knockback": 70 },
-    { "id": "WPN-051", "family": "MECHANICAL", "behavior": "burst", "baseDamage": 11, "intervalMs": 1000, "range": 320, "scaling": "power", "hits": 3, "hitGapMs": 90, "projectileSpeed": 1600 },
-    { "id": "WPN-057", "family": "ELECTRONIC", "behavior": "projectile", "baseDamage": 22, "intervalMs": 1400, "range": 260, "scaling": "intelligence", "projectileSpeed": 1200, "onHit": { "status": "shock", "chanceBp": 4000, "stacks": 1 } },
-    { "id": "WPN-063", "family": "ELEMENTAL", "behavior": "beam", "baseDamage": 7, "intervalMs": 250, "range": 200, "scaling": "intelligence", "onHit": { "status": "burn", "chanceBp": 1500, "stacks": 1, "magnitude": 10 } },
-    { "id": "WPN-068", "family": "MEDICAL", "behavior": "heal", "baseDamage": 34, "intervalMs": 1800, "range": 320, "scaling": "intelligence" },
-    { "id": "WPN-076", "family": "DEFENSIVE", "behavior": "swing", "baseDamage": 24, "intervalMs": 1400, "range": 60, "scaling": "power", "knockback": 130, "selfBarrierOfMaxHpBp": 300 },
-    { "id": "WPN-080", "family": "IMPROVISED", "behavior": "swing", "baseDamage": 34, "intervalMs": 1200, "range": 65, "scaling": "power", "knockback": 70, "staggerMs": 300 },
-    { "id": "WPN-085", "family": "MAGICAL", "behavior": "projectile", "baseDamage": 24, "intervalMs": 1200, "range": 450, "scaling": "intelligence", "projectileSpeed": 1000, "cooldownRefundMs": 300 },
-    { "id": "WPN-093", "family": "ALIEN", "behavior": "projectile", "baseDamage": 30, "intervalMs": 1400, "range": 480, "scaling": "power", "projectileSpeed": 1300, "penetrationBp": 4000 }
-  ],
-  "unarmed": {
-    "SALES":      { "id": "UNARMED-SALES", "family": "UNARMED", "behavior": "combo", "baseDamage": 10, "intervalMs": 700, "range": 50, "scaling": "power", "hits": 2, "hitGapMs": 110 },
-    "SECURITY":   { "id": "UNARMED-SECURITY", "family": "UNARMED", "behavior": "swing", "baseDamage": 18, "intervalMs": 1100, "range": 55, "scaling": "power", "knockback": 90 },
-    "IT":         { "id": "UNARMED-IT", "family": "UNARMED", "behavior": "swing", "baseDamage": 14, "intervalMs": 950, "range": 50, "scaling": "intelligence", "onHit": { "status": "chill", "chanceBp": 1500, "stacks": 1 } },
-    "HR":         { "id": "UNARMED-HR", "family": "UNARMED", "behavior": "swing", "baseDamage": 13, "intervalMs": 950, "range": 50, "scaling": "power" },
-    "ACCOUNTING": { "id": "UNARMED-ACCOUNTING", "family": "UNARMED", "behavior": "swing", "baseDamage": 15, "intervalMs": 1000, "range": 50, "scaling": "power", "staggerMs": 150 },
-    "MARKETING":  { "id": "UNARMED-MARKETING", "family": "UNARMED", "behavior": "swing", "baseDamage": 14, "intervalMs": 850, "range": 50, "scaling": "power", "onHit": { "status": "exposed", "chanceBp": 1000, "stacks": 1 } }
+ "version": "combat-weapons-2.0.0",
+ "status": "Combat profiles for all 96 regular weapons, 7 Mythic weapons and 6 department unarmed attacks (M2). TUNABLE.",
+ "weapons": [
+  {
+   "id": "WPN-001",
+   "family": "BLUNT",
+   "behavior": "swing",
+   "baseDamage": 44,
+   "intervalMs": 1300,
+   "range": 70,
+   "scaling": "power",
+   "cleave": 2,
+   "knockback": 110,
+   "staggerMs": 200
+  },
+  {
+   "id": "WPN-002",
+   "family": "BLUNT",
+   "behavior": "swing",
+   "baseDamage": 30,
+   "intervalMs": 850,
+   "range": 60,
+   "scaling": "power",
+   "knockback": 40,
+   "staggerMs": 150
+  },
+  {
+   "id": "WPN-003",
+   "family": "BLUNT",
+   "behavior": "swing",
+   "baseDamage": 40,
+   "intervalMs": 1400,
+   "range": 95,
+   "scaling": "power",
+   "cleave": 2,
+   "knockback": 120
+  },
+  {
+   "id": "WPN-004",
+   "family": "BLUNT",
+   "behavior": "swing",
+   "baseDamage": 28,
+   "intervalMs": 900,
+   "range": 60,
+   "scaling": "power",
+   "knockback": 50,
+   "staggerMs": 350
+  },
+  {
+   "id": "WPN-005",
+   "family": "BLUNT",
+   "behavior": "combo",
+   "baseDamage": 30,
+   "intervalMs": 1500,
+   "range": 70,
+   "scaling": "power",
+   "hits": 2,
+   "hitGapMs": 200,
+   "knockback": 90
+  },
+  {
+   "id": "WPN-006",
+   "family": "BLUNT",
+   "behavior": "swing",
+   "baseDamage": 70,
+   "intervalMs": 2000,
+   "range": 80,
+   "scaling": "power",
+   "knockback": 170,
+   "onHit": {
+    "status": "shock",
+    "chanceBp": 3000,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-007",
+   "family": "BLADE",
+   "behavior": "combo",
+   "baseDamage": 13,
+   "intervalMs": 650,
+   "range": 50,
+   "scaling": "power",
+   "hits": 2,
+   "hitGapMs": 100
+  },
+  {
+   "id": "WPN-008",
+   "family": "BLADE",
+   "behavior": "swing",
+   "baseDamage": 26,
+   "intervalMs": 800,
+   "range": 60,
+   "scaling": "power",
+   "critChanceBp": 1000
+  },
+  {
+   "id": "WPN-009",
+   "family": "BLADE",
+   "behavior": "swing",
+   "baseDamage": 38,
+   "intervalMs": 1250,
+   "range": 70,
+   "scaling": "power",
+   "cleave": 3
+  },
+  {
+   "id": "WPN-010",
+   "family": "BLADE",
+   "behavior": "swing",
+   "baseDamage": 30,
+   "intervalMs": 850,
+   "range": 65,
+   "scaling": "power",
+   "critMultBp": 5000
+  },
+  {
+   "id": "WPN-011",
+   "family": "BLADE",
+   "behavior": "swing",
+   "baseDamage": 40,
+   "intervalMs": 1100,
+   "range": 70,
+   "scaling": "power",
+   "cleave": 2,
+   "penetrationBp": 3000
+  },
+  {
+   "id": "WPN-012",
+   "family": "BLADE",
+   "behavior": "swing",
+   "baseDamage": 90,
+   "intervalMs": 2400,
+   "range": 80,
+   "scaling": "power",
+   "cleave": 3,
+   "critMultBp": 5000
+  },
+  {
+   "id": "WPN-013",
+   "family": "UNARMED",
+   "behavior": "combo",
+   "baseDamage": 15,
+   "intervalMs": 750,
+   "range": 50,
+   "scaling": "power",
+   "hits": 2,
+   "hitGapMs": 120
+  },
+  {
+   "id": "WPN-014",
+   "family": "UNARMED",
+   "behavior": "combo",
+   "baseDamage": 11,
+   "intervalMs": 600,
+   "range": 50,
+   "scaling": "power",
+   "hits": 2,
+   "hitGapMs": 100
+  },
+  {
+   "id": "WPN-015",
+   "family": "UNARMED",
+   "behavior": "swing",
+   "baseDamage": 22,
+   "intervalMs": 800,
+   "range": 50,
+   "scaling": "power",
+   "critChanceBp": 1200
+  },
+  {
+   "id": "WPN-016",
+   "family": "UNARMED",
+   "behavior": "swing",
+   "baseDamage": 22,
+   "intervalMs": 900,
+   "range": 55,
+   "scaling": "power",
+   "staggerMs": 400,
+   "knockback": 60
+  },
+  {
+   "id": "WPN-017",
+   "family": "UNARMED",
+   "behavior": "swing",
+   "baseDamage": 50,
+   "intervalMs": 1500,
+   "range": 55,
+   "scaling": "power",
+   "knockback": 150
+  },
+  {
+   "id": "WPN-018",
+   "family": "UNARMED",
+   "behavior": "combo",
+   "baseDamage": 12,
+   "intervalMs": 1100,
+   "range": 55,
+   "scaling": "power",
+   "hits": 4,
+   "hitGapMs": 90
+  },
+  {
+   "id": "WPN-019",
+   "family": "OFFICE",
+   "behavior": "projectile",
+   "baseDamage": 24,
+   "intervalMs": 900,
+   "range": 280,
+   "scaling": "power",
+   "projectileSpeed": 900
+  },
+  {
+   "id": "WPN-020",
+   "family": "OFFICE",
+   "behavior": "swing",
+   "baseDamage": 50,
+   "intervalMs": 1600,
+   "range": 60,
+   "scaling": "power",
+   "knockback": 80
+  },
+  {
+   "id": "WPN-021",
+   "family": "OFFICE",
+   "behavior": "swing",
+   "baseDamage": 26,
+   "intervalMs": 850,
+   "range": 65,
+   "scaling": "power"
+  },
+  {
+   "id": "WPN-022",
+   "family": "OFFICE",
+   "behavior": "beam",
+   "baseDamage": 9,
+   "intervalMs": 300,
+   "range": 80,
+   "scaling": "power",
+   "onHit": {
+    "status": "bleed",
+    "chanceBp": 1500,
+    "stacks": 1,
+    "magnitude": 6
+   }
+  },
+  {
+   "id": "WPN-023",
+   "family": "OFFICE",
+   "behavior": "projectile",
+   "baseDamage": 52,
+   "intervalMs": 2000,
+   "range": 450,
+   "scaling": "power",
+   "projectileSpeed": 600,
+   "knockback": 90
+  },
+  {
+   "id": "WPN-024",
+   "family": "OFFICE",
+   "behavior": "projectile",
+   "baseDamage": 46,
+   "intervalMs": 1600,
+   "range": 400,
+   "scaling": "power",
+   "projectileSpeed": 1000,
+   "onHit": {
+    "status": "weakened",
+    "chanceBp": 5000,
+    "stacks": 1,
+    "magnitude": 2000
+   }
+  },
+  {
+   "id": "WPN-025",
+   "family": "HEAVY",
+   "behavior": "swing",
+   "baseDamage": 60,
+   "intervalMs": 1900,
+   "range": 80,
+   "scaling": "power",
+   "cleave": 2,
+   "knockback": 140
+  },
+  {
+   "id": "WPN-026",
+   "family": "HEAVY",
+   "behavior": "swing",
+   "baseDamage": 54,
+   "intervalMs": 1800,
+   "range": 75,
+   "scaling": "power",
+   "knockback": 100,
+   "onHit": {
+    "status": "chill",
+    "chanceBp": 6000,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-027",
+   "family": "HEAVY",
+   "behavior": "swing",
+   "baseDamage": 82,
+   "intervalMs": 2200,
+   "range": 75,
+   "scaling": "power",
+   "knockback": 180,
+   "staggerMs": 400
+  },
+  {
+   "id": "WPN-028",
+   "family": "HEAVY",
+   "behavior": "swing",
+   "baseDamage": 95,
+   "intervalMs": 2800,
+   "range": 75,
+   "scaling": "power",
+   "cleave": 3,
+   "knockback": 160,
+   "staggerMs": 400
+  },
+  {
+   "id": "WPN-029",
+   "family": "HEAVY",
+   "behavior": "swing",
+   "baseDamage": 75,
+   "intervalMs": 2300,
+   "range": 70,
+   "scaling": "power",
+   "knockback": 220
+  },
+  {
+   "id": "WPN-030",
+   "family": "HEAVY",
+   "behavior": "swing",
+   "baseDamage": 110,
+   "intervalMs": 3000,
+   "range": 100,
+   "scaling": "power",
+   "cleave": 4,
+   "knockback": 230,
+   "staggerMs": 500
+  },
+  {
+   "id": "WPN-031",
+   "family": "BALLISTIC",
+   "behavior": "projectile",
+   "baseDamage": 12,
+   "intervalMs": 500,
+   "range": 400,
+   "scaling": "power",
+   "projectileSpeed": 1300
+  },
+  {
+   "id": "WPN-032",
+   "family": "BALLISTIC",
+   "behavior": "projectile",
+   "baseDamage": 34,
+   "intervalMs": 1250,
+   "range": 520,
+   "scaling": "power",
+   "projectileSpeed": 1400
+  },
+  {
+   "id": "WPN-033",
+   "family": "BALLISTIC",
+   "behavior": "projectile",
+   "baseDamage": 40,
+   "intervalMs": 1600,
+   "range": 220,
+   "scaling": "power",
+   "projectileSpeed": 1500,
+   "splashRadius": 70,
+   "knockback": 60
+  },
+  {
+   "id": "WPN-034",
+   "family": "BALLISTIC",
+   "behavior": "burst",
+   "baseDamage": 12,
+   "intervalMs": 1000,
+   "range": 380,
+   "scaling": "power",
+   "hits": 3,
+   "hitGapMs": 80,
+   "projectileSpeed": 1600
+  },
+  {
+   "id": "WPN-035",
+   "family": "BALLISTIC",
+   "behavior": "burst",
+   "baseDamage": 16,
+   "intervalMs": 1300,
+   "range": 520,
+   "scaling": "power",
+   "hits": 3,
+   "hitGapMs": 100,
+   "projectileSpeed": 1800
+  },
+  {
+   "id": "WPN-036",
+   "family": "BALLISTIC",
+   "behavior": "burst",
+   "baseDamage": 10,
+   "intervalMs": 1400,
+   "range": 460,
+   "scaling": "power",
+   "hits": 5,
+   "hitGapMs": 70,
+   "projectileSpeed": 1800
+  },
+  {
+   "id": "WPN-037",
+   "family": "PRECISION",
+   "behavior": "projectile",
+   "baseDamage": 26,
+   "intervalMs": 1200,
+   "range": 500,
+   "scaling": "power",
+   "projectileSpeed": 1100
+  },
+  {
+   "id": "WPN-038",
+   "family": "PRECISION",
+   "behavior": "projectile",
+   "baseDamage": 18,
+   "intervalMs": 800,
+   "range": 380,
+   "scaling": "power",
+   "projectileSpeed": 1200,
+   "critChanceBp": 1500
+  },
+  {
+   "id": "WPN-039",
+   "family": "PRECISION",
+   "behavior": "projectile",
+   "baseDamage": 48,
+   "intervalMs": 1900,
+   "range": 650,
+   "scaling": "power",
+   "projectileSpeed": 1400,
+   "critChanceBp": 800
+  },
+  {
+   "id": "WPN-040",
+   "family": "PRECISION",
+   "behavior": "projectile",
+   "baseDamage": 62,
+   "intervalMs": 2300,
+   "range": 600,
+   "scaling": "power",
+   "projectileSpeed": 1600,
+   "penetrationBp": 2000
+  },
+  {
+   "id": "WPN-041",
+   "family": "PRECISION",
+   "behavior": "projectile",
+   "baseDamage": 88,
+   "intervalMs": 3000,
+   "range": 900,
+   "scaling": "power",
+   "projectileSpeed": 2200,
+   "critChanceBp": 1500
+  },
+  {
+   "id": "WPN-042",
+   "family": "PRECISION",
+   "behavior": "projectile",
+   "baseDamage": 120,
+   "intervalMs": 3500,
+   "range": 950,
+   "scaling": "power",
+   "projectileSpeed": 2400,
+   "critChanceBp": 3000,
+   "critMultBp": 5000
+  },
+  {
+   "id": "WPN-043",
+   "family": "EXPLOSIVE",
+   "behavior": "projectile",
+   "baseDamage": 22,
+   "intervalMs": 1500,
+   "range": 250,
+   "scaling": "power",
+   "projectileSpeed": 900,
+   "splashRadius": 80
+  },
+  {
+   "id": "WPN-044",
+   "family": "EXPLOSIVE",
+   "behavior": "projectile",
+   "baseDamage": 40,
+   "intervalMs": 2600,
+   "range": 350,
+   "scaling": "power",
+   "projectileSpeed": 400,
+   "splashRadius": 100,
+   "knockback": 60
+  },
+  {
+   "id": "WPN-045",
+   "family": "EXPLOSIVE",
+   "behavior": "swing",
+   "baseDamage": 30,
+   "intervalMs": 1800,
+   "range": 120,
+   "scaling": "power",
+   "cleave": 4,
+   "onHit": {
+    "status": "burn",
+    "chanceBp": 2000,
+    "stacks": 1,
+    "magnitude": 8
+   }
+  },
+  {
+   "id": "WPN-046",
+   "family": "EXPLOSIVE",
+   "behavior": "projectile",
+   "baseDamage": 42,
+   "intervalMs": 2600,
+   "range": 600,
+   "scaling": "power",
+   "projectileSpeed": 700,
+   "splashRadius": 110,
+   "knockback": 70
+  },
+  {
+   "id": "WPN-047",
+   "family": "EXPLOSIVE",
+   "behavior": "projectile",
+   "baseDamage": 70,
+   "intervalMs": 3200,
+   "range": 700,
+   "scaling": "power",
+   "projectileSpeed": 800,
+   "splashRadius": 140,
+   "knockback": 120
+  },
+  {
+   "id": "WPN-048",
+   "family": "EXPLOSIVE",
+   "behavior": "projectile",
+   "baseDamage": 90,
+   "intervalMs": 3800,
+   "range": 650,
+   "scaling": "power",
+   "projectileSpeed": 700,
+   "splashRadius": 160,
+   "onHit": {
+    "status": "burn",
+    "chanceBp": 4000,
+    "stacks": 1,
+    "magnitude": 12
+   }
+  },
+  {
+   "id": "WPN-049",
+   "family": "MECHANICAL",
+   "behavior": "beam",
+   "baseDamage": 9,
+   "intervalMs": 220,
+   "range": 60,
+   "scaling": "power"
+  },
+  {
+   "id": "WPN-050",
+   "family": "MECHANICAL",
+   "behavior": "combo",
+   "baseDamage": 9,
+   "intervalMs": 700,
+   "range": 55,
+   "scaling": "power",
+   "hits": 3,
+   "hitGapMs": 80
+  },
+  {
+   "id": "WPN-051",
+   "family": "MECHANICAL",
+   "behavior": "burst",
+   "baseDamage": 11,
+   "intervalMs": 1000,
+   "range": 320,
+   "scaling": "power",
+   "hits": 3,
+   "hitGapMs": 90,
+   "projectileSpeed": 1600
+  },
+  {
+   "id": "WPN-052",
+   "family": "MECHANICAL",
+   "behavior": "beam",
+   "baseDamage": 13,
+   "intervalMs": 250,
+   "range": 65,
+   "scaling": "power",
+   "onHit": {
+    "status": "bleed",
+    "chanceBp": 1200,
+    "stacks": 1,
+    "magnitude": 8
+   }
+  },
+  {
+   "id": "WPN-053",
+   "family": "MECHANICAL",
+   "behavior": "swing",
+   "baseDamage": 22,
+   "intervalMs": 600,
+   "range": 75,
+   "scaling": "power",
+   "cleave": 3
+  },
+  {
+   "id": "WPN-054",
+   "family": "MECHANICAL",
+   "behavior": "swing",
+   "baseDamage": 100,
+   "intervalMs": 3000,
+   "range": 70,
+   "scaling": "power",
+   "staggerMs": 500,
+   "knockback": 120
+  },
+  {
+   "id": "WPN-055",
+   "family": "ELECTRONIC",
+   "behavior": "swing",
+   "baseDamage": 22,
+   "intervalMs": 800,
+   "range": 60,
+   "scaling": "intelligence"
+  },
+  {
+   "id": "WPN-056",
+   "family": "ELECTRONIC",
+   "behavior": "projectile",
+   "baseDamage": 14,
+   "intervalMs": 700,
+   "range": 550,
+   "scaling": "intelligence",
+   "projectileSpeed": 3000,
+   "onHit": {
+    "status": "shock",
+    "chanceBp": 2500,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-057",
+   "family": "ELECTRONIC",
+   "behavior": "projectile",
+   "baseDamage": 22,
+   "intervalMs": 1400,
+   "range": 260,
+   "scaling": "intelligence",
+   "projectileSpeed": 1200,
+   "onHit": {
+    "status": "shock",
+    "chanceBp": 4000,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-058",
+   "family": "ELECTRONIC",
+   "behavior": "swing",
+   "baseDamage": 30,
+   "intervalMs": 1100,
+   "range": 60,
+   "scaling": "intelligence",
+   "onHit": {
+    "status": "shock",
+    "chanceBp": 3500,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-059",
+   "family": "ELECTRONIC",
+   "behavior": "projectile",
+   "baseDamage": 30,
+   "intervalMs": 1800,
+   "range": 380,
+   "scaling": "intelligence",
+   "projectileSpeed": 1500,
+   "splashRadius": 120,
+   "onHit": {
+    "status": "shock",
+    "chanceBp": 2000,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-060",
+   "family": "ELECTRONIC",
+   "behavior": "projectile",
+   "baseDamage": 50,
+   "intervalMs": 2800,
+   "range": 500,
+   "scaling": "intelligence",
+   "projectileSpeed": 900,
+   "splashRadius": 140,
+   "onHit": {
+    "status": "shock",
+    "chanceBp": 6000,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-061",
+   "family": "ELEMENTAL",
+   "behavior": "beam",
+   "baseDamage": 6,
+   "intervalMs": 250,
+   "range": 150,
+   "scaling": "intelligence",
+   "onHit": {
+    "status": "burn",
+    "chanceBp": 1000,
+    "stacks": 1,
+    "magnitude": 8
+   }
+  },
+  {
+   "id": "WPN-062",
+   "family": "ELEMENTAL",
+   "behavior": "beam",
+   "baseDamage": 6,
+   "intervalMs": 250,
+   "range": 160,
+   "scaling": "intelligence",
+   "onHit": {
+    "status": "chill",
+    "chanceBp": 1200,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-063",
+   "family": "ELEMENTAL",
+   "behavior": "beam",
+   "baseDamage": 7,
+   "intervalMs": 250,
+   "range": 200,
+   "scaling": "intelligence",
+   "onHit": {
+    "status": "burn",
+    "chanceBp": 1500,
+    "stacks": 1,
+    "magnitude": 10
+   }
+  },
+  {
+   "id": "WPN-064",
+   "family": "ELEMENTAL",
+   "behavior": "projectile",
+   "baseDamage": 34,
+   "intervalMs": 1500,
+   "range": 500,
+   "scaling": "intelligence",
+   "projectileSpeed": 1200,
+   "onHit": {
+    "status": "chill",
+    "chanceBp": 6000,
+    "stacks": 2
+   }
+  },
+  {
+   "id": "WPN-065",
+   "family": "ELEMENTAL",
+   "behavior": "projectile",
+   "baseDamage": 38,
+   "intervalMs": 1600,
+   "range": 480,
+   "scaling": "intelligence",
+   "projectileSpeed": 2500,
+   "onHit": {
+    "status": "shock",
+    "chanceBp": 5000,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-066",
+   "family": "ELEMENTAL",
+   "behavior": "projectile",
+   "baseDamage": 44,
+   "intervalMs": 2000,
+   "range": 550,
+   "scaling": "intelligence",
+   "projectileSpeed": 900,
+   "splashRadius": 110,
+   "onHit": {
+    "status": "chill",
+    "chanceBp": 5000,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-067",
+   "family": "MEDICAL",
+   "behavior": "heal",
+   "baseDamage": 30,
+   "intervalMs": 1500,
+   "range": 450,
+   "scaling": "intelligence"
+  },
+  {
+   "id": "WPN-068",
+   "family": "MEDICAL",
+   "behavior": "heal",
+   "baseDamage": 34,
+   "intervalMs": 1800,
+   "range": 320,
+   "scaling": "intelligence"
+  },
+  {
+   "id": "WPN-069",
+   "family": "MEDICAL",
+   "behavior": "heal",
+   "baseDamage": 22,
+   "intervalMs": 1000,
+   "range": 500,
+   "scaling": "intelligence"
+  },
+  {
+   "id": "WPN-070",
+   "family": "MEDICAL",
+   "behavior": "heal",
+   "baseDamage": 70,
+   "intervalMs": 3500,
+   "range": 200,
+   "scaling": "intelligence"
+  },
+  {
+   "id": "WPN-071",
+   "family": "MEDICAL",
+   "behavior": "heal",
+   "baseDamage": 10,
+   "intervalMs": 400,
+   "range": 260,
+   "scaling": "intelligence"
+  },
+  {
+   "id": "WPN-072",
+   "family": "MEDICAL",
+   "behavior": "heal",
+   "baseDamage": 60,
+   "intervalMs": 2500,
+   "range": 400,
+   "scaling": "intelligence"
+  },
+  {
+   "id": "WPN-073",
+   "family": "DEFENSIVE",
+   "behavior": "swing",
+   "baseDamage": 26,
+   "intervalMs": 1100,
+   "range": 60,
+   "scaling": "power",
+   "selfBarrierOfMaxHpBp": 400
+  },
+  {
+   "id": "WPN-074",
+   "family": "DEFENSIVE",
+   "behavior": "swing",
+   "baseDamage": 20,
+   "intervalMs": 900,
+   "range": 65,
+   "scaling": "power",
+   "selfBarrierOfMaxHpBp": 300
+  },
+  {
+   "id": "WPN-075",
+   "family": "DEFENSIVE",
+   "behavior": "swing",
+   "baseDamage": 18,
+   "intervalMs": 700,
+   "range": 55,
+   "scaling": "power",
+   "knockback": 50,
+   "selfBarrierOfMaxHpBp": 200
+  },
+  {
+   "id": "WPN-076",
+   "family": "DEFENSIVE",
+   "behavior": "swing",
+   "baseDamage": 24,
+   "intervalMs": 1400,
+   "range": 60,
+   "scaling": "power",
+   "knockback": 130,
+   "selfBarrierOfMaxHpBp": 300
+  },
+  {
+   "id": "WPN-077",
+   "family": "DEFENSIVE",
+   "behavior": "swing",
+   "baseDamage": 22,
+   "intervalMs": 1200,
+   "range": 60,
+   "scaling": "power",
+   "selfBarrierOfMaxHpBp": 800
+  },
+  {
+   "id": "WPN-078",
+   "family": "DEFENSIVE",
+   "behavior": "swing",
+   "baseDamage": 30,
+   "intervalMs": 1600,
+   "range": 60,
+   "scaling": "power",
+   "knockback": 150,
+   "selfBarrierOfMaxHpBp": 1000
+  },
+  {
+   "id": "WPN-079",
+   "family": "IMPROVISED",
+   "behavior": "swing",
+   "baseDamage": 16,
+   "intervalMs": 550,
+   "range": 60,
+   "scaling": "power"
+  },
+  {
+   "id": "WPN-080",
+   "family": "IMPROVISED",
+   "behavior": "swing",
+   "baseDamage": 34,
+   "intervalMs": 1200,
+   "range": 65,
+   "scaling": "power",
+   "knockback": 70,
+   "staggerMs": 300
+  },
+  {
+   "id": "WPN-081",
+   "family": "IMPROVISED",
+   "behavior": "swing",
+   "baseDamage": 26,
+   "intervalMs": 1300,
+   "range": 80,
+   "scaling": "power",
+   "cleave": 3,
+   "onHit": {
+    "status": "chill",
+    "chanceBp": 2500,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-082",
+   "family": "IMPROVISED",
+   "behavior": "swing",
+   "baseDamage": 34,
+   "intervalMs": 1300,
+   "range": 110,
+   "scaling": "power"
+  },
+  {
+   "id": "WPN-083",
+   "family": "IMPROVISED",
+   "behavior": "swing",
+   "baseDamage": 46,
+   "intervalMs": 1900,
+   "range": 70,
+   "scaling": "power",
+   "knockback": 200
+  },
+  {
+   "id": "WPN-084",
+   "family": "IMPROVISED",
+   "behavior": "swing",
+   "baseDamage": 80,
+   "intervalMs": 2600,
+   "range": 80,
+   "scaling": "power",
+   "cleave": 3,
+   "knockback": 160,
+   "staggerMs": 400
+  },
+  {
+   "id": "WPN-085",
+   "family": "MAGICAL",
+   "behavior": "projectile",
+   "baseDamage": 24,
+   "intervalMs": 1200,
+   "range": 450,
+   "scaling": "intelligence",
+   "projectileSpeed": 1000,
+   "cooldownRefundMs": 300
+  },
+  {
+   "id": "WPN-086",
+   "family": "MAGICAL",
+   "behavior": "projectile",
+   "baseDamage": 20,
+   "intervalMs": 1100,
+   "range": 420,
+   "scaling": "intelligence",
+   "projectileSpeed": 1000,
+   "onHit": {
+    "status": "weakened",
+    "chanceBp": 6000,
+    "stacks": 1,
+    "magnitude": 1500
+   }
+  },
+  {
+   "id": "WPN-087",
+   "family": "MAGICAL",
+   "behavior": "projectile",
+   "baseDamage": 34,
+   "intervalMs": 1500,
+   "range": 480,
+   "scaling": "intelligence",
+   "projectileSpeed": 1000,
+   "cooldownRefundMs": 500
+  },
+  {
+   "id": "WPN-088",
+   "family": "MAGICAL",
+   "behavior": "projectile",
+   "baseDamage": 40,
+   "intervalMs": 1700,
+   "range": 520,
+   "scaling": "intelligence",
+   "projectileSpeed": 1100,
+   "penetrationBp": 2000
+  },
+  {
+   "id": "WPN-089",
+   "family": "MAGICAL",
+   "behavior": "projectile",
+   "baseDamage": 30,
+   "intervalMs": 1500,
+   "range": 450,
+   "scaling": "intelligence",
+   "projectileSpeed": 900
+  },
+  {
+   "id": "WPN-090",
+   "family": "MAGICAL",
+   "behavior": "projectile",
+   "baseDamage": 36,
+   "intervalMs": 1500,
+   "range": 450,
+   "scaling": "intelligence",
+   "projectileSpeed": 1000,
+   "cooldownRefundMs": 900
+  },
+  {
+   "id": "WPN-091",
+   "family": "ALIEN",
+   "behavior": "beam",
+   "baseDamage": 7,
+   "intervalMs": 250,
+   "range": 180,
+   "scaling": "power",
+   "penetrationBp": 3000,
+   "onHit": {
+    "status": "shock",
+    "chanceBp": 800,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "WPN-092",
+   "family": "ALIEN",
+   "behavior": "swing",
+   "baseDamage": 28,
+   "intervalMs": 900,
+   "range": 65,
+   "scaling": "power",
+   "penetrationBp": 5000
+  },
+  {
+   "id": "WPN-093",
+   "family": "ALIEN",
+   "behavior": "projectile",
+   "baseDamage": 30,
+   "intervalMs": 1400,
+   "range": 480,
+   "scaling": "power",
+   "projectileSpeed": 1300,
+   "penetrationBp": 4000
+  },
+  {
+   "id": "WPN-094",
+   "family": "ALIEN",
+   "behavior": "projectile",
+   "baseDamage": 70,
+   "intervalMs": 2800,
+   "range": 550,
+   "scaling": "power",
+   "projectileSpeed": 900,
+   "splashRadius": 120,
+   "penetrationBp": 3000
+  },
+  {
+   "id": "WPN-095",
+   "family": "ALIEN",
+   "behavior": "projectile",
+   "baseDamage": 30,
+   "intervalMs": 1600,
+   "range": 450,
+   "scaling": "power",
+   "projectileSpeed": 1200,
+   "knockback": 220
+  },
+  {
+   "id": "WPN-096",
+   "family": "ALIEN",
+   "behavior": "projectile",
+   "baseDamage": 50,
+   "intervalMs": 3000,
+   "range": 550,
+   "scaling": "power",
+   "projectileSpeed": 700,
+   "splashRadius": 160,
+   "penetrationBp": 2000,
+   "onHit": {
+    "status": "chill",
+    "chanceBp": 8000,
+    "stacks": 2
+   }
+  },
+  {
+   "id": "MYTH-GOLDEN-SPATULA",
+   "family": "IMPROVISED",
+   "behavior": "swing",
+   "baseDamage": 50,
+   "intervalMs": 1200,
+   "range": 70,
+   "scaling": "power",
+   "knockback": 80
+  },
+  {
+   "id": "MYTH-CLIPBOARD-OF-AUTHORITY",
+   "family": "OFFICE",
+   "behavior": "projectile",
+   "baseDamage": 40,
+   "intervalMs": 1300,
+   "range": 450,
+   "scaling": "power",
+   "projectileSpeed": 1200,
+   "onHit": {
+    "status": "exposed",
+    "chanceBp": 6000,
+    "stacks": 1
+   }
+  },
+  {
+   "id": "MYTH-MANAGER-SUMMONER",
+   "family": "MAGICAL",
+   "behavior": "projectile",
+   "baseDamage": 36,
+   "intervalMs": 1400,
+   "range": 450,
+   "scaling": "intelligence",
+   "projectileSpeed": 1000
+  },
+  {
+   "id": "MYTH-CALCULATOR-OF-DOOM",
+   "family": "PRECISION",
+   "behavior": "projectile",
+   "baseDamage": 44,
+   "intervalMs": 1500,
+   "range": 500,
+   "scaling": "power",
+   "projectileSpeed": 1400,
+   "penetrationBp": 4000,
+   "onHit": {
+    "status": "weakened",
+    "chanceBp": 4000,
+    "stacks": 1,
+    "magnitude": 1500
+   }
+  },
+  {
+   "id": "MYTH-EXECUTIVE-BRIEFCASE",
+   "family": "DEFENSIVE",
+   "behavior": "swing",
+   "baseDamage": 40,
+   "intervalMs": 1200,
+   "range": 65,
+   "scaling": "power",
+   "knockback": 120,
+   "staggerMs": 400,
+   "selfBarrierOfMaxHpBp": 800
+  },
+  {
+   "id": "MYTH-POWERPOINT-CLICKER",
+   "family": "ELECTRONIC",
+   "behavior": "projectile",
+   "baseDamage": 30,
+   "intervalMs": 1000,
+   "range": 550,
+   "scaling": "intelligence",
+   "projectileSpeed": 2000
+  },
+  {
+   "id": "MYTH-GOLDEN-HANDSHAKE",
+   "family": "BLUNT",
+   "behavior": "swing",
+   "baseDamage": 85,
+   "intervalMs": 1800,
+   "range": 75,
+   "scaling": "power",
+   "knockback": 180
   }
+ ],
+ "unarmed": {
+  "SALES": {
+   "id": "UNARMED-SALES",
+   "family": "UNARMED",
+   "behavior": "combo",
+   "baseDamage": 10,
+   "intervalMs": 700,
+   "range": 50,
+   "scaling": "power",
+   "hits": 2,
+   "hitGapMs": 110
+  },
+  "SECURITY": {
+   "id": "UNARMED-SECURITY",
+   "family": "UNARMED",
+   "behavior": "swing",
+   "baseDamage": 18,
+   "intervalMs": 1100,
+   "range": 55,
+   "scaling": "power",
+   "knockback": 90
+  },
+  "IT": {
+   "id": "UNARMED-IT",
+   "family": "UNARMED",
+   "behavior": "swing",
+   "baseDamage": 14,
+   "intervalMs": 950,
+   "range": 50,
+   "scaling": "intelligence",
+   "onHit": {
+    "status": "chill",
+    "chanceBp": 1500,
+    "stacks": 1
+   }
+  },
+  "HR": {
+   "id": "UNARMED-HR",
+   "family": "UNARMED",
+   "behavior": "swing",
+   "baseDamage": 13,
+   "intervalMs": 950,
+   "range": 50,
+   "scaling": "power"
+  },
+  "ACCOUNTING": {
+   "id": "UNARMED-ACCOUNTING",
+   "family": "UNARMED",
+   "behavior": "swing",
+   "baseDamage": 15,
+   "intervalMs": 1000,
+   "range": 50,
+   "scaling": "power",
+   "staggerMs": 150
+  },
+  "MARKETING": {
+   "id": "UNARMED-MARKETING",
+   "family": "UNARMED",
+   "behavior": "swing",
+   "baseDamage": 14,
+   "intervalMs": 850,
+   "range": 50,
+   "scaling": "power",
+   "onHit": {
+    "status": "exposed",
+    "chanceBp": 1000,
+    "stacks": 1
+   }
+  }
+ }
 }

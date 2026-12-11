@@ -17,3 +17,8 @@ Rows are appended in the same column order. Versions are internal engineering bu
 | 0.2.0 | 2026-12-11 | M1 | Deterministic 10 ms battle engine: formation, 8 personalities, movement, 6 weapon behaviors, projectiles, knockback, 10 statuses, 4 reactions, 24 abilities, interception, KO prevention/revival, overtime, hard limit | COM-001, COM-003, TECH-004, COM-01–COM-10, COM-14 | combat/combat.test.ts |
 | 0.2.0 | 2026-12-11 | M1 | Headless combat bench (`npx tsx tools/sim/bench.ts`) | BALANCE §Simulation 1 | — |
 | 0.2.0 | 2026-12-11 | M1 | Combat Lab viewer: stick rigs, pause/1×/2×/4×/instant, big-moment numbers + toggle, status chips with shapes, landscape phone layout | COM-003, D-021, D-024, D-004 | manual screenshots |
+| 0.3.0 | 2026-12-11 | M2 | Effect system: dynamic, snapshot and triggered effects; persistent HP; weapon upgrades | COM-004, COR-001, D-040 | combat/combat.test.ts, company/employees.test.ts |
+| 0.3.0 | 2026-12-11 | M2 | Authored mechanics: 80 traits + full conflict matrix, 30 signatures, 30 unique profiles, 90 mastery upgrades + capstones, level-up pool, 229 gear items, 103 weapon profiles | EMP-002/003/006, ITM-001/003, D-041 | content/authored.test.ts |
+| 0.3.0 | 2026-12-11 | M2 | Employee lifecycle: generation, late recruits, XP/levels/offers, promotions, mastery, discipline/firing, dismissal, healthcare recovery, trait acquisition | EMP-001–007, COR-003, TECH-005 | company/employees.test.ts |
+| 0.3.0 | 2026-12-11 | M2 | Gear lifecycle: ownership invariants, equip/transfer/displace, upgrades, resale caps, duplicate compensation, free return on removal | ITM-001/002, TECH-007 | company/gear.test.ts |
+| 0.3.0 | 2026-12-11 | M2 | Generated-company presets in Combat Lab and bench | BALANCE §Simulation 1 | bench |

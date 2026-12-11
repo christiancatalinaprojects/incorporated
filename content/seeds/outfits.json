@@ -2,7 +2,7 @@
   {
     "id": "OUT-001",
     "name": "Plain T-Shirt",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cheap baseline",
     "source": "CONTENT_REGISTER OUT-001",
     "reviewFlags": [],
@@ -15,7 +15,7 @@
   {
     "id": "OUT-002",
     "name": "Polo Shirt",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Balanced",
     "source": "CONTENT_REGISTER OUT-002",
     "reviewFlags": [],
@@ -28,7 +28,7 @@
   {
     "id": "OUT-003",
     "name": "Hoodie",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP and modest speed tradeoff",
     "source": "CONTENT_REGISTER OUT-003",
     "reviewFlags": [],
@@ -41,7 +41,7 @@
   {
     "id": "OUT-004",
     "name": "Flannel",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER OUT-004",
     "reviewFlags": [],
@@ -54,7 +54,7 @@
   {
     "id": "OUT-005",
     "name": "Denim Jacket",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER OUT-005",
     "reviewFlags": [],
@@ -67,7 +67,7 @@
   {
     "id": "OUT-006",
     "name": "Track Jacket",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER OUT-006",
     "reviewFlags": [],
@@ -80,7 +80,7 @@
   {
     "id": "OUT-007",
     "name": "Sweater",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Moderate defense",
     "source": "CONTENT_REGISTER OUT-007",
     "reviewFlags": [],
@@ -93,7 +93,7 @@
   {
     "id": "OUT-008",
     "name": "Cardigan",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER OUT-008",
     "reviewFlags": [],
@@ -106,7 +106,7 @@
   {
     "id": "OUT-009",
     "name": "Hawaiian Shirt",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Offense vs defense tradeoff",
     "source": "CONTENT_REGISTER OUT-009",
     "reviewFlags": [],
@@ -119,7 +119,7 @@
   {
     "id": "OUT-010",
     "name": "Company Merch",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Low-cost all-rounder",
     "source": "CONTENT_REGISTER OUT-010",
     "reviewFlags": [],
@@ -132,7 +132,7 @@
   {
     "id": "OUT-011",
     "name": "Dress Shirt",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER OUT-011",
     "reviewFlags": [],
@@ -145,7 +145,7 @@
   {
     "id": "OUT-012",
     "name": "Business Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Balanced stats",
     "source": "CONTENT_REGISTER OUT-012",
     "reviewFlags": [],
@@ -158,7 +158,7 @@
   {
     "id": "OUT-013",
     "name": "Three-Piece Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense vs speed",
     "source": "CONTENT_REGISTER OUT-013",
     "reviewFlags": [],
@@ -171,7 +171,7 @@
   {
     "id": "OUT-014",
     "name": "Blazer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER OUT-014",
     "reviewFlags": [],
@@ -184,7 +184,7 @@
   {
     "id": "OUT-015",
     "name": "Executive Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power and intelligence",
     "source": "CONTENT_REGISTER OUT-015",
     "reviewFlags": [],
@@ -197,7 +197,7 @@
   {
     "id": "OUT-016",
     "name": "Pencil Skirt Set",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER OUT-016",
     "reviewFlags": [],
@@ -210,7 +210,7 @@
   {
     "id": "OUT-017",
     "name": "Waistcoat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_REGISTER OUT-017",
     "reviewFlags": [],
@@ -223,7 +223,7 @@
   {
     "id": "OUT-018",
     "name": "Tuxedo",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical damage",
     "source": "CONTENT_REGISTER OUT-018",
     "reviewFlags": [],
@@ -236,7 +236,7 @@
   {
     "id": "OUT-019",
     "name": "Power Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Offense vs HP",
     "source": "CONTENT_REGISTER OUT-019",
     "reviewFlags": [],
@@ -249,7 +249,7 @@
   {
     "id": "OUT-020",
     "name": "Pinstripe Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Salary efficiency candidate",
     "source": "CONTENT_REGISTER OUT-020",
     "reviewFlags": [],
@@ -262,7 +262,7 @@
   {
     "id": "OUT-021",
     "name": "Safety Vest",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Minor defense",
     "source": "CONTENT_REGISTER OUT-021",
     "reviewFlags": [],
@@ -275,7 +275,7 @@
   {
     "id": "OUT-022",
     "name": "Kevlar Vest",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense vs movement",
     "source": "CONTENT_REGISTER OUT-022",
     "reviewFlags": [],
@@ -288,7 +288,7 @@
   {
     "id": "OUT-023",
     "name": "Hard Shell Jacket",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER OUT-023",
     "reviewFlags": [],
@@ -301,7 +301,7 @@
   {
     "id": "OUT-024",
     "name": "Riot Armor",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "High mitigation vs speed",
     "source": "CONTENT_REGISTER OUT-024",
     "reviewFlags": [],
@@ -314,7 +314,7 @@
   {
     "id": "OUT-025",
     "name": "Firefighter Coat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Burn resistance",
     "source": "CONTENT_REGISTER OUT-025",
     "reviewFlags": [],
@@ -327,7 +327,7 @@
   {
     "id": "OUT-026",
     "name": "Insulated Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Chill resistance",
     "source": "CONTENT_REGISTER OUT-026",
     "reviewFlags": [],
@@ -340,7 +340,7 @@
   {
     "id": "OUT-027",
     "name": "Lab Coat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence vs HP",
     "source": "CONTENT_REGISTER OUT-027",
     "reviewFlags": [],
@@ -353,7 +353,7 @@
   {
     "id": "OUT-028",
     "name": "Hazmat Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Poison resistance",
     "source": "CONTENT_REGISTER OUT-028",
     "reviewFlags": [],
@@ -366,7 +366,7 @@
   {
     "id": "OUT-029",
     "name": "Padded Coveralls",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Stun resistance",
     "source": "CONTENT_REGISTER OUT-029",
     "reviewFlags": [],
@@ -379,7 +379,7 @@
   {
     "id": "OUT-030",
     "name": "Bomb Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "High defense slow movement",
     "source": "CONTENT_REGISTER OUT-030",
     "reviewFlags": [],
@@ -392,7 +392,7 @@
   {
     "id": "OUT-031",
     "name": "Gym Tank",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER OUT-031",
     "reviewFlags": [],
@@ -405,7 +405,7 @@
   {
     "id": "OUT-032",
     "name": "Basketball Jersey",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER OUT-032",
     "reviewFlags": [],
@@ -418,7 +418,7 @@
   {
     "id": "OUT-033",
     "name": "Boxing Robe",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Unarmed output",
     "source": "CONTENT_REGISTER OUT-033",
     "reviewFlags": [],
@@ -431,7 +431,7 @@
   {
     "id": "OUT-034",
     "name": "Running Kit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER OUT-034",
     "reviewFlags": [],
@@ -444,7 +444,7 @@
   {
     "id": "OUT-035",
     "name": "Wrestling Singlet",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP and power",
     "source": "CONTENT_REGISTER OUT-035",
     "reviewFlags": [],
@@ -457,7 +457,7 @@
   {
     "id": "OUT-036",
     "name": "Cycling Kit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Speed vs defense",
     "source": "CONTENT_REGISTER OUT-036",
     "reviewFlags": [],
@@ -470,7 +470,7 @@
   {
     "id": "OUT-037",
     "name": "Martial Arts Gi",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit",
     "source": "CONTENT_REGISTER OUT-037",
     "reviewFlags": [],
@@ -483,7 +483,7 @@
   {
     "id": "OUT-038",
     "name": "Football Pads",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Stagger resistance",
     "source": "CONTENT_REGISTER OUT-038",
     "reviewFlags": [],
@@ -496,7 +496,7 @@
   {
     "id": "OUT-039",
     "name": "Compression Gear",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed vs HP",
     "source": "CONTENT_REGISTER OUT-039",
     "reviewFlags": [],
@@ -509,7 +509,7 @@
   {
     "id": "OUT-040",
     "name": "Champion Tracksuit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Balanced athletic boost",
     "source": "CONTENT_REGISTER OUT-040",
     "reviewFlags": [],
@@ -522,7 +522,7 @@
   {
     "id": "OUT-041",
     "name": "Mascot Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP vs speed",
     "source": "CONTENT_REGISTER OUT-041",
     "reviewFlags": [],
@@ -535,7 +535,7 @@
   {
     "id": "OUT-042",
     "name": "Clown Costume",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Odd crit tradeoff",
     "source": "CONTENT_REGISTER OUT-042",
     "reviewFlags": [],
@@ -548,7 +548,7 @@
   {
     "id": "OUT-043",
     "name": "Pirate Coat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER OUT-043",
     "reviewFlags": [],
@@ -561,7 +561,7 @@
   {
     "id": "OUT-044",
     "name": "Wizard Robe",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ability output",
     "source": "CONTENT_REGISTER OUT-044",
     "reviewFlags": [],
@@ -574,7 +574,7 @@
   {
     "id": "OUT-045",
     "name": "Ninja Outfit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement and crit",
     "source": "CONTENT_REGISTER OUT-045",
     "reviewFlags": [],
@@ -587,7 +587,7 @@
   {
     "id": "OUT-046",
     "name": "Knight Costume",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER OUT-046",
     "reviewFlags": [],
@@ -600,7 +600,7 @@
   {
     "id": "OUT-047",
     "name": "Chef Uniform",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing output",
     "source": "CONTENT_REGISTER OUT-047",
     "reviewFlags": [],
@@ -613,7 +613,7 @@
   {
     "id": "OUT-048",
     "name": "Detective Coat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Precision output",
     "source": "CONTENT_REGISTER OUT-048",
     "reviewFlags": [],
@@ -626,7 +626,7 @@
   {
     "id": "OUT-049",
     "name": "Superhero Cape Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power vs defense",
     "source": "CONTENT_REGISTER OUT-049",
     "reviewFlags": [],
@@ -639,7 +639,7 @@
   {
     "id": "OUT-050",
     "name": "Inflatable Dinosaur",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Large HP slow movement",
     "source": "CONTENT_REGISTER OUT-050",
     "reviewFlags": [],
@@ -652,7 +652,7 @@
   {
     "id": "OUT-051",
     "name": "Smart Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER OUT-051",
     "reviewFlags": [],
@@ -665,7 +665,7 @@
   {
     "id": "OUT-052",
     "name": "Exoskeleton",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power and defense",
     "source": "CONTENT_REGISTER OUT-052",
     "reviewFlags": [],
@@ -678,7 +678,7 @@
   {
     "id": "OUT-053",
     "name": "Powered Vest",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER OUT-053",
     "reviewFlags": [],
@@ -691,7 +691,7 @@
   {
     "id": "OUT-054",
     "name": "Carbon Fiber Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mobility and defense",
     "source": "CONTENT_REGISTER OUT-054",
     "reviewFlags": [],
@@ -704,7 +704,7 @@
   {
     "id": "OUT-055",
     "name": "Holographic Jacket",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support output",
     "source": "CONTENT_REGISTER OUT-055",
     "reviewFlags": [],
@@ -717,7 +717,7 @@
   {
     "id": "OUT-056",
     "name": "Nano Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mitigation",
     "source": "CONTENT_REGISTER OUT-056",
     "reviewFlags": [],
@@ -730,7 +730,7 @@
   {
     "id": "OUT-057",
     "name": "Cooling Armor",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Status resistance",
     "source": "CONTENT_REGISTER OUT-057",
     "reviewFlags": [],
@@ -743,7 +743,7 @@
   {
     "id": "OUT-058",
     "name": "Cybernetic Harness",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mechanical output",
     "source": "CONTENT_REGISTER OUT-058",
     "reviewFlags": [],
@@ -756,7 +756,7 @@
   {
     "id": "OUT-059",
     "name": "Space Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Alien output",
     "source": "CONTENT_REGISTER OUT-059",
     "reviewFlags": [],
@@ -769,7 +769,7 @@
   {
     "id": "OUT-060",
     "name": "Executive Prototype",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "High output and expensive investment",
     "source": "CONTENT_REGISTER OUT-060",
     "reviewFlags": [],

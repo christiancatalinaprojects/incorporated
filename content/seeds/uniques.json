@@ -2,7 +2,7 @@
   {
     "id": "UNQ-001",
     "name": "Chad — The Closer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Closing Momentum",
     "source": "CONTENT_REGISTER UNQ-001",
     "reviewFlags": [],
@@ -19,7 +19,7 @@
   {
     "id": "UNQ-002",
     "name": "Vinny — The Negotiator",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Negotiator",
     "source": "CONTENT_REGISTER UNQ-002",
     "reviewFlags": [],
@@ -36,7 +36,7 @@
   {
     "id": "UNQ-003",
     "name": "Derek — The Hustler",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Hustle Culture",
     "source": "CONTENT_REGISTER UNQ-003",
     "reviewFlags": [],
@@ -53,7 +53,7 @@
   {
     "id": "UNQ-004",
     "name": "Mia — The Silver Tongue",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Silver Tongue",
     "source": "CONTENT_REGISTER UNQ-004",
     "reviewFlags": [],
@@ -70,7 +70,7 @@
   {
     "id": "UNQ-005",
     "name": "Frank — The Veteran",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Old Hand",
     "source": "CONTENT_REGISTER UNQ-005",
     "reviewFlags": [],
@@ -87,7 +87,7 @@
   {
     "id": "UNQ-006",
     "name": "Big Mike — The Human Wall",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Human Wall",
     "source": "CONTENT_REGISTER UNQ-006",
     "reviewFlags": [],
@@ -104,7 +104,7 @@
   {
     "id": "UNQ-007",
     "name": "Grandpa Joe — The Retiree",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Retirement Plan",
     "source": "CONTENT_REGISTER UNQ-007",
     "reviewFlags": [],
@@ -121,7 +121,7 @@
   {
     "id": "UNQ-008",
     "name": "Rocco — The Bouncer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Door Policy",
     "source": "CONTENT_REGISTER UNQ-008",
     "reviewFlags": [],
@@ -138,7 +138,7 @@
   {
     "id": "UNQ-009",
     "name": "Valerie — The Bodyguard",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature VIP Detail",
     "source": "CONTENT_REGISTER UNQ-009",
     "reviewFlags": [],
@@ -155,7 +155,7 @@
   {
     "id": "UNQ-010",
     "name": "Sergeant Briggs — The Drill Sergeant",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Drill Routine",
     "source": "CONTENT_REGISTER UNQ-010",
     "reviewFlags": [],
@@ -172,7 +172,7 @@
   {
     "id": "UNQ-011",
     "name": "Zero — The Hacker",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Zero Day",
     "source": "CONTENT_REGISTER UNQ-011",
     "reviewFlags": [],
@@ -189,7 +189,7 @@
   {
     "id": "UNQ-012",
     "name": "Linus — The Engineer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Overengineered",
     "source": "CONTENT_REGISTER UNQ-012",
     "reviewFlags": [],
@@ -206,7 +206,7 @@
   {
     "id": "UNQ-013",
     "name": "Dexter — The Mad Scientist",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Experiment",
     "source": "CONTENT_REGISTER UNQ-013",
     "reviewFlags": [],
@@ -223,7 +223,7 @@
   {
     "id": "UNQ-014",
     "name": "Patch — The Tech Support Guy",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Ticket Resolved",
     "source": "CONTENT_REGISTER UNQ-014",
     "reviewFlags": [],
@@ -240,7 +240,7 @@
   {
     "id": "UNQ-015",
     "name": "404 — The Unknown Employee",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Unknown Process",
     "source": "CONTENT_REGISTER UNQ-015",
     "reviewFlags": [],
@@ -257,7 +257,7 @@
   {
     "id": "UNQ-016",
     "name": "Linda — The Office Mom",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Office Mom",
     "source": "CONTENT_REGISTER UNQ-016",
     "reviewFlags": [],
@@ -274,7 +274,7 @@
   {
     "id": "UNQ-017",
     "name": "Patricia — The Terminator",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Termination Specialist",
     "source": "CONTENT_REGISTER UNQ-017",
     "reviewFlags": [],
@@ -291,7 +291,7 @@
   {
     "id": "UNQ-018",
     "name": "Sunny — The Motivational Speaker",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Pep Talk",
     "source": "CONTENT_REGISTER UNQ-018",
     "reviewFlags": [],
@@ -308,7 +308,7 @@
   {
     "id": "UNQ-019",
     "name": "Gwen — The Therapist",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Counseling",
     "source": "CONTENT_REGISTER UNQ-019",
     "reviewFlags": [],
@@ -325,7 +325,7 @@
   {
     "id": "UNQ-020",
     "name": "Margaret — The Rulebook",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Policy Enforcer",
     "source": "CONTENT_REGISTER UNQ-020",
     "reviewFlags": [],
@@ -342,7 +342,7 @@
   {
     "id": "UNQ-021",
     "name": "Bernard — The Penny Pincher",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Penny Pincher",
     "source": "CONTENT_REGISTER UNQ-021",
     "reviewFlags": [],
@@ -359,7 +359,7 @@
   {
     "id": "UNQ-022",
     "name": "Warren — The Investor",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature War Chest",
     "source": "CONTENT_REGISTER UNQ-022",
     "reviewFlags": [],
@@ -376,7 +376,7 @@
   {
     "id": "UNQ-023",
     "name": "Felix — The Tax Wizard",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Tax Wizard",
     "source": "CONTENT_REGISTER UNQ-023",
     "reviewFlags": [],
@@ -393,7 +393,7 @@
   {
     "id": "UNQ-024",
     "name": "Penny — The Undervalued",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Undervalued",
     "source": "CONTENT_REGISTER UNQ-024",
     "reviewFlags": [],
@@ -410,7 +410,7 @@
   {
     "id": "UNQ-025",
     "name": "Off-Books Eric — The Creative Accountant",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Creative Ledger",
     "source": "CONTENT_REGISTER UNQ-025; renamed from \"Enron Eric — The Creative Accountant\" (D-019)",
     "reviewFlags": [],
@@ -427,7 +427,7 @@
   {
     "id": "UNQ-026",
     "name": "Lola — The Influencer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Following",
     "source": "CONTENT_REGISTER UNQ-026",
     "reviewFlags": [],
@@ -444,7 +444,7 @@
   {
     "id": "UNQ-027",
     "name": "Graffiti Bob — The Creative Genius",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Unconventional Genius",
     "source": "CONTENT_REGISTER UNQ-027; renamed from \"Banksy Bob — The Creative Genius\" (D-019)",
     "reviewFlags": [],
@@ -461,7 +461,7 @@
   {
     "id": "UNQ-028",
     "name": "Ace — The Brand Ambassador",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Brand Boost",
     "source": "CONTENT_REGISTER UNQ-028",
     "reviewFlags": [],
@@ -478,7 +478,7 @@
   {
     "id": "UNQ-029",
     "name": "Milo — The Mascot",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature Team Mascot",
     "source": "CONTENT_REGISTER UNQ-029",
     "reviewFlags": [],
@@ -495,7 +495,7 @@
   {
     "id": "UNQ-030",
     "name": "Karen Jr. — The PR Disaster",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fixed identity; signature PR Disaster",
     "source": "CONTENT_REGISTER UNQ-030",
     "reviewFlags": [

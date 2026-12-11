@@ -87,6 +87,8 @@ export interface UnitState {
   airborne: { fromX: number; toX: number; startMs: number; endMs: number } | null;
   landingProtectUntil: number;
   abilities: AbilityRt[];
+  dyn: import('./types').DynamicMod[];
+  lowHpUsed: Set<string>;
   koPreventionCharges: number;
   reviveAvailable: { hpBp: number } | null;
   healReceivedBp: number;
@@ -211,22 +213,27 @@ export class Battle {
     this.dynamic = { player: synP.dynamic, enemy: synE.dynamic };
 
     const build = (spec: UnitSpec, side: Side, syn: typeof synP) => {
-      const weapon = spec.weaponId && profiles.has(spec.weaponId) ? profiles.get(spec.weaponId)! : weaponFor(spec.department, spec.weaponId);
+      const rawWeapon = spec.weaponId && profiles.has(spec.weaponId) ? profiles.get(spec.weaponId)! : weaponFor(spec.department, spec.weaponId);
+      const upg = clamp(spec.weaponUpgrade ?? 0, 0, 3);
+      const weapon = upg ? { ...rawWeapon, baseDamage: applyBp(rawWeapon.baseDamage, BP + upg * 1000) } : rawWeapon;
       const baseRaw: Partial<Stats> = { ...(C.departmentBase[spec.department] as Partial<Stats>), ...spec.base };
       const snapMods = [...spec.modifiers, ...(syn.modsByUnit.get(spec.id) ?? [])];
       const { stats } = computeStats(baseRaw, snapMods);
       const rankIdx = RANK_ORDER.indexOf(spec.rank);
       const abilities = ABILITIES.filter(
-        (a) => a.department === spec.department && RANK_ORDER.indexOf(a.rank) <= rankIdx,
-      ).map((def) => ({ def, cdMs: def.trigger.type === 'periodic' ? def.trigger.initialMs : 0 }));
+        (a) => a.department === spec.department && !!a.rank && RANK_ORDER.indexOf(a.rank) <= rankIdx,
+      )
+        .concat(spec.triggered ?? [])
+        .map((def) => ({ def, cdMs: def.trigger.type === 'periodic' ? def.trigger.initialMs : 0 }));
       const u: UnitState = {
         key: `${side}:${spec.id}`, id: spec.id, name: spec.name, side, spec, weapon, family: weapon.family,
         proficient: PROFICIENCY[spec.department].includes(weapon.family),
         row: 'mid', baseRaw, snapMods, tempMods: [], stats, statsDirty: false, hp: stats.maxHp, alive: true,
         x: 0, y: 0, laneOffset: 0, attackTimerMs: 0, targetKey: null, retargetMs: 0, wildcardMs: 0,
         statuses: {}, stunImmuneUntil: 0, staggerUntil: 0, airborne: null, landingProtectUntil: 0, abilities,
+        dyn: [...(spec.dynamicMods ?? [])], lowHpUsed: new Set(),
         koPreventionCharges: spec.koPreventionCharges ?? 0, reviveAvailable: spec.reviveOnce ?? null,
-        healReceivedBp: syn.healReceivedBpByUnit.get(spec.id) ?? 0, reactionCdUntil: {}, lastAttackMs: -1,
+        healReceivedBp: (syn.healReceivedBpByUnit.get(spec.id) ?? 0) + (spec.healReceivedBp ?? 0), reactionCdUntil: {}, lastAttackMs: -1,
         report: emptyReport(spec, side, stats.maxHp),
       };
       return u;
@@ -247,6 +254,7 @@ export class Battle {
     this.applyBattleStart();
     this.placeFormation('player');
     this.placeFormation('enemy');
+    this.runBattleStartEffects();
     // Desynchronize first swings deterministically (0–40% of interval).
     for (const u of this.units) {
       u.attackTimerMs = divRound(this.attackInterval(u) * this.rng.int(4001), BP);
@@ -262,18 +270,29 @@ export class Battle {
         if (a.def.id === 'ABL-ACCOUNTING-1') {
           const add = applyBp(u.stats.intelligence, a.def.params!.defensePerIntBp!);
           u.snapMods.push({ stat: 'defense', op: 'flat', value: add, layer: 'temporary', source: a.def.id });
+          u.report.abilityUses++;
         } else if (a.def.id === 'ABL-ACCOUNTING-4') {
           const cash = (u.side === 'player' ? this.setup.playerCash : this.setup.enemyCash) ?? 0;
           const bp = Math.min(a.def.params!.maxBp!, Math.floor(Math.max(0, cash) / a.def.params!.cashPerBp!));
           u.snapMods.push({ stat: 'damageBp', op: 'flat', value: bp, layer: 'temporary', source: a.def.id });
+          u.report.abilityUses++;
         }
-        u.report.abilityUses++;
         u.statsDirty = true;
       }
       this.refreshStats(u);
-      u.hp = u.stats.maxHp;
-      u.report.startHp = u.hp;
       u.report.maxHp = u.stats.maxHp;
+      const startAbs = u.spec.startHpBp !== undefined ? applyBp(u.stats.maxHp, u.spec.startHpBp) : (u.spec.startHp ?? u.stats.maxHp);
+      u.hp = clamp(startAbs, 1, u.stats.maxHp);
+      u.report.startHp = u.hp;
+    }
+  }
+
+  /** Generic battle-start effects (traits, signatures, gear): run once positions exist; land on tick 1. */
+  private runBattleStartEffects(): void {
+    for (const u of this.units) {
+      for (const a of u.abilities) {
+        if (a.def.trigger.type === 'battleStart' && a.def.actions.length) this.runActions(u, a.def, null);
+      }
     }
   }
 
@@ -389,6 +408,26 @@ export class Battle {
     u.statsDirty = false;
   }
 
+  /** Sum of explicitly dynamic modifiers whose condition holds right now. */
+  private dynSum(u: UnitState, stat: import('./types').DynStat, tgt?: UnitState): number {
+    let sum = 0;
+    for (const d of u.dyn) {
+      if (d.stat !== stat) continue;
+      const w = d.when;
+      let ok = false;
+      switch (w.type) {
+        case 'selfHpBelowBp': ok = this.hpBp(u) < w.bp; break;
+        case 'selfHpAboveBp': ok = this.hpBp(u) > w.bp; break;
+        case 'injured': ok = u.hp < u.stats.maxHp; break;
+        case 'overtime': ok = this.overtimeLevel > 0; break;
+        case 'targetHpBelowBp': ok = !!tgt && this.hpBp(tgt) < w.bp; break;
+        case 'targetHasStatus': ok = !!tgt && !!tgt.statuses[w.status]; break;
+      }
+      if (ok) sum += d.value;
+    }
+    return sum;
+  }
+
   private speedFactorBp(u: UnitState): number {
     const haste = (u.statuses.haste?.stacks ?? 0) * C.statuses.haste.perStackBp;
     const chill = (u.statuses.chill?.stacks ?? 0) * C.statuses.chill.slowPerStackBp;
@@ -397,7 +436,7 @@ export class Battle {
 
   private attackInterval(u: UnitState): number {
     const extra = this.speedFactorBp(u) - BP;
-    return scaledIntervalMs(u.weapon.intervalMs, u.stats.attackSpeedBp + extra, C.formulas.minAttackIntervalMs);
+    return scaledIntervalMs(u.weapon.intervalMs, u.stats.attackSpeedBp + extra + this.dynSum(u, 'attackSpeedBp'), C.formulas.minAttackIntervalMs);
   }
 
   private overtimeMults(): { damageBp: number; healingBp: number } {
@@ -555,7 +594,8 @@ export class Battle {
   }
 
   private move(u: UnitState, tgt: UnitState | undefined): void {
-    const speed = divRound(u.stats.moveSpeed * TICK * this.speedFactorBp(u), BP); // milli per tick
+    const moveSpeed = clamp(u.stats.moveSpeed + this.dynSum(u, 'moveSpeed'), 10, 1000);
+    const speed = divRound(moveSpeed * TICK * this.speedFactorBp(u), BP); // milli per tick
     const minX = 0;
     const maxX = C.arena.width * M;
     if (u.spec.personality === 'COWARD') {
@@ -588,7 +628,7 @@ export class Battle {
     extraCritChance = 0, extraCritMult = 0): { amount: number; crit: boolean } {
     let amount = this.scaled(u, base, scaling);
     if (u.proficient && !isAbility) amount = applyBp(amount, BP + C.formulas.proficiencyBonusBp);
-    let add = u.stats.damageBp;
+    let add = u.stats.damageBp + this.dynSum(u, 'damageBp', tgt);
     if (isAbility) add += u.stats.abilityBp;
     if (this.hasPassive(u, 'closeTheDeal') && this.hpBp(tgt) < 3000) add += 3000;
     const dyn = this.dynamic[u.side];
@@ -602,9 +642,9 @@ export class Battle {
     amount = applyBp(amount, Math.max(1000, BP + add));
     const weak = u.statuses.weakened?.magnitude ?? 0;
     if (weak) amount = applyBp(amount, BP - weak);
-    const critChance = clamp(u.stats.critChanceBp + extraCritChance, 0, BP);
+    const critChance = clamp(u.stats.critChanceBp + extraCritChance + this.dynSum(u, 'critChanceBp', tgt), 0, BP);
     const crit = this.rng.chanceBp(critChance);
-    if (crit) amount = applyBp(amount, Math.max(BP, u.stats.critMultBp + extraCritMult));
+    if (crit) amount = applyBp(amount, Math.max(BP, u.stats.critMultBp + extraCritMult + this.dynSum(u, 'critMultBp', tgt)));
     return { amount: Math.max(0, amount), crit };
   }
 
@@ -622,6 +662,7 @@ export class Battle {
     }
     const make = (): Extract<Intent, { k: 'damage' }> => {
       const { amount, crit } = this.outgoing(u, tgt, w.baseDamage, w.scaling, false, w.critChanceBp ?? 0, w.critMultBp ?? 0);
+      if (crit) this.fireOnCrit(u);
       return {
         k: 'damage', seq: 0, src: u.key, tgt: tgt.key, amount, crit,
         pen: clamp(BP - u.stats.penetrationBp - (w.penetrationBp ?? 0), 0, BP),
@@ -670,6 +711,13 @@ export class Battle {
         }
         break;
       }
+    }
+  }
+
+  private fireOnCrit(u: UnitState): void {
+    for (const a of u.abilities) {
+      if (a.def.trigger.type !== 'onCrit' || a.cdMs > 0) continue;
+      if (this.runActions(u, a.def, null)) a.cdMs = Math.max(0, a.def.trigger.cooldownMs);
     }
   }
 
@@ -725,6 +773,7 @@ export class Battle {
     for (const a of u.abilities) {
       const trig = a.def.trigger;
       if (trig.type === 'periodic' || trig.type === 'allyLowHp') a.cdMs = Math.max(0, a.cdMs - Math.max(1, rate));
+      else if (trig.type === 'onCrit') a.cdMs = Math.max(0, a.cdMs - TICK);
       if (trig.type !== 'periodic' || a.cdMs > 0) continue;
       if (this.runActions(u, a.def, null)) {
         a.cdMs = Math.max(C.formulas.minCooldownMs, trig.cooldownMs);
@@ -765,7 +814,9 @@ export class Battle {
       action,
       targets: 'target' in action ? this.select(u, action.target, trigger, def.radius ?? 0) : [],
     }));
-    const anyTarget = plans.some((p) => p.targets.length > 0 || p.action.type === 'spreadPositive' || p.action.type === 'entitlement');
+    const anyTarget = plans.some(
+      (p) => p.targets.length > 0 || ['spreadPositive', 'entitlement', 'chargeAbilities', 'delayAbilities'].includes(p.action.type),
+    );
     if (!anyTarget) return false;
     u.report.abilityUses++;
     this.emit({ t: this.nowMs, type: 'ability', src: u.key, abilityId: def.id, name: def.name });
@@ -836,6 +887,14 @@ export class Battle {
         }
         case 'entitlement':
           this.entitlements.push({ unitId: u.id, kind: action.kind, amountBp: action.amountBp });
+          break;
+        case 'chargeAbilities':
+          for (const a of u.abilities) {
+            if (a.def.trigger.type === 'periodic') a.cdMs = Math.max(0, a.cdMs - applyBp(a.def.trigger.cooldownMs, action.fractionBp));
+          }
+          break;
+        case 'delayAbilities':
+          for (const a of u.abilities) if (a.def.trigger.type === 'periodic') a.cdMs += action.delayMs;
           break;
       }
     }
@@ -944,6 +1003,17 @@ export class Battle {
       }
     }
 
+    // Phase E2: one-time low-HP self triggers (Iron Will, Second Wind, perks).
+    for (const u of this.units) {
+      if (!u.alive || u.hp <= 0) continue;
+      for (const a of u.abilities) {
+        const trig = a.def.trigger;
+        if (trig.type !== 'selfLowHpOnce' || u.lowHpUsed.has(a.def.id) || this.hpBp(u) >= trig.thresholdBp) continue;
+        u.lowHpUsed.add(a.def.id);
+        this.runActions(u, a.def, null);
+      }
+    }
+
     // Phase F: healing (living only — can never revive) and support created this tick.
     const fresh = this.intents;
     this.intents = [];
@@ -1022,10 +1092,10 @@ export class Battle {
 
     let mult = BP;
     if (!i.tags.dot && !i.tags.reaction) {
-      const effDef = divRound(tgt.stats.defense * i.pen, BP);
+      const effDef = divRound(Math.max(0, tgt.stats.defense + this.dynSum(tgt, 'defense')) * i.pen, BP);
       mult = BP - mitigationBp(effDef, C.formulas.defenseK, C.formulas.maxDamageReductionBp);
     }
-    let taken = tgt.stats.damageTakenBp + (tgt.statuses.exposed?.stacks ?? 0) * C.statuses.exposed.perStackBp;
+    let taken = tgt.stats.damageTakenBp + this.dynSum(tgt, 'damageTakenBp') + (tgt.statuses.exposed?.stacks ?? 0) * C.statuses.exposed.perStackBp;
     const auraHolder = this.units.find(
       (a) => a.alive && a.side === tgt.side && this.hasPassive(a, 'costReduction') && inRange(a, tgt, 220),
     );
@@ -1059,6 +1129,7 @@ export class Battle {
     const src = this.byKey.get(i.src);
     if (!tgt.alive || tgt.hp <= 0) return; // ordinary healing never revives
     let amount = applyBp(i.amount, this.overtimeMults().healingBp);
+    if (src) amount = applyBp(amount, Math.max(0, BP + this.dynSum(src, 'healingBp')));
     const poison = (tgt.statuses.poison?.stacks ?? 0) * C.statuses.poison.healReductionPerStackBp;
     amount = applyBp(amount, Math.max(0, BP - poison + tgt.healReceivedBp));
     const effective = Math.max(0, Math.min(amount, tgt.stats.maxHp - tgt.hp));

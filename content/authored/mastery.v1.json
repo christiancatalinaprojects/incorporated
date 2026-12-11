@@ -1,0 +1,3011 @@
+{
+ "version": "mastery-1.0.0",
+ "status": "Authored M2. Each base upgrade: repeatable pick (max 2) at ranks I\u2013IV; capstone variant (shares base ID) offered only at rank V. TUNABLE.",
+ "maxPicksPerBase": 2,
+ "upgrades": {
+  "MAS-001": {
+   "pick": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHpBelowBp",
+      "bp": 4000
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHpBelowBp",
+      "bp": 4000
+     },
+     "stat": "damageBp",
+     "value": 4000
+    }
+   ]
+  },
+  "MAS-002": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": 2500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": 6000
+    }
+   ]
+  },
+  "MAS-003": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 400
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "MAS-004": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Final Pitch",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "currentTarget",
+       "baseDamage": 50,
+       "scaling": "power"
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Final Pitch+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "currentTarget",
+       "baseDamage": 95,
+       "scaling": "power",
+       "staggerMs": 300
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-005": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Signed Contract",
+     "trigger": {
+      "type": "onKill"
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "self",
+       "ofMaxHpBp": 800,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Signed Contract+",
+     "trigger": {
+      "type": "onKill"
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "self",
+       "ofMaxHpBp": 1500,
+       "scaling": "intelligence"
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "damageBp",
+       "value": 2500,
+       "durationMs": 6000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-006": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 800
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 2000
+    }
+   ]
+  },
+  "MAS-007": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Momentum",
+     "trigger": {
+      "type": "onKill"
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "self",
+       "status": "haste",
+       "stacks": 1,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Momentum+",
+     "trigger": {
+      "type": "onKill"
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "self",
+       "status": "haste",
+       "stacks": 3,
+       "durationMs": 6000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-008": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 20
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 40
+    },
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "injured"
+     },
+     "stat": "attackSpeedBp",
+     "value": 1000
+    }
+   ]
+  },
+  "MAS-009": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 600
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 300
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 1500
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 800
+    }
+   ]
+  },
+  "MAS-010": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Quarter Push",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "attackSpeedBp",
+       "value": 2500,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Quarter Push+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "attackSpeedBp",
+       "value": 5000,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-011": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Commission",
+     "trigger": {
+      "type": "victory"
+     },
+     "actions": [
+      {
+       "type": "entitlement",
+       "kind": "commission",
+       "amountBp": 500
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Commission+",
+     "trigger": {
+      "type": "victory"
+     },
+     "actions": [
+      {
+       "type": "entitlement",
+       "kind": "commission",
+       "amountBp": 1500
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-012": {
+   "pick": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "exposed"
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "exposed"
+     },
+     "stat": "damageBp",
+     "value": 3500
+    }
+   ]
+  },
+  "MAS-013": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 300
+     },
+     "stat": "damageBp",
+     "value": 800
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 300
+     },
+     "stat": "damageBp",
+     "value": 1500
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 800
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ]
+  },
+  "MAS-014": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Repeat Business",
+     "trigger": {
+      "type": "victory"
+     },
+     "actions": [
+      {
+       "type": "entitlement",
+       "kind": "repeat_business",
+       "amountBp": 400
+      }
+     ]
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 300
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Repeat Business+",
+     "trigger": {
+      "type": "victory"
+     },
+     "actions": [
+      {
+       "type": "entitlement",
+       "kind": "repeat_business",
+       "amountBp": 1000
+      }
+     ]
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "MAS-015": {
+   "pick": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 500
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": -300
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 1500
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 500
+    }
+   ]
+  },
+  "MAS-016": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Human Shield",
+     "trigger": {
+      "type": "passive"
+     },
+     "actions": [],
+     "passive": "bodyguard"
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Human Shield+",
+     "trigger": {
+      "type": "passive"
+     },
+     "actions": [],
+     "passive": "bodyguard"
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 14
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 1000
+    }
+   ]
+  },
+  "MAS-017": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Protective Instinct",
+     "trigger": {
+      "type": "allyLowHp",
+      "thresholdBp": 3000,
+      "cooldownMs": 12000
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "triggerAlly",
+       "ofMaxHpBp": 1000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Protective Instinct+",
+     "trigger": {
+      "type": "allyLowHp",
+      "thresholdBp": 4000,
+      "cooldownMs": 8000
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "triggerAlly",
+       "ofMaxHpBp": 2000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-018": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "damageTakenBp",
+     "op": "flat",
+     "value": -500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "damageTakenBp",
+     "op": "flat",
+     "value": -1500
+    }
+   ]
+  },
+  "MAS-019": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Covering Position",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "mostInjuredAlly",
+       "ofMaxHpBp": 1000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Covering Position+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "mostInjuredAlly",
+       "ofMaxHpBp": 1800
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-020": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Last Line",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2500
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 2000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Last Line+",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 3500
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 3500
+      },
+      {
+       "type": "barrier",
+       "target": "allAllies",
+       "ofMaxHpBp": 800
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-021": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 800
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 2000
+    },
+    {
+     "kind": "stat",
+     "stat": "knockbackBp",
+     "op": "flat",
+     "value": 2000
+    }
+   ]
+  },
+  "MAS-022": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Crowd Control",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 4500
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "currentTarget",
+       "baseDamage": 25,
+       "scaling": "power",
+       "staggerMs": 400
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Crowd Control+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 6000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "currentTarget",
+       "baseDamage": 45,
+       "scaling": "power",
+       "staggerMs": 500,
+       "knockback": 80
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-023": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "knockbackBp",
+     "op": "flat",
+     "value": 2500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "knockbackBp",
+     "op": "flat",
+     "value": 6000
+    }
+   ]
+  },
+  "MAS-024": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Security Sweep",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "enemiesNearSelf",
+       "baseDamage": 30,
+       "scaling": "power"
+      }
+     ],
+     "radius": 130
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Security Sweep+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "enemiesNearSelf",
+       "baseDamage": 60,
+       "scaling": "power",
+       "staggerMs": 300
+      }
+     ],
+     "radius": 160
+    }
+   ]
+  },
+  "MAS-025": {
+   "pick": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "exposed"
+     },
+     "stat": "damageBp",
+     "value": 2000
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "exposed"
+     },
+     "stat": "damageBp",
+     "value": 4000
+    },
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "stun"
+     },
+     "stat": "damageBp",
+     "value": 2000
+    }
+   ]
+  },
+  "MAS-026": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 8
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 22
+    }
+   ]
+  },
+  "MAS-027": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Second Wind",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 3000
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "self",
+       "ofMaxHpBp": 1500,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Second Wind+",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 4000
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "self",
+       "ofMaxHpBp": 3000,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-028": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 1500
+    },
+    {
+     "kind": "stat",
+     "stat": "knockbackResistBp",
+     "op": "flat",
+     "value": 2000
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 4000
+    },
+    {
+     "kind": "stat",
+     "stat": "knockbackResistBp",
+     "op": "flat",
+     "value": 5000
+    }
+   ]
+  },
+  "MAS-029": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 1000
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 2500
+    }
+   ]
+  },
+  "MAS-030": {
+   "pick": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "overtime"
+     },
+     "stat": "damageTakenBp",
+     "value": -1500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "overtime"
+     },
+     "stat": "damageTakenBp",
+     "value": -3000
+    },
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "overtime"
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ]
+  },
+  "MAS-031": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Packet Loss",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "currentTarget",
+       "status": "chill",
+       "stacks": 1,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Packet Loss+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 6000,
+      "initialMs": 2000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "currentTarget",
+       "status": "chill",
+       "stacks": 2,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-032": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Access Denied",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "interrupt",
+       "target": "currentTarget",
+       "delayMs": 1500
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Access Denied+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "interrupt",
+       "target": "currentTarget",
+       "delayMs": 3000
+      },
+      {
+       "type": "status",
+       "target": "currentTarget",
+       "status": "shock",
+       "stacks": 1,
+       "durationMs": 3000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-033": {
+   "pick": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "shock"
+     },
+     "stat": "damageBp",
+     "value": 1500
+    },
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "chill"
+     },
+     "stat": "damageBp",
+     "value": 1000
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "shock"
+     },
+     "stat": "damageBp",
+     "value": 3500
+    },
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "chill"
+     },
+     "stat": "damageBp",
+     "value": 2500
+    }
+   ]
+  },
+  "MAS-034": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 1500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 4000
+    }
+   ]
+  },
+  "MAS-035": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Root Access",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 20000,
+      "initialMs": 10000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "shock",
+       "stacks": 1,
+       "durationMs": 2000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Root Access+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 7000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "shock",
+       "stacks": 1,
+       "durationMs": 3000
+      },
+      {
+       "type": "interrupt",
+       "target": "allEnemies",
+       "delayMs": 1500
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-036": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 600
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 1600
+    },
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 600
+    }
+   ]
+  },
+  "MAS-037": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponUpgradedAtLeast",
+      "n": 1
+     },
+     "stat": "damageBp",
+     "value": 1200
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponUpgradedAtLeast",
+      "n": 1
+     },
+     "stat": "damageBp",
+     "value": 3000
+    }
+   ]
+  },
+  "MAS-038": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELECTRONIC"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELECTRONIC"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 3500
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELECTRONIC"
+      ]
+     },
+     "stat": "statusPowerBp",
+     "value": 2000
+    }
+   ]
+  },
+  "MAS-039": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "MECHANICAL"
+      ]
+     },
+     "stat": "attackSpeedBp",
+     "value": 1200
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "MECHANICAL"
+      ]
+     },
+     "stat": "attackSpeedBp",
+     "value": 3000
+    }
+   ]
+  },
+  "MAS-040": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ALIEN",
+       "ELECTRONIC",
+       "MECHANICAL"
+      ]
+     },
+     "stat": "penetrationBp",
+     "value": 1200
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ALIEN",
+       "ELECTRONIC",
+       "MECHANICAL"
+      ]
+     },
+     "stat": "penetrationBp",
+     "value": 3000
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ALIEN",
+       "ELECTRONIC",
+       "MECHANICAL"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1000
+    }
+   ]
+  },
+  "MAS-041": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 1200
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 3000
+    }
+   ]
+  },
+  "MAS-042": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Priority Ticket",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "highestPowerAlly",
+       "stat": "attackSpeedBp",
+       "value": 1500,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Priority Ticket+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "highestPowerAlly",
+       "stat": "attackSpeedBp",
+       "value": 3000,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-043": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Load Balancer",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "otherAllies2",
+       "status": "haste",
+       "stacks": 1,
+       "durationMs": 3000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Load Balancer+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allAllies",
+       "status": "haste",
+       "stacks": 1,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-044": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 2000
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 5000
+    },
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 800
+    }
+   ]
+  },
+  "MAS-045": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "System Restore",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "chargeAbilities",
+       "fractionBp": 3000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "System Restore+",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "chargeAbilities",
+       "fractionBp": 7000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-046": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 1200
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 3000
+    }
+   ]
+  },
+  "MAS-047": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Triage",
+     "trigger": {
+      "type": "allyLowHp",
+      "thresholdBp": 3000,
+      "cooldownMs": 12000
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "triggerAlly",
+       "ofMaxHpBp": 800,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Triage+",
+     "trigger": {
+      "type": "allyLowHp",
+      "thresholdBp": 4000,
+      "cooldownMs": 8000
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "triggerAlly",
+       "ofMaxHpBp": 1600,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-048": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Recovery Plan",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "mostInjuredAlly",
+       "ofMaxHpBp": 500,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Recovery Plan+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 3500
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "mostInjuredAlly",
+       "ofMaxHpBp": 900,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-049": {
+   "pick": [
+    {
+     "kind": "meta",
+     "key": "treatmentCostBp",
+     "value": -1000
+    },
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "meta",
+     "key": "treatmentCostBp",
+     "value": -2500
+    },
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 1500
+    }
+   ]
+  },
+  "MAS-050": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Critical Care",
+     "trigger": {
+      "type": "allyLowHp",
+      "thresholdBp": 2000,
+      "cooldownMs": 18000
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "triggerAlly",
+       "ofMaxHpBp": 1500,
+       "scaling": "intelligence"
+      },
+      {
+       "type": "barrier",
+       "target": "triggerAlly",
+       "ofMaxHpBp": 800
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Critical Care+",
+     "trigger": {
+      "type": "allyLowHp",
+      "thresholdBp": 3000,
+      "cooldownMs": 12000
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "triggerAlly",
+       "ofMaxHpBp": 2500,
+       "scaling": "intelligence"
+      },
+      {
+       "type": "barrier",
+       "target": "triggerAlly",
+       "ofMaxHpBp": 1500
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-051": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Clear the Air",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "cleanse",
+       "target": "mostAfflictedAlly",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Clear the Air+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 6000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "cleanse",
+       "target": "mostAfflictedAlly",
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-052": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Stress Management",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "statusResistBp",
+       "value": 1000,
+       "durationMs": 15000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Stress Management+",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "statusResistBp",
+       "value": 2500,
+       "durationMs": 30000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-053": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Support Line",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 11000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "mostAfflictedAlly",
+       "ofMaxHpBp": 800
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Support Line+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "mostAfflictedAlly",
+       "ofMaxHpBp": 1500
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-054": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 1500
+    },
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 3000
+    },
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 1500
+    }
+   ]
+  },
+  "MAS-055": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Intervention",
+     "trigger": {
+      "type": "allyLowHp",
+      "thresholdBp": 3000,
+      "cooldownMs": 15000
+     },
+     "actions": [
+      {
+       "type": "cleanse",
+       "target": "triggerAlly",
+       "count": 3
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Intervention+",
+     "trigger": {
+      "type": "allyLowHp",
+      "thresholdBp": 4000,
+      "cooldownMs": 10000
+     },
+     "actions": [
+      {
+       "type": "cleanse",
+       "target": "triggerAlly",
+       "count": 3
+      },
+      {
+       "type": "barrier",
+       "target": "triggerAlly",
+       "ofMaxHpBp": 1200
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-056": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Pep Rally",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 500,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Pep Rally+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 1200,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-057": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 2500
+    }
+   ]
+  },
+  "MAS-058": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Team Spirit",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "attackSpeedBp",
+       "value": 500,
+       "durationMs": 10000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Team Spirit+",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "attackSpeedBp",
+       "value": 1200,
+       "durationMs": 15000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-059": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Employee Spotlight",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "otherAllies2",
+       "stat": "damageBp",
+       "value": 800,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Employee Spotlight+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "otherAllies2",
+       "stat": "damageBp",
+       "value": 1800,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-060": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Inspiring Speech",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 18000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 1000,
+       "durationMs": 5000
+      },
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "attackSpeedBp",
+       "value": 500,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Inspiring Speech+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 14000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 2000,
+       "durationMs": 6000
+      },
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "attackSpeedBp",
+       "value": 1200,
+       "durationMs": 6000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-061": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 250
+     },
+     "stat": "damageBp",
+     "value": 700
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 250
+     },
+     "stat": "damageBp",
+     "value": 1200
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 750
+     },
+     "stat": "damageBp",
+     "value": 1200
+    }
+   ]
+  },
+  "MAS-062": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "ownsAssetTag",
+      "tag": "any",
+      "n": 5
+     },
+     "stat": "damageBp",
+     "value": 800
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "ownsAssetTag",
+      "tag": "any",
+      "n": 5
+     },
+     "stat": "damageBp",
+     "value": 1500
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "ownsAssetTag",
+      "tag": "any",
+      "n": 12
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ]
+  },
+  "MAS-063": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 400
+     },
+     "stat": "damageTakenBp",
+     "value": -600
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 400
+     },
+     "stat": "damageTakenBp",
+     "value": -1500
+    }
+   ]
+  },
+  "MAS-064": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 1200
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": -4
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 3000
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": -6
+    }
+   ]
+  },
+  "MAS-065": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 150
+     },
+     "stat": "damageBp",
+     "value": 400
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 600
+     },
+     "stat": "damageBp",
+     "value": 300
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 150
+     },
+     "stat": "damageBp",
+     "value": 800
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 600
+     },
+     "stat": "damageBp",
+     "value": 700
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 1500
+     },
+     "stat": "damageBp",
+     "value": 500
+    }
+   ]
+  },
+  "MAS-066": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 6
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 16
+    },
+    {
+     "kind": "stat",
+     "stat": "damageTakenBp",
+     "op": "flat",
+     "value": -500
+    }
+   ]
+  },
+  "MAS-067": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Cost Audit",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageTakenBp",
+       "value": -500,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Cost Audit+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageTakenBp",
+       "value": -1200,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-068": {
+   "pick": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "selfHpBelowBp",
+      "bp": 4000
+     },
+     "stat": "damageTakenBp",
+     "value": -1200
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "selfHpBelowBp",
+      "bp": 4000
+     },
+     "stat": "damageTakenBp",
+     "value": -3000
+    }
+   ]
+  },
+  "MAS-069": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 2000
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 5000
+    }
+   ]
+  },
+  "MAS-070": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Audit Complete",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 1500
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Audit Complete+",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "allAllies",
+       "ofMaxHpBp": 800
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-071": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Margin Improvement",
+     "trigger": {
+      "type": "victory"
+     },
+     "actions": [
+      {
+       "type": "entitlement",
+       "kind": "margin_improvement",
+       "amountBp": 500
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Margin Improvement+",
+     "trigger": {
+      "type": "victory"
+     },
+     "actions": [
+      {
+       "type": "entitlement",
+       "kind": "margin_improvement",
+       "amountBp": 1500
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-072": {
+   "pick": [
+    {
+     "kind": "meta",
+     "key": "gearCostBp",
+     "value": -800
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "meta",
+     "key": "gearCostBp",
+     "value": -2000
+    },
+    {
+     "kind": "meta",
+     "key": "treatmentCostBp",
+     "value": -1000
+    }
+   ]
+  },
+  "MAS-073": {
+   "pick": [
+    {
+     "kind": "meta",
+     "key": "event:forecast",
+     "value": 1
+    },
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "meta",
+     "key": "event:forecast",
+     "value": 1
+    },
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 12
+    },
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 500
+    }
+   ]
+  },
+  "MAS-074": {
+   "pick": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 400
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 1200
+    }
+   ]
+  },
+  "MAS-075": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Quarterly Report",
+     "trigger": {
+      "type": "victory"
+     },
+     "actions": [
+      {
+       "type": "entitlement",
+       "kind": "quarterly_report",
+       "amountBp": 700
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Quarterly Report+",
+     "trigger": {
+      "type": "victory"
+     },
+     "actions": [
+      {
+       "type": "entitlement",
+       "kind": "quarterly_report",
+       "amountBp": 1800
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-076": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Audience Reach",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "otherAllies2",
+       "status": "haste",
+       "stacks": 1,
+       "durationMs": 3000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Audience Reach+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allAllies",
+       "status": "haste",
+       "stacks": 1,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-077": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 2500
+    }
+   ]
+  },
+  "MAS-078": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Share Button",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 14000,
+      "initialMs": 7000
+     },
+     "actions": [
+      {
+       "type": "spreadPositive",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Share Button+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "spreadPositive",
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-079": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Trending",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 400,
+       "durationMs": 6000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Trending+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 1000,
+       "durationMs": 8000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-080": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Viral Moment",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 20000,
+      "initialMs": 9000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "attackSpeedBp",
+       "value": 1000,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Viral Moment+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 7000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "attackSpeedBp",
+       "value": 2000,
+       "durationMs": 5000
+      },
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 800,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-081": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Bad Press",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "currentTarget",
+       "status": "weakened",
+       "stacks": 1,
+       "durationMs": 4000,
+       "magnitude": 1500
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Bad Press+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "currentTarget",
+       "status": "weakened",
+       "stacks": 1,
+       "durationMs": 5000,
+       "magnitude": 3000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-082": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Targeted Campaign",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 3500
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "currentTarget",
+       "status": "exposed",
+       "stacks": 1,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Targeted Campaign+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 6000,
+      "initialMs": 2500
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "currentTarget",
+       "status": "exposed",
+       "stacks": 2,
+       "durationMs": 6000
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-083": {
+   "pick": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 1500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 3500
+    }
+   ]
+  },
+  "MAS-084": {
+   "pick": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "exposed"
+     },
+     "stat": "damageBp",
+     "value": 1200
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "exposed"
+     },
+     "stat": "damageBp",
+     "value": 3000
+    }
+   ]
+  },
+  "MAS-085": {
+   "pick": [
+    {
+     "kind": "trigger",
+     "name": "Headline",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 18000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "exposed",
+       "stacks": 1,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "trigger",
+     "name": "Headline+",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 14000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "exposed",
+       "stacks": 1,
+       "durationMs": 5000
+      },
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "weakened",
+       "stacks": 1,
+       "durationMs": 4000,
+       "magnitude": 1500
+      }
+     ]
+    }
+   ]
+  },
+  "MAS-086": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "IMPROVISED"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "IMPROVISED"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 3500
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "IMPROVISED"
+      ]
+     },
+     "stat": "critChanceBp",
+     "value": 500
+    }
+   ]
+  },
+  "MAS-087": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "notProficient"
+     },
+     "stat": "damageBp",
+     "value": 1200
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "notProficient"
+     },
+     "stat": "damageBp",
+     "value": 3000
+    }
+   ]
+  },
+  "MAS-088": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELEMENTAL"
+      ]
+     },
+     "stat": "statusPowerBp",
+     "value": 2000
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELEMENTAL"
+      ]
+     },
+     "stat": "statusPowerBp",
+     "value": 4500
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELEMENTAL"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ]
+  },
+  "MAS-089": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "MAGICAL"
+      ]
+     },
+     "stat": "abilityBp",
+     "value": 1500
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "MAGICAL"
+      ]
+     },
+     "stat": "abilityBp",
+     "value": 3500
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "MAGICAL"
+      ]
+     },
+     "stat": "cooldownBp",
+     "value": 1000
+    }
+   ]
+  },
+  "MAS-090": {
+   "pick": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "IMPROVISED",
+       "MAGICAL",
+       "ELEMENTAL",
+       "EXPLOSIVE"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 800
+    }
+   ],
+   "capstone": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "IMPROVISED",
+       "MAGICAL",
+       "ELEMENTAL",
+       "EXPLOSIVE"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 2000
+    },
+    {
+     "kind": "stat",
+     "stat": "areaBp",
+     "op": "flat",
+     "value": 3000
+    }
+   ]
+  }
+ }
+}

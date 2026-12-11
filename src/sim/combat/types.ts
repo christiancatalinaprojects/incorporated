@@ -106,6 +106,24 @@ export interface WeaponProfile {
   onHit?: OnHitStatus;
 }
 
+/** Conditions re-checked during battle (explicitly dynamic effects, COM-004). */
+export type DynCondition =
+  | { type: 'selfHpBelowBp'; bp: number }
+  | { type: 'selfHpAboveBp'; bp: number }
+  | { type: 'targetHpBelowBp'; bp: number }
+  | { type: 'targetHasStatus'; status: StatusId }
+  | { type: 'overtime' }
+  | { type: 'injured' };
+
+export type DynStat = 'damageBp' | 'critChanceBp' | 'critMultBp' | 'attackSpeedBp' | 'moveSpeed' | 'damageTakenBp' | 'healingBp' | 'defense';
+
+export interface DynamicMod {
+  when: DynCondition;
+  stat: DynStat;
+  value: number;
+  source: string;
+}
+
 /** Everything the battle needs about one unit, prepared before battle start. */
 export interface UnitSpec {
   id: string;
@@ -123,6 +141,18 @@ export interface UnitSpec {
   koPreventionCharges?: number;
   reviveOnce?: { hpBp: number } | null;
   row?: Row; // manual formation override
+  /** Extra healing received (bp), e.g. Workaholic −, Employee Incentives +. */
+  healReceivedBp?: number;
+  /** Persistent HP carried between battles; omitted = full. Clamped to [1, max]. */
+  startHp?: number;
+  /** Persistent HP as a share of max HP (basis points); used by the company layer. */
+  startHpBp?: number;
+  /** Weapon upgrade level 0..3 (+10% weapon output per level, TUNABLE). */
+  weaponUpgrade?: number;
+  /** Effects whose conditions are checked during battle. */
+  dynamicMods?: DynamicMod[];
+  /** Triggered effects from traits, signatures, mastery, level perks and gear. */
+  triggered?: import('./abilities').AbilityDef[];
   /** Enemy-only exclusive mechanics hooks (elite/boss) land in M5. */
   tags?: string[];
 }

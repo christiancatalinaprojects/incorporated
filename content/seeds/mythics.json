@@ -2,7 +2,7 @@
   {
     "id": "MYTH-INFINITE-ESPRESSO",
     "name": "Infinite Espresso",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bounded attack-speed surge",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
@@ -15,12 +15,12 @@
   {
     "id": "MYTH-GOLDEN-SPATULA",
     "name": "Golden Spatula",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "coordinated attack bonus",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
     "slot": "weapon",
-    "family": null,
+    "family": "FAM-IMPROVISED",
     "group": null,
     "rarity": "mythic",
     "bossExclusive": "BOSS-FRANCHISEE"
@@ -28,7 +28,7 @@
   {
     "id": "MYTH-RING-LIGHT-OF-FAME",
     "name": "Ring Light of Fame",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bounded buff amplification",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
@@ -41,12 +41,12 @@
   {
     "id": "MYTH-CLIPBOARD-OF-AUTHORITY",
     "name": "Clipboard of Authority",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "target-mark control",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
     "slot": "weapon",
-    "family": null,
+    "family": "FAM-OFFICE",
     "group": null,
     "rarity": "mythic",
     "bossExclusive": "BOSS-MICROMANAGER"
@@ -54,12 +54,12 @@
   {
     "id": "MYTH-MANAGER-SUMMONER",
     "name": "Manager Summoner",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "limited interruption",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
     "slot": "weapon",
-    "family": null,
+    "family": "FAM-MAGICAL",
     "group": null,
     "rarity": "mythic",
     "bossExclusive": "BOSS-KAREN"
@@ -67,7 +67,7 @@
   {
     "id": "MYTH-STEEL-TOED-BOOTS",
     "name": "Steel-Toed Boots",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "finishing-hit momentum",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
@@ -80,7 +80,7 @@
   {
     "id": "MYTH-DADDYS-CREDIT-CARD",
     "name": "Daddy's Credit Card",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bounded purchasing advantage",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
@@ -93,12 +93,12 @@
   {
     "id": "MYTH-CALCULATOR-OF-DOOM",
     "name": "Calculator of Doom",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "efficiency/mitigation manipulation",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
     "slot": "weapon",
-    "family": null,
+    "family": "FAM-PRECISION",
     "group": null,
     "rarity": "mythic",
     "bossExclusive": "BOSS-AUDITOR"
@@ -106,12 +106,12 @@
   {
     "id": "MYTH-EXECUTIVE-BRIEFCASE",
     "name": "Executive Briefcase",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "temporary control/mitigation",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
     "slot": "weapon",
-    "family": null,
+    "family": "FAM-DEFENSIVE",
     "group": null,
     "rarity": "mythic",
     "bossExclusive": "BOSS-UNION-BUSTER"
@@ -119,7 +119,7 @@
   {
     "id": "MYTH-SHARKSKIN-SUIT",
     "name": "Sharkskin Suit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bounded financial combat synergy",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
@@ -132,12 +132,12 @@
   {
     "id": "MYTH-POWERPOINT-CLICKER",
     "name": "PowerPoint Clicker",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "adaptive attack bonus",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
     "slot": "weapon",
-    "family": null,
+    "family": "FAM-ELECTRONIC",
     "group": null,
     "rarity": "mythic",
     "bossExclusive": "BOSS-CONSULTANT"
@@ -145,7 +145,7 @@
   {
     "id": "MYTH-GOLDEN-INVESTMENT-PORTFOLIO",
     "name": "Golden Investment Portfolio",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bounded cash-based effect",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
@@ -158,12 +158,12 @@
   {
     "id": "MYTH-GOLDEN-HANDSHAKE",
     "name": "Golden Handshake",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "executive finisher or coordination",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [],
     "slot": "weapon",
-    "family": null,
+    "family": "FAM-BLUNT",
     "group": null,
     "rarity": "mythic",
     "bossExclusive": "BOSS-BOARD-OF-DIRECTORS"

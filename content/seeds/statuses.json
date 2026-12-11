@@ -2,7 +2,7 @@
   {
     "id": "STS-BURN",
     "name": "Burn",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Damage over time",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -11,7 +11,7 @@
   {
     "id": "STS-BLEED",
     "name": "Bleed",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Physical damage over time",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -20,7 +20,7 @@
   {
     "id": "STS-CHILL",
     "name": "Chill",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Slow attack and movement",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -29,7 +29,7 @@
   {
     "id": "STS-SHOCK",
     "name": "Shock",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ability interference",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -38,7 +38,7 @@
   {
     "id": "STS-STUN",
     "name": "Stun",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Temporary inability to act",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -47,7 +47,7 @@
   {
     "id": "STS-POISON",
     "name": "Poison",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "DOT and healing reduction",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -56,7 +56,7 @@
   {
     "id": "STS-WEAKENED",
     "name": "Weakened",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Reduced offense",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -65,7 +65,7 @@
   {
     "id": "STS-EXPOSED",
     "name": "Exposed",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Increased incoming damage",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -74,7 +74,7 @@
   {
     "id": "STS-HASTE",
     "name": "Haste",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack/movement speed",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -83,7 +83,7 @@
   {
     "id": "STS-BARRIER",
     "name": "Barrier",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Absorbs damage before HP",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],

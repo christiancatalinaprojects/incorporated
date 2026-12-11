@@ -16,7 +16,7 @@ describe('content catalogs (QA §3 content acceptance, seed stage)', () => {
 
   it('production gate fails while seeds remain (no false "content complete" claim)', () => {
     const prod = validateCatalogs(catalogs, 'production');
-    expect(prod.errors.some((e) => e.includes('seed stage'))).toBe(true);
+    expect(prod.errors.some((e) => e.includes('seed stage') || e.includes('awaiting final art'))).toBe(true);
   });
 
   it('detects a broken reference', () => {

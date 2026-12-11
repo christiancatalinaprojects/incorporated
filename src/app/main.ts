@@ -3,14 +3,16 @@
  * combat engine. Not a game screen; the real dashboard and battle UI arrive in M6.
  */
 import { Battle } from '../sim/combat/battle';
-import { PRESETS } from '../sim/combat/teams';
+import { PRESETS as BASE } from '../sim/combat/teams';
+import { GENERATED_PRESETS } from '../sim/company/presets';
+const PRESETS = [...GENERATED_PRESETS, ...BASE];
 import type { BattleResult } from '../sim/combat/types';
 import { BattleRenderer, type RenderOptions } from './battle/renderer';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 app.innerHTML = `
   <div class="win lab">
-    <div class="titlebar">Incorporated.exe — Combat Lab <span class="tag-dim">(internal build M1 · placeholder art)</span></div>
+    <div class="titlebar">Incorporated.exe — Combat Lab <span class="tag-dim">(internal build M2 · placeholder art)</span></div>
     <div class="toolbar">
       <label><span class="lbl">Fight</span> <select id="preset">${PRESETS.map((p) => `<option value="${p.id}">${p.label}</option>`).join('')}</select></label>
       <label><span class="lbl">Seed</span> <input id="seed" type="number" value="1" min="1" step="1" inputmode="numeric" /></label>

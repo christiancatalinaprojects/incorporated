@@ -650,6 +650,50 @@ for (const u of uniques as Array<Named & { signature: string }>) {
   u.direction = `Fixed identity; signature ${sigName.get(u.signature)}`;
 }
 
+// ---------- stage marking: entries with authored mechanics become 'runnable' (art still pending) ----------
+const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
+const gearData = readJson('content/authored/gear.v1.json');
+const combatW = readJson('content/authored/combat-weapons.v1.json');
+const traitData = readJson('content/authored/traits.v1.json');
+const uniqueData = readJson('content/authored/uniques.v1.json');
+const masteryData = readJson('content/authored/mastery.v1.json');
+const profiled = new Set((combatW.weapons as Array<{ id: string }>).map((w) => w.id));
+const markRunnable = (rows: Array<{ id: string; stage: string }>, has: (id: string) => boolean) => {
+  for (const r of rows) if (has(r.id)) r.stage = 'runnable';
+};
+for (const m of mythics as Array<{ id: string; slot: string; family: string | null }>) {
+  if (m.slot === 'weapon') m.family = gearData.mythicWeaponFamily[m.id] ? `FAM-${gearData.mythicWeaponFamily[m.id]}` : null;
+}
+markRunnable(weapons as never, (id) => profiled.has(id) && !!gearData.weapons[id]);
+markRunnable(outfits as never, (id) => !!gearData.outfits[id]);
+markRunnable(accessories as never, (id) => !!gearData.accessories[id]);
+markRunnable(mythics as never, (id) => !!gearData.mythics[id]);
+markRunnable(traits as never, (id) => !!traitData.traits[id]);
+markRunnable(signatures as never, (id) => !!uniqueData.signatures[id]);
+markRunnable(uniques as never, (id) => !!uniqueData.uniques[id]);
+markRunnable(masteryUpgrades as never, (id) => !!masteryData.upgrades[id]);
+markRunnable(abilities as never, () => true); // 24 declarative definitions in src/sim/combat/abilities.ts
+markRunnable(statuses as never, () => true);
+markRunnable(reactions as never, () => true);
+markRunnable(weaponFamilies as never, () => true);
+markRunnable(deptSynergies as never, () => true);
+markRunnable(familySynergies as never, () => true);
+markRunnable(pairSynergies as never, () => true);
+markRunnable(personalities as never, () => true);
+markRunnable(departments as never, () => true);
+markRunnable(masteryPaths as never, () => true);
+// Trait conflicts: full authored matrix replaces the 8-pair seed minimum.
+const nameToId = new Map((traits as Array<{ id: string; name: string }>).map((t) => [t.name, t.id]));
+const full = new Map<string, Set<string>>();
+for (const [a, b] of traitData.conflictPairs as Array<[string, string]>) {
+  const ia = nameToId.get(a);
+  const ib = nameToId.get(b);
+  if (!ia || !ib) throw new Error(`conflict pair references unknown trait: ${a} / ${b}`);
+  full.set(ia, (full.get(ia) ?? new Set()).add(ib));
+  full.set(ib, (full.get(ib) ?? new Set()).add(ia));
+}
+for (const t of traits as Array<{ id: string; conflicts: string[] }>) t.conflicts = [...(full.get(t.id) ?? [])].sort();
+
 mkdirSync(OUT, { recursive: true });
 for (const [name, rows] of Object.entries(catalogs)) {
   writeFileSync(join(OUT, `${name}.json`), JSON.stringify(rows, null, 2) + '\n');

@@ -6,7 +6,9 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { simulate } from '../../src/sim/combat/battle';
-import { PRESETS } from '../../src/sim/combat/teams';
+import { PRESETS as BASE } from '../../src/sim/combat/teams';
+import { GENERATED_PRESETS } from '../../src/sim/company/presets';
+const PRESETS = [...BASE, ...GENERATED_PRESETS];
 
 const N = Number(process.argv[2] ?? 200);
 const pct = (xs: number[], p: number) => xs[Math.min(xs.length - 1, Math.floor((xs.length * p) / 100))]!;

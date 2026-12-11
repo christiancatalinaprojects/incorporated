@@ -1,0 +1,42 @@
+{
+  "version": "progression-1.0.0",
+  "status": "TUNABLE first-pass values (M2). Fills BALANCE_CONFIG.unfilled: level_xp_curve, mastery_salary_increment_and_xp_curve, base_salary_ranges, base_employee_stat_ranges_by_department, role_performance_xp_bounds, recruitment late-level curve.",
+  "levelXp": [0, 0, 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700],
+  "masteryXp": [800, 900, 1000, 1100, 1200],
+  "battleXp": { "standardBase": 60, "standardPerAct": 10, "eliteMultBp": 16000, "bossMultBp": 25000 },
+  "knockedOutXpShareBp": 7500,
+  "roleBonus": { "maxBp": 1000, "minBp": -500 },
+  "promotionLevels": { "associate": 3, "manager": 6, "director": 9 },
+  "rankSalaryMultBp": { "intern": 10000, "associate": 12500, "manager": 16000, "director": 21000 },
+  "masterySalaryStepBp": 1000,
+  "baseSalaryMajor": { "SALES": 55, "SECURITY": 50, "IT": 60, "HR": 50, "ACCOUNTING": 55, "MARKETING": 50 },
+  "salaryRollBp": 2000,
+  "statRollBp": 1200,
+  "traitCountWeights": { "1": 75, "2": 20, "3": 5 },
+  "traitPolarityWeights": { "positive": 45, "negative": 30, "situational": 25 },
+  "personalityWeights": { "AGGRESSOR": 16, "OPPORTUNIST": 13, "CHALLENGER": 12, "ASSASSIN": 11, "GUARDIAN": 14, "STRATEGIST": 13, "COWARD": 9, "WILDCARD": 12 },
+  "recruitmentSalaryFactorBp": 20000,
+  "severanceBp": 5000,
+  "lateRecruitLevelByAct": [1, 1, 2, 3, 4, 5, 6, 7, 8, 8, 9],
+  "traitCap": 5,
+  "strikesToFire": 4,
+  "recovery": {
+    "plans": {
+      "HPLAN-STARTUP-HEALTH-PLAN":       { "routineBp": [1500, 1500], "koBp": 2500, "feeMajor": { "routine": 0, "perKo": 0 } },
+      "HPLAN-COMPREHENSIVE-HEALTHCARE":  { "routineBp": [3000, 3000], "koBp": 5000, "feeMajor": { "routine": 4, "perKo": 8 } },
+      "HPLAN-BUDGET-HEALTHCARE":         { "routineBp": [1000, 1000], "koBp": 2000, "feeMajor": { "routine": 0, "perKo": 0 } },
+      "HPLAN-PREVENTATIVE-HEALTHCARE":   { "routineBp": [2000, 2000], "koBp": 4000, "feeMajor": { "routine": 3, "perKo": 3 } },
+      "HPLAN-FAMILY-COVERAGE":           { "routineBp": [1500, 1500], "koBp": 6000, "feeMajor": { "routine": 0, "perKo": 10 } },
+      "HPLAN-EXPERIMENTAL-HEALTHCARE":   { "routineBp": [1000, 3000], "koBp": 4000, "feeMajor": { "routine": 0, "perKo": 0 } }
+    },
+    "minKoRecoveryBp": 1000
+  },
+  "gear": {
+    "baseValueMajor": { "common": 40, "uncommon": 80, "rare": 150, "legendary": 300, "mythic": 600 },
+    "resaleBp": 5000,
+    "transferFeeBp": { "common": 500, "uncommon": 800, "rare": 1200, "legendary": 1600, "mythic": 2000 },
+    "upgradeCostBp": [3000, 5000, 8000],
+    "upgradeOutputStepBp": 1000,
+    "duplicateCompensationMajor": { "common": 20, "uncommon": 40, "rare": 75, "legendary": 150, "mythic": 300 }
+  }
+}

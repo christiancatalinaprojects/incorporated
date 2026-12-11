@@ -7,7 +7,7 @@ import { CATALOG_SCHEMAS, LOCKED_COUNTS, type CatalogName, type Catalogs } from 
 export interface ValidationReport {
   errors: string[];
   warnings: string[];
-  stageSummary: Record<string, { seed: number; authored: number }>;
+  stageSummary: Record<string, { seed: number; runnable: number; authored: number }>;
   nameCollisions: Array<{ name: string; ids: string[] }>;
   reviewFlags: Array<{ id: string; name: string; flag: string }>;
 }
@@ -226,8 +226,11 @@ export function validateCatalogs(raw: Record<string, unknown>, mode: Mode = 'see
   const stageSummary: ValidationReport['stageSummary'] = {};
   for (const [name, rows] of Object.entries(c) as Array<[string, Array<{ stage: string }>]>) {
     const seed = rows.filter((r) => r.stage === 'seed').length;
-    stageSummary[name] = { seed, authored: rows.length - seed };
-    if (mode === 'production' && seed > 0) errors.push(`${name}: ${seed} entries still at seed stage`);
+    const runnable = rows.filter((r) => r.stage === 'runnable').length;
+    stageSummary[name] = { seed, runnable, authored: rows.length - seed - runnable };
+    if (mode === 'production' && seed + runnable > 0) {
+      errors.push(`${name}: ${seed} entries still at seed stage, ${runnable} awaiting final art/audio`);
+    }
   }
 
   const reviewFlags = (Object.values(c) as Array<Array<{ id: string; name: string; reviewFlags: string[] }>>)

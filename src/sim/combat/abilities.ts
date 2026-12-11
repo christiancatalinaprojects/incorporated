@@ -27,7 +27,9 @@ export type Action =
   | { type: 'cleanse'; target: Selector; count: number }
   | { type: 'interrupt'; target: Selector; delayMs: number }
   | { type: 'spreadPositive'; count: number }
-  | { type: 'entitlement'; kind: string; amountBp: number };
+  | { type: 'entitlement'; kind: string; amountBp: number }
+  | { type: 'chargeAbilities'; fractionBp: number }
+  | { type: 'delayAbilities'; delayMs: number };
 
 export type Trigger =
   | { type: 'periodic'; cooldownMs: number; initialMs: number }
@@ -35,7 +37,9 @@ export type Trigger =
   | { type: 'onKill' }
   | { type: 'allyLowHp'; thresholdBp: number; cooldownMs: number }
   | { type: 'victory' }
-  | { type: 'passive' };
+  | { type: 'passive' }
+  | { type: 'onCrit'; cooldownMs: number }
+  | { type: 'selfLowHpOnce'; thresholdBp: number };
 
 /** Passive keys are read directly by the damage pipeline. */
 export type PassiveKey = 'closeTheDeal' | 'bodyguard' | 'costReduction';
@@ -43,8 +47,9 @@ export type PassiveKey = 'closeTheDeal' | 'bodyguard' | 'costReduction';
 export interface AbilityDef {
   id: string;
   name: string;
-  department: Department;
-  rank: Rank;
+  /** Department abilities only; trait/signature/mastery/gear effects leave these undefined. */
+  department?: Department;
+  rank?: Rank;
   trigger: Trigger;
   actions: Action[];
   passive?: PassiveKey;

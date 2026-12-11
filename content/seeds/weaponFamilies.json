@@ -2,7 +2,7 @@
   {
     "id": "FAM-BLUNT",
     "name": "Blunt",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Impact/knockback",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -11,7 +11,7 @@
   {
     "id": "FAM-BLADE",
     "name": "Blade",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical damage",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -20,7 +20,7 @@
   {
     "id": "FAM-UNARMED",
     "name": "Unarmed",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack/movement speed",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -29,7 +29,7 @@
   {
     "id": "FAM-OFFICE",
     "name": "Office",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Balanced combat",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -38,7 +38,7 @@
   {
     "id": "FAM-HEAVY",
     "name": "Heavy",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Raw damage/stagger resistance",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -47,7 +47,7 @@
   {
     "id": "FAM-BALLISTIC",
     "name": "Ballistic",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ranged damage",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -56,7 +56,7 @@
   {
     "id": "FAM-PRECISION",
     "name": "Precision",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -65,7 +65,7 @@
   {
     "id": "FAM-EXPLOSIVE",
     "name": "Explosive",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Area/blast radius",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -74,7 +74,7 @@
   {
     "id": "FAM-MECHANICAL",
     "name": "Mechanical",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack frequency",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -83,7 +83,7 @@
   {
     "id": "FAM-ELECTRONIC",
     "name": "Electronic",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence/disruption",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -92,7 +92,7 @@
   {
     "id": "FAM-ELEMENTAL",
     "name": "Elemental",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Status effectiveness",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -101,7 +101,7 @@
   {
     "id": "FAM-MEDICAL",
     "name": "Medical",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -110,7 +110,7 @@
   {
     "id": "FAM-DEFENSIVE",
     "name": "Defensive",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mitigation",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -119,7 +119,7 @@
   {
     "id": "FAM-IMPROVISED",
     "name": "Improvised",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Equipment efficiency/affordability",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -128,7 +128,7 @@
   {
     "id": "FAM-MAGICAL",
     "name": "Magical",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Department ability effectiveness",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -137,7 +137,7 @@
   {
     "id": "FAM-ALIEN",
     "name": "Alien",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense penetration",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],

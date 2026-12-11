@@ -2,7 +2,7 @@
   {
     "id": "ACC-001",
     "name": "Baseball Cap",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER ACC-001",
     "reviewFlags": [],
@@ -15,7 +15,7 @@
   {
     "id": "ACC-002",
     "name": "Hard Hat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER ACC-002",
     "reviewFlags": [],
@@ -28,7 +28,7 @@
   {
     "id": "ACC-003",
     "name": "Beanie",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER ACC-003",
     "reviewFlags": [],
@@ -41,7 +41,7 @@
   {
     "id": "ACC-004",
     "name": "Fedora",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit chance",
     "source": "CONTENT_REGISTER ACC-004",
     "reviewFlags": [],
@@ -54,7 +54,7 @@
   {
     "id": "ACC-005",
     "name": "Top Hat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER ACC-005",
     "reviewFlags": [],
@@ -67,7 +67,7 @@
   {
     "id": "ACC-006",
     "name": "Headband",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER ACC-006",
     "reviewFlags": [],
@@ -80,7 +80,7 @@
   {
     "id": "ACC-007",
     "name": "Chef Hat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing",
     "source": "CONTENT_REGISTER ACC-007",
     "reviewFlags": [],
@@ -93,7 +93,7 @@
   {
     "id": "ACC-008",
     "name": "Welding Hood",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Status resistance",
     "source": "CONTENT_REGISTER ACC-008",
     "reviewFlags": [],
@@ -106,7 +106,7 @@
   {
     "id": "ACC-009",
     "name": "Crown",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER ACC-009",
     "reviewFlags": [],
@@ -119,7 +119,7 @@
   {
     "id": "ACC-010",
     "name": "Tin Foil Hat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Alien output",
     "source": "CONTENT_REGISTER ACC-010",
     "reviewFlags": [],
@@ -132,7 +132,7 @@
   {
     "id": "ACC-011",
     "name": "Sunglasses",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit chance",
     "source": "CONTENT_REGISTER ACC-011",
     "reviewFlags": [],
@@ -145,7 +145,7 @@
   {
     "id": "ACC-012",
     "name": "Reading Glasses",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER ACC-012",
     "reviewFlags": [],
@@ -158,7 +158,7 @@
   {
     "id": "ACC-013",
     "name": "Safety Goggles",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER ACC-013",
     "reviewFlags": [],
@@ -171,7 +171,7 @@
   {
     "id": "ACC-014",
     "name": "Monocle",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Precision",
     "source": "CONTENT_REGISTER ACC-014",
     "reviewFlags": [],
@@ -184,7 +184,7 @@
   {
     "id": "ACC-015",
     "name": "Aviators",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER ACC-015",
     "reviewFlags": [],
@@ -197,7 +197,7 @@
   {
     "id": "ACC-016",
     "name": "VR Headset",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Electronic output",
     "source": "CONTENT_REGISTER ACC-016",
     "reviewFlags": [],
@@ -210,7 +210,7 @@
   {
     "id": "ACC-017",
     "name": "Night Vision Goggles",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ranged output",
     "source": "CONTENT_REGISTER ACC-017",
     "reviewFlags": [],
@@ -223,7 +223,7 @@
   {
     "id": "ACC-018",
     "name": "Magnifying Lens",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit damage",
     "source": "CONTENT_REGISTER ACC-018",
     "reviewFlags": [],
@@ -236,7 +236,7 @@
   {
     "id": "ACC-019",
     "name": "Rose-Tinted Glasses",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support output",
     "source": "CONTENT_REGISTER ACC-019",
     "reviewFlags": [],
@@ -249,7 +249,7 @@
   {
     "id": "ACC-020",
     "name": "Laser Visor",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded shock effectiveness",
     "source": "CONTENT_REGISTER ACC-020",
     "reviewFlags": [],
@@ -262,7 +262,7 @@
   {
     "id": "ACC-021",
     "name": "Tie",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER ACC-021",
     "reviewFlags": [],
@@ -275,7 +275,7 @@
   {
     "id": "ACC-022",
     "name": "Bow Tie",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit damage",
     "source": "CONTENT_REGISTER ACC-022",
     "reviewFlags": [],
@@ -288,7 +288,7 @@
   {
     "id": "ACC-023",
     "name": "Lanyard",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER ACC-023",
     "reviewFlags": [],
@@ -301,7 +301,7 @@
   {
     "id": "ACC-024",
     "name": "Wristwatch",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cooldown",
     "source": "CONTENT_REGISTER ACC-024",
     "reviewFlags": [],
@@ -314,7 +314,7 @@
   {
     "id": "ACC-025",
     "name": "Belt",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER ACC-025",
     "reviewFlags": [],
@@ -327,7 +327,7 @@
   {
     "id": "ACC-026",
     "name": "Leather Gloves",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Melee output",
     "source": "CONTENT_REGISTER ACC-026",
     "reviewFlags": [],
@@ -340,7 +340,7 @@
   {
     "id": "ACC-027",
     "name": "Running Shoes",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER ACC-027",
     "reviewFlags": [],
@@ -353,7 +353,7 @@
   {
     "id": "ACC-028",
     "name": "Steel Watch",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER ACC-028",
     "reviewFlags": [],
@@ -366,7 +366,7 @@
   {
     "id": "ACC-029",
     "name": "Lucky Coin",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_REGISTER ACC-029",
     "reviewFlags": [],
@@ -379,7 +379,7 @@
   {
     "id": "ACC-030",
     "name": "Pocket Notebook",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER ACC-030",
     "reviewFlags": [],
@@ -392,7 +392,7 @@
   {
     "id": "ACC-031",
     "name": "Headphones",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Disruption resistance",
     "source": "CONTENT_REGISTER ACC-031",
     "reviewFlags": [],
@@ -405,7 +405,7 @@
   {
     "id": "ACC-032",
     "name": "Smartwatch",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER ACC-032",
     "reviewFlags": [],
@@ -418,7 +418,7 @@
   {
     "id": "ACC-033",
     "name": "USB Drive",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER ACC-033",
     "reviewFlags": [],
@@ -431,7 +431,7 @@
   {
     "id": "ACC-034",
     "name": "Portable Charger",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ability charge",
     "source": "CONTENT_REGISTER ACC-034",
     "reviewFlags": [],
@@ -444,7 +444,7 @@
   {
     "id": "ACC-035",
     "name": "Bluetooth Earpiece",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support",
     "source": "CONTENT_REGISTER ACC-035",
     "reviewFlags": [],
@@ -457,7 +457,7 @@
   {
     "id": "ACC-036",
     "name": "Calculator",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Financial effect",
     "source": "CONTENT_REGISTER ACC-036",
     "reviewFlags": [],
@@ -470,7 +470,7 @@
   {
     "id": "ACC-037",
     "name": "Mini Drone",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded support",
     "source": "CONTENT_REGISTER ACC-037",
     "reviewFlags": [],
@@ -483,7 +483,7 @@
   {
     "id": "ACC-038",
     "name": "Signal Booster",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Electronic output",
     "source": "CONTENT_REGISTER ACC-038",
     "reviewFlags": [],
@@ -496,7 +496,7 @@
   {
     "id": "ACC-039",
     "name": "Cooling Fan",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cooldown",
     "source": "CONTENT_REGISTER ACC-039",
     "reviewFlags": [],
@@ -509,7 +509,7 @@
   {
     "id": "ACC-040",
     "name": "Quantum Chip",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Alien output",
     "source": "CONTENT_REGISTER ACC-040",
     "reviewFlags": [],
@@ -522,7 +522,7 @@
   {
     "id": "ACC-041",
     "name": "Coffee Mug",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER ACC-041",
     "reviewFlags": [],
@@ -535,7 +535,7 @@
   {
     "id": "ACC-042",
     "name": "Energy Drink Can",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Haste-related output",
     "source": "CONTENT_REGISTER ACC-042",
     "reviewFlags": [],
@@ -548,7 +548,7 @@
   {
     "id": "ACC-043",
     "name": "Tea Thermos",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery",
     "source": "CONTENT_REGISTER ACC-043",
     "reviewFlags": [],
@@ -561,7 +561,7 @@
   {
     "id": "ACC-044",
     "name": "Water Bottle",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER ACC-044",
     "reviewFlags": [],
@@ -574,7 +574,7 @@
   {
     "id": "ACC-045",
     "name": "Lunchbox",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing",
     "source": "CONTENT_REGISTER ACC-045",
     "reviewFlags": [],
@@ -587,7 +587,7 @@
   {
     "id": "ACC-046",
     "name": "Protein Shaker",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER ACC-046",
     "reviewFlags": [],
@@ -600,7 +600,7 @@
   {
     "id": "ACC-047",
     "name": "Mint Tin",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER ACC-047",
     "reviewFlags": [],
@@ -613,7 +613,7 @@
   {
     "id": "ACC-048",
     "name": "Snack Pack",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP and speed tradeoff",
     "source": "CONTENT_REGISTER ACC-048",
     "reviewFlags": [],
@@ -626,7 +626,7 @@
   {
     "id": "ACC-049",
     "name": "Hot Sauce Bottle",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Burn effect",
     "source": "CONTENT_REGISTER ACC-049",
     "reviewFlags": [],
@@ -639,7 +639,7 @@
   {
     "id": "ACC-050",
     "name": "Emergency Candy",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded low-HP support",
     "source": "CONTENT_REGISTER ACC-050",
     "reviewFlags": [],
@@ -652,7 +652,7 @@
   {
     "id": "ACC-051",
     "name": "Rubber Duck",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Odd support",
     "source": "CONTENT_REGISTER ACC-051",
     "reviewFlags": [],
@@ -665,7 +665,7 @@
   {
     "id": "ACC-052",
     "name": "Pet Rock",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER ACC-052",
     "reviewFlags": [],
@@ -678,7 +678,7 @@
   {
     "id": "ACC-053",
     "name": "Tiny Trophy",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit",
     "source": "CONTENT_REGISTER ACC-053",
     "reviewFlags": [],
@@ -691,7 +691,7 @@
   {
     "id": "ACC-054",
     "name": "Fake Mustache",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER ACC-054",
     "reviewFlags": [],
@@ -704,7 +704,7 @@
   {
     "id": "ACC-055",
     "name": "Stress Ball",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Stun resistance",
     "source": "CONTENT_REGISTER ACC-055",
     "reviewFlags": [],
@@ -717,7 +717,7 @@
   {
     "id": "ACC-056",
     "name": "Glitter Badge",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buff output",
     "source": "CONTENT_REGISTER ACC-056",
     "reviewFlags": [],
@@ -730,7 +730,7 @@
   {
     "id": "ACC-057",
     "name": "Mini Disco Ball",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Area support",
     "source": "CONTENT_REGISTER ACC-057",
     "reviewFlags": [],
@@ -743,7 +743,7 @@
   {
     "id": "ACC-058",
     "name": "Pocket Portal",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mobility",
     "source": "CONTENT_REGISTER ACC-058",
     "reviewFlags": [],
@@ -756,7 +756,7 @@
   {
     "id": "ACC-059",
     "name": "Lucky Sock",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Situational crit",
     "source": "CONTENT_REGISTER ACC-059",
     "reviewFlags": [],
@@ -769,7 +769,7 @@
   {
     "id": "ACC-060",
     "name": "World’s Okayest Employee Badge",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Balanced tradeoff",
     "source": "CONTENT_REGISTER ACC-060",
     "reviewFlags": [],

@@ -4,14 +4,16 @@
  * Every catalog entry has a stable machine ID and a `stage`:
  *   - 'seed'     : concept row converted from CONTENT_REGISTER / CONTENT_BIBLE.
  *                  Name + direction only. NOT runnable, NOT approved content.
- *   - 'authored' : complete runnable definition (effects, values, art refs, tests).
+ *   - 'runnable' : mechanics authored (effects, values) and exercised by tests;
+ *                  final art/audio references still pending.
+ *   - 'authored' : complete definition including final art/audio refs.
  *
  * The validator enforces locked counts and references at every stage, and the
  * production gate (M5) requires every entry to be 'authored'.
  */
 import { z } from 'zod';
 
-export const Stage = z.enum(['seed', 'authored']);
+export const Stage = z.enum(['seed', 'runnable', 'authored']);
 export type Stage = z.infer<typeof Stage>;
 
 export const Rarity = z.enum(['common', 'uncommon', 'rare', 'legendary', 'mythic']);

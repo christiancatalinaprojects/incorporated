@@ -2,7 +2,7 @@
   {
     "id": "SYN-PAIR-SALES-SECURITY",
     "name": "Aggressive Expansion",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Sales offensive benefit while Security active (explicit dynamic condition)",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -14,7 +14,7 @@
   {
     "id": "SYN-PAIR-SALES-IT",
     "name": "Sales Automation",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Sales department cooldown reduction",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -26,7 +26,7 @@
   {
     "id": "SYN-PAIR-SALES-HR",
     "name": "Employee Incentives",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Sales healing received",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -38,7 +38,7 @@
   {
     "id": "SYN-PAIR-SALES-ACCOUNTING",
     "name": "Revenue Optimization",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Company battle revenue",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -50,7 +50,7 @@
   {
     "id": "SYN-PAIR-SALES-MARKETING",
     "name": "Market Penetration",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Both critical effectiveness",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -62,7 +62,7 @@
   {
     "id": "SYN-PAIR-SECURITY-IT",
     "name": "Cybersecurity",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ability disruption resistance",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -74,7 +74,7 @@
   {
     "id": "SYN-PAIR-SECURITY-HR",
     "name": "Workplace Safety",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Security durability and HR healing",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -86,7 +86,7 @@
   {
     "id": "SYN-PAIR-SECURITY-ACCOUNTING",
     "name": "Risk Management",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Company mitigation",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -98,7 +98,7 @@
   {
     "id": "SYN-PAIR-SECURITY-MARKETING",
     "name": "Damage Control",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Security vs marked enemies",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -110,7 +110,7 @@
   {
     "id": "SYN-PAIR-IT-HR",
     "name": "Digital Healthcare",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HR cooldowns and IT support",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -122,7 +122,7 @@
   {
     "id": "SYN-PAIR-IT-ACCOUNTING",
     "name": "Financial Technology",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Both Intelligence",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -134,7 +134,7 @@
   {
     "id": "SYN-PAIR-IT-MARKETING",
     "name": "Digital Marketing",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Temporary buff effectiveness",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -146,7 +146,7 @@
   {
     "id": "SYN-PAIR-HR-ACCOUNTING",
     "name": "Total Rewards Package",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible treatment costs reduced",
     "source": "CONTENT_BIBLE §4; renamed from \"Employee Benefits\" (D-019)",
     "reviewFlags": [],
@@ -158,7 +158,7 @@
   {
     "id": "SYN-PAIR-HR-MARKETING",
     "name": "Company Culture",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Allied support effectiveness",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],
@@ -170,7 +170,7 @@
   {
     "id": "SYN-PAIR-ACCOUNTING-MARKETING",
     "name": "Brand Value",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Equipment resale, subject anti-arbitrage",
     "source": "CONTENT_BIBLE §4",
     "reviewFlags": [],

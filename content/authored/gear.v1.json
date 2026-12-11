@@ -1,0 +1,2731 @@
+{
+ "version": "gear-1.0.0",
+ "status": "Authored M2: rarity, stat tradeoffs and special effects for all 229 gear definitions. Base value by rarity in progression config. TUNABLE.",
+ "weapons": {
+  "WPN-001": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-002": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-003": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-004": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-005": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-006": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -10
+    }
+   ]
+  },
+  "WPN-007": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-008": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-009": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-010": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-011": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-012": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -10
+    }
+   ]
+  },
+  "WPN-013": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-014": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-015": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-016": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-017": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -8
+    }
+   ]
+  },
+  "WPN-018": {
+   "rarity": "legendary",
+   "mods": []
+  },
+  "WPN-019": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-020": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-021": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-022": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-023": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-024": {
+   "rarity": "legendary",
+   "mods": []
+  },
+  "WPN-025": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -12
+    }
+   ]
+  },
+  "WPN-026": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -10
+    }
+   ]
+  },
+  "WPN-027": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -15
+    }
+   ]
+  },
+  "WPN-028": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -25
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 6
+    }
+   ]
+  },
+  "WPN-029": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -20
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "WPN-030": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -25
+    }
+   ]
+  },
+  "WPN-031": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-032": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-033": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-034": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-035": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-036": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -15
+    }
+   ]
+  },
+  "WPN-037": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-038": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-039": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-040": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-041": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-042": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -10
+    }
+   ]
+  },
+  "WPN-043": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-044": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-045": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-046": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-047": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -10
+    }
+   ]
+  },
+  "WPN-048": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -15
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": -4
+    }
+   ]
+  },
+  "WPN-049": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-050": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-051": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-052": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-053": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-054": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -15
+    }
+   ]
+  },
+  "WPN-055": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-056": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-057": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-058": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-059": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-060": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "WPN-061": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-062": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-063": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-064": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-065": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-066": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 1500
+    }
+   ]
+  },
+  "WPN-067": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-068": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-069": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-070": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "WPN-071": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-072": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Miracle Cure",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "cleanse",
+       "target": "mostAfflictedAlly",
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  "WPN-073": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "WPN-074": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    }
+   ]
+  },
+  "WPN-075": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    }
+   ]
+  },
+  "WPN-076": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 8
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -8
+    }
+   ]
+  },
+  "WPN-077": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 6
+    }
+   ]
+  },
+  "WPN-078": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 14
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -15
+    }
+   ]
+  },
+  "WPN-079": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-080": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-081": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-082": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-083": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-084": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -15
+    }
+   ]
+  },
+  "WPN-085": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-086": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-087": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-088": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-089": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "meta",
+     "key": "reviveOnceBp",
+     "value": 3000
+    }
+   ]
+  },
+  "WPN-090": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 2000
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": -800
+    }
+   ]
+  },
+  "WPN-091": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-092": {
+   "rarity": "common",
+   "mods": []
+  },
+  "WPN-093": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-094": {
+   "rarity": "uncommon",
+   "mods": []
+  },
+  "WPN-095": {
+   "rarity": "rare",
+   "mods": []
+  },
+  "WPN-096": {
+   "rarity": "legendary",
+   "mods": []
+  }
+ },
+ "outfits": {
+  "OUT-001": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 300
+    }
+   ]
+  },
+  "OUT-002": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 300
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 2
+    },
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 2
+    }
+   ]
+  },
+  "OUT-003": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 800
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -5
+    }
+   ]
+  },
+  "OUT-004": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 600
+    }
+   ]
+  },
+  "OUT-005": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 5
+    }
+   ]
+  },
+  "OUT-006": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 18
+    }
+   ]
+  },
+  "OUT-007": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "OUT-008": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 6
+    }
+   ]
+  },
+  "OUT-009": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 800
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": -4
+    }
+   ]
+  },
+  "OUT-010": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 200
+    },
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 2
+    },
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 2
+    }
+   ]
+  },
+  "OUT-011": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 5
+    }
+   ]
+  },
+  "OUT-012": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 400
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    },
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 3
+    },
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 3
+    }
+   ]
+  },
+  "OUT-013": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 10
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -10
+    }
+   ]
+  },
+  "OUT-014": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 5
+    }
+   ]
+  },
+  "OUT-015": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 6
+    },
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 6
+    }
+   ]
+  },
+  "OUT-016": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 15
+    }
+   ]
+  },
+  "OUT-017": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 400
+    }
+   ]
+  },
+  "OUT-018": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": 3000
+    }
+   ]
+  },
+  "OUT-019": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 1400
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": -600
+    }
+   ]
+  },
+  "OUT-020": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "meta",
+     "key": "salaryBp",
+     "value": -1500
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "OUT-021": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    }
+   ]
+  },
+  "OUT-022": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 12
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -12
+    }
+   ]
+  },
+  "OUT-023": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 800
+    }
+   ]
+  },
+  "OUT-024": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 20
+    },
+    {
+     "kind": "stat",
+     "stat": "damageTakenBp",
+     "op": "flat",
+     "value": -400
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -25
+    },
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": -800
+    }
+   ]
+  },
+  "OUT-025": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "value": 1500
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 300
+    }
+   ]
+  },
+  "OUT-026": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "value": 1500
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    }
+   ]
+  },
+  "OUT-027": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 9
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": -500
+    }
+   ]
+  },
+  "OUT-028": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 2500
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 400
+    }
+   ]
+  },
+  "OUT-029": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "knockbackResistBp",
+     "op": "flat",
+     "value": 2500
+    },
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "OUT-030": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 28
+    },
+    {
+     "kind": "stat",
+     "stat": "damageTakenBp",
+     "op": "flat",
+     "value": -800
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -35
+    }
+   ]
+  },
+  "OUT-031": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "OUT-032": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 12
+    }
+   ]
+  },
+  "OUT-033": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "UNARMED"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ]
+  },
+  "OUT-034": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 700
+    }
+   ]
+  },
+  "OUT-035": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 500
+    },
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "OUT-036": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 20
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": -3
+    }
+   ]
+  },
+  "OUT-037": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 600
+    }
+   ]
+  },
+  "OUT-038": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "knockbackResistBp",
+     "op": "flat",
+     "value": 4000
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 5
+    }
+   ]
+  },
+  "OUT-039": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 1400
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": -700
+    }
+   ]
+  },
+  "OUT-040": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 5
+    },
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 600
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 10
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 400
+    }
+   ]
+  },
+  "OUT-041": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 1400
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -15
+    }
+   ]
+  },
+  "OUT-042": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 800
+    },
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": -2000
+    }
+   ]
+  },
+  "OUT-043": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 5
+    }
+   ]
+  },
+  "OUT-044": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1500
+    }
+   ]
+  },
+  "OUT-045": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 15
+    },
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 400
+    }
+   ]
+  },
+  "OUT-046": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 8
+    }
+   ]
+  },
+  "OUT-047": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 1200
+    }
+   ]
+  },
+  "OUT-048": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "PRECISION"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1500
+    },
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 200
+    }
+   ]
+  },
+  "OUT-049": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 1200
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": -6
+    }
+   ]
+  },
+  "OUT-050": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 3000
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -40
+    },
+    {
+     "kind": "stat",
+     "stat": "knockbackResistBp",
+     "op": "flat",
+     "value": 3000
+    }
+   ]
+  },
+  "OUT-051": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 8
+    }
+   ]
+  },
+  "OUT-052": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 8
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 8
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -8
+    }
+   ]
+  },
+  "OUT-053": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 1500
+    }
+   ]
+  },
+  "OUT-054": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 15
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 8
+    }
+   ]
+  },
+  "OUT-055": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1000
+    },
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "OUT-056": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "damageTakenBp",
+     "op": "flat",
+     "value": -1200
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 6
+    }
+   ]
+  },
+  "OUT-057": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 3500
+    }
+   ]
+  },
+  "OUT-058": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "MECHANICAL"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 2000
+    },
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 300
+    }
+   ]
+  },
+  "OUT-059": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ALIEN"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 2000
+    },
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "OUT-060": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 1600
+    },
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1600
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 800
+    },
+    {
+     "kind": "meta",
+     "key": "salaryBp",
+     "value": 1000
+    }
+   ]
+  }
+ },
+ "accessories": {
+  "ACC-001": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 400
+    }
+   ]
+  },
+  "ACC-002": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "ACC-003": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 500
+    }
+   ]
+  },
+  "ACC-004": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 400
+    }
+   ]
+  },
+  "ACC-005": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 6
+    }
+   ]
+  },
+  "ACC-006": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 10
+    }
+   ]
+  },
+  "ACC-007": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "ACC-008": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 2000
+    }
+   ]
+  },
+  "ACC-009": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 12
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 500
+    }
+   ]
+  },
+  "ACC-010": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ALIEN"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1800
+    },
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 1500
+    }
+   ]
+  },
+  "ACC-011": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 300
+    }
+   ]
+  },
+  "ACC-012": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 5
+    }
+   ]
+  },
+  "ACC-013": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    },
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 500
+    }
+   ]
+  },
+  "ACC-014": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "PRECISION"
+      ]
+     },
+     "stat": "critChanceBp",
+     "value": 800
+    }
+   ]
+  },
+  "ACC-015": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 600
+    }
+   ]
+  },
+  "ACC-016": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELECTRONIC"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1800
+    }
+   ]
+  },
+  "ACC-017": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "BALLISTIC",
+       "PRECISION"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1200
+    }
+   ]
+  },
+  "ACC-018": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": 2500
+    }
+   ]
+  },
+  "ACC-019": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 800
+    },
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 800
+    }
+   ]
+  },
+  "ACC-020": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 2000
+    },
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "shock"
+     },
+     "stat": "damageBp",
+     "value": 2000
+    }
+   ]
+  },
+  "ACC-021": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "ACC-022": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": 2000
+    }
+   ]
+  },
+  "ACC-023": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    }
+   ]
+  },
+  "ACC-024": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "ACC-025": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 400
+    }
+   ]
+  },
+  "ACC-026": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "BLUNT",
+       "BLADE",
+       "UNARMED",
+       "HEAVY",
+       "IMPROVISED",
+       "DEFENSIVE"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 800
+    }
+   ]
+  },
+  "ACC-027": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 18
+    }
+   ]
+  },
+  "ACC-028": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 8
+    }
+   ]
+  },
+  "ACC-029": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 600
+    }
+   ]
+  },
+  "ACC-030": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "ACC-031": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 2500
+    }
+   ]
+  },
+  "ACC-032": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 900
+    }
+   ]
+  },
+  "ACC-033": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 5
+    }
+   ]
+  },
+  "ACC-034": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Portable Charger",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "chargeAbilities",
+       "fractionBp": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "ACC-035": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1200
+    }
+   ]
+  },
+  "ACC-036": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 500
+    },
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 3
+    }
+   ]
+  },
+  "ACC-037": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Mini Drone",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "currentTarget",
+       "baseDamage": 40,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ]
+  },
+  "ACC-038": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELECTRONIC"
+      ]
+     },
+     "stat": "statusPowerBp",
+     "value": 2500
+    }
+   ]
+  },
+  "ACC-039": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 1200
+    }
+   ]
+  },
+  "ACC-040": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ALIEN"
+      ]
+     },
+     "stat": "penetrationBp",
+     "value": 3000
+    },
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 8
+    }
+   ]
+  },
+  "ACC-041": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 500
+    }
+   ]
+  },
+  "ACC-042": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Energy Drink",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "self",
+       "status": "haste",
+       "stacks": 2,
+       "durationMs": 6000
+      }
+     ]
+    }
+   ]
+  },
+  "ACC-043": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 2500
+    }
+   ]
+  },
+  "ACC-044": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 500
+    }
+   ]
+  },
+  "ACC-045": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 1200
+    }
+   ]
+  },
+  "ACC-046": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "ACC-047": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 4
+    }
+   ]
+  },
+  "ACC-048": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 800
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -8
+    }
+   ]
+  },
+  "ACC-049": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Hot Sauce",
+     "trigger": {
+      "type": "onCrit",
+      "cooldownMs": 1500
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "currentTarget",
+       "status": "burn",
+       "stacks": 1,
+       "magnitude": 10
+      }
+     ]
+    }
+   ]
+  },
+  "ACC-050": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Emergency Candy",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 3000
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "self",
+       "ofMaxHpBp": 1500,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ]
+  },
+  "ACC-051": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Rubber Duck",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "cleanse",
+       "target": "self",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  "ACC-052": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 5
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -5
+    }
+   ]
+  },
+  "ACC-053": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 300
+    },
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": 1000
+    }
+   ]
+  },
+  "ACC-054": {
+   "rarity": "common",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 12
+    }
+   ]
+  },
+  "ACC-055": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 2000
+    },
+    {
+     "kind": "stat",
+     "stat": "knockbackResistBp",
+     "op": "flat",
+     "value": 1500
+    }
+   ]
+  },
+  "ACC-056": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1500
+    }
+   ]
+  },
+  "ACC-057": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Mini Disco Ball",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 7000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "attackSpeedBp",
+       "value": 1000,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ]
+  },
+  "ACC-058": {
+   "rarity": "legendary",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 35
+    },
+    {
+     "kind": "stat",
+     "stat": "knockbackResistBp",
+     "op": "flat",
+     "value": 2000
+    }
+   ]
+  },
+  "ACC-059": {
+   "rarity": "rare",
+   "mods": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "selfHpBelowBp",
+      "bp": 5000
+     },
+     "stat": "critChanceBp",
+     "value": 1500
+    }
+   ]
+  },
+  "ACC-060": {
+   "rarity": "uncommon",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 300
+    },
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 2
+    },
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 2
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 2
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": -200
+    }
+   ]
+  }
+ },
+ "mythics": {
+  "MYTH-INFINITE-ESPRESSO": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 2500
+    },
+    {
+     "kind": "trigger",
+     "name": "Infinite Espresso",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "self",
+       "status": "haste",
+       "stacks": 2,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ]
+  },
+  "MYTH-GOLDEN-SPATULA": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Golden Spatula",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 800,
+       "durationMs": 10000
+      }
+     ]
+    }
+   ]
+  },
+  "MYTH-RING-LIGHT-OF-FAME": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 3000
+    }
+   ]
+  },
+  "MYTH-CLIPBOARD-OF-AUTHORITY": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHasStatus",
+      "status": "exposed"
+     },
+     "stat": "damageBp",
+     "value": 2000
+    }
+   ]
+  },
+  "MYTH-MANAGER-SUMMONER": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Manager Summoner",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "interrupt",
+       "target": "currentTarget",
+       "delayMs": 2500
+      }
+     ]
+    }
+   ]
+  },
+  "MYTH-STEEL-TOED-BOOTS": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 20
+    },
+    {
+     "kind": "trigger",
+     "name": "Steel-Toed Boots",
+     "trigger": {
+      "type": "onKill"
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "damageBp",
+       "value": 3000,
+       "durationMs": 6000
+      }
+     ]
+    }
+   ]
+  },
+  "MYTH-DADDYS-CREDIT-CARD": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "meta",
+     "key": "gearCostBp",
+     "value": -2500
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 800
+    }
+   ]
+  },
+  "MYTH-CALCULATOR-OF-DOOM": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 8
+    }
+   ]
+  },
+  "MYTH-EXECUTIVE-BRIEFCASE": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 10
+    }
+   ]
+  },
+  "MYTH-SHARKSKIN-SUIT": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 16
+    },
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 1000
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 500
+     },
+     "stat": "damageBp",
+     "value": 1000
+    }
+   ]
+  },
+  "MYTH-POWERPOINT-CLICKER": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "trigger",
+     "name": "Next Slide",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "damageBp",
+       "value": 1500,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ]
+  },
+  "MYTH-GOLDEN-INVESTMENT-PORTFOLIO": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 300
+     },
+     "stat": "damageBp",
+     "value": 700
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 800
+     },
+     "stat": "damageBp",
+     "value": 700
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 1500
+     },
+     "stat": "damageBp",
+     "value": 700
+    }
+   ]
+  },
+  "MYTH-GOLDEN-HANDSHAKE": {
+   "rarity": "mythic",
+   "mods": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "targetHpBelowBp",
+      "bp": 3000
+     },
+     "stat": "damageBp",
+     "value": 4000
+    }
+   ]
+  }
+ },
+ "mythicWeaponFamily": {
+  "MYTH-GOLDEN-SPATULA": "IMPROVISED",
+  "MYTH-CLIPBOARD-OF-AUTHORITY": "OFFICE",
+  "MYTH-MANAGER-SUMMONER": "MAGICAL",
+  "MYTH-CALCULATOR-OF-DOOM": "PRECISION",
+  "MYTH-EXECUTIVE-BRIEFCASE": "DEFENSIVE",
+  "MYTH-POWERPOINT-CLICKER": "ELECTRONIC",
+  "MYTH-GOLDEN-HANDSHAKE": "BLUNT"
+ }
+}

@@ -1,0 +1,115 @@
+{
+  "seeds": 100,
+  "rows": [
+    {
+      "preset": "starter",
+      "n": 100,
+      "p10": 25.84,
+      "median": 27.64,
+      "p90": 29.17,
+      "winPct": 100,
+      "timeoutPct": 0,
+      "overtimePct": 0,
+      "msPerBattle": 18.315451579999998
+    },
+    {
+      "preset": "mirror",
+      "n": 100,
+      "p10": 30.01,
+      "median": 34.2,
+      "p90": 48.6,
+      "winPct": 59,
+      "timeoutPct": 0,
+      "overtimePct": 13,
+      "msPerBattle": 25.585733800000003
+    },
+    {
+      "preset": "melee-vs-ranged",
+      "n": 100,
+      "p10": 16.15,
+      "median": 18.13,
+      "p90": 20.78,
+      "winPct": 42,
+      "timeoutPct": 0,
+      "overtimePct": 0,
+      "msPerBattle": 10.593594480000002
+    },
+    {
+      "preset": "statuses",
+      "n": 100,
+      "p10": 24.61,
+      "median": 26.22,
+      "p90": 27.63,
+      "winPct": 0,
+      "timeoutPct": 0,
+      "overtimePct": 0,
+      "msPerBattle": 20.090384060000005
+    },
+    {
+      "preset": "swarm",
+      "n": 100,
+      "p10": 27.36,
+      "median": 33.86,
+      "p90": 53.5,
+      "winPct": 21,
+      "timeoutPct": 0,
+      "overtimePct": 24,
+      "msPerBattle": 25.811254640000005
+    },
+    {
+      "preset": "directors",
+      "n": 100,
+      "p10": 40.93,
+      "median": 46.55,
+      "p90": 58.59,
+      "winPct": 12,
+      "timeoutPct": 0,
+      "overtimePct": 61,
+      "msPerBattle": 62.269221150000014
+    },
+    {
+      "preset": "gen-act1",
+      "n": 100,
+      "p10": 20.15,
+      "median": 30.91,
+      "p90": 43.58,
+      "winPct": 41,
+      "timeoutPct": 0,
+      "overtimePct": 6,
+      "msPerBattle": 24.863753089999992
+    },
+    {
+      "preset": "gen-act4",
+      "n": 100,
+      "p10": 20.89,
+      "median": 30.67,
+      "p90": 51.82,
+      "winPct": 46,
+      "timeoutPct": 0,
+      "overtimePct": 17,
+      "msPerBattle": 33.89360810999999
+    },
+    {
+      "preset": "gen-act7",
+      "n": 100,
+      "p10": 24.18,
+      "median": 31.67,
+      "p90": 45.4,
+      "winPct": 49,
+      "timeoutPct": 0,
+      "overtimePct": 10,
+      "msPerBattle": 48.62844649000002
+    },
+    {
+      "preset": "gen-act10",
+      "n": 100,
+      "p10": 24.52,
+      "median": 33.72,
+      "p90": 49.28,
+      "winPct": 44,
+      "timeoutPct": 0,
+      "overtimePct": 22,
+      "msPerBattle": 82.22364229000003
+    }
+  ]
+}

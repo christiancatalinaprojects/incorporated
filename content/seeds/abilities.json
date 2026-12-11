@@ -2,7 +2,7 @@
   {
     "id": "ABL-SALES-1",
     "name": "Cold Call",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "periodic burst to target",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -12,7 +12,7 @@
   {
     "id": "ABL-SALES-2",
     "name": "Close the Deal",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bonus vs low HP",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -22,7 +22,7 @@
   {
     "id": "ABL-SALES-3",
     "name": "Sales Momentum",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "temporary speed on KO",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -32,7 +32,7 @@
   {
     "id": "ABL-SALES-4",
     "name": "Record-Breaking Quarter",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "periodic offense amplification",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -42,7 +42,7 @@
   {
     "id": "ABL-SECURITY-1",
     "name": "Security Check",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "hit/stagger",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -52,7 +52,7 @@
   {
     "id": "ABL-SECURITY-2",
     "name": "Bodyguard",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "intercept nearby ally damage",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -62,7 +62,7 @@
   {
     "id": "ABL-SECURITY-3",
     "name": "Lockdown",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "nearby disruption/slow",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -72,7 +72,7 @@
   {
     "id": "ABL-SECURITY-4",
     "name": "Emergency Response",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "protection for endangered allies",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -82,7 +82,7 @@
   {
     "id": "ABL-IT-1",
     "name": "Technical Difficulties",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "slow enemy attack",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -92,7 +92,7 @@
   {
     "id": "ABL-IT-2",
     "name": "System Crash",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "interrupt/delay enemy ability",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -102,7 +102,7 @@
   {
     "id": "ABL-IT-3",
     "name": "Overclock",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "accelerate ally attacks/cooldowns",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -112,7 +112,7 @@
   {
     "id": "ABL-IT-4",
     "name": "Total Shutdown",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "disrupt multiple enemy abilities",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -122,7 +122,7 @@
   {
     "id": "ABL-HR-1",
     "name": "Wellness Check",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "heal most injured ally",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -132,7 +132,7 @@
   {
     "id": "ABL-HR-2",
     "name": "Conflict Resolution",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "cleanse eligible status",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -142,7 +142,7 @@
   {
     "id": "ABL-HR-3",
     "name": "Employee Assistance",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "emergency healing",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -152,7 +152,7 @@
   {
     "id": "ABL-HR-4",
     "name": "Mandatory Wellness Seminar",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "team heal/status protection",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -162,7 +162,7 @@
   {
     "id": "ABL-ACCOUNTING-1",
     "name": "Calculate Risk",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "intelligence-based defense",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -172,7 +172,7 @@
   {
     "id": "ABL-ACCOUNTING-2",
     "name": "Cost Reduction",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "mitigate ally incoming damage",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -182,7 +182,7 @@
   {
     "id": "ABL-ACCOUNTING-3",
     "name": "Profit Margin",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bonus funds on victory if survives",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -192,7 +192,7 @@
   {
     "id": "ABL-ACCOUNTING-4",
     "name": "Financial Leverage",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bounded cash-based combat power, no spending",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -202,7 +202,7 @@
   {
     "id": "ABL-MARKETING-1",
     "name": "Brand Awareness",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "ally damage buff",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -212,7 +212,7 @@
   {
     "id": "ABL-MARKETING-2",
     "name": "Negative Publicity",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "mark enemy for increased damage",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -222,7 +222,7 @@
   {
     "id": "ABL-MARKETING-3",
     "name": "Viral Campaign",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "spread eligible positive effect",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],
@@ -232,7 +232,7 @@
   {
     "id": "ABL-MARKETING-4",
     "name": "Market Domination",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "company offense amplification",
     "source": "CONTENT_BIBLE §2",
     "reviewFlags": [],

@@ -2,7 +2,7 @@
   {
     "id": "RXN-THERMAL-SHOCK",
     "name": "Thermal Shock",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Burst on Burn+Chill",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -14,7 +14,7 @@
   {
     "id": "RXN-ELECTRICAL-DISRUPTION",
     "name": "Electrical Disruption",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Disruption on Shock+Chill",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -26,7 +26,7 @@
   {
     "id": "RXN-TOXIC-COMBUSTION",
     "name": "Toxic Combustion",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded area damage on Burn+Poison",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],
@@ -38,7 +38,7 @@
   {
     "id": "RXN-HEAVY-IMPACT-VULNERABILITY",
     "name": "Heavy-Impact Vulnerability",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Increased heavy-impact vulnerability on Stun+Exposed",
     "source": "CONTENT_BIBLE §5",
     "reviewFlags": [],

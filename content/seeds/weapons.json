@@ -2,7 +2,7 @@
   {
     "id": "WPN-001",
     "name": "Baseball Bat",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Wide swing/knockback",
     "source": "CONTENT_REGISTER WPN-001",
     "reviewFlags": [],
@@ -15,7 +15,7 @@
   {
     "id": "WPN-002",
     "name": "Crowbar",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fast single impact",
     "source": "CONTENT_REGISTER WPN-002",
     "reviewFlags": [],
@@ -28,7 +28,7 @@
   {
     "id": "WPN-003",
     "name": "Golf Club",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Long reach sweeping hit",
     "source": "CONTENT_REGISTER WPN-003",
     "reviewFlags": [],
@@ -41,7 +41,7 @@
   {
     "id": "WPN-004",
     "name": "Police Baton",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Quick stagger",
     "source": "CONTENT_REGISTER WPN-004",
     "reviewFlags": [],
@@ -54,7 +54,7 @@
   {
     "id": "WPN-005",
     "name": "Titanium Pipe",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Heavy repeated impact",
     "source": "CONTENT_REGISTER WPN-005",
     "reviewFlags": [],
@@ -67,7 +67,7 @@
   {
     "id": "WPN-006",
     "name": "Bargain-Bin Thunder Hammer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Large bounded impact with shock",
     "source": "CONTENT_REGISTER WPN-006; renamed from \"Mjölnir Knockoff\" (D-019)",
     "reviewFlags": [],
@@ -80,7 +80,7 @@
   {
     "id": "WPN-007",
     "name": "Scissors",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fast short cuts",
     "source": "CONTENT_REGISTER WPN-007",
     "reviewFlags": [],
@@ -93,7 +93,7 @@
   {
     "id": "WPN-008",
     "name": "Letter Opener",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Precise thrust",
     "source": "CONTENT_REGISTER WPN-008",
     "reviewFlags": [],
@@ -106,7 +106,7 @@
   {
     "id": "WPN-009",
     "name": "Machete",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Wide cleave",
     "source": "CONTENT_REGISTER WPN-009",
     "reviewFlags": [],
@@ -119,7 +119,7 @@
   {
     "id": "WPN-010",
     "name": "Katana",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Rapid slashing arc",
     "source": "CONTENT_REGISTER WPN-010",
     "reviewFlags": [],
@@ -132,7 +132,7 @@
   {
     "id": "WPN-011",
     "name": "Plasma Blade",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Penetrating arc",
     "source": "CONTENT_REGISTER WPN-011; renamed from \"Energy Sword\" (D-019)",
     "reviewFlags": [],
@@ -145,7 +145,7 @@
   {
     "id": "WPN-012",
     "name": "Excalibur",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Powerful timed cleave",
     "source": "CONTENT_REGISTER WPN-012",
     "reviewFlags": [],
@@ -158,7 +158,7 @@
   {
     "id": "WPN-013",
     "name": "Boxing Gloves",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Quick punch combo",
     "source": "CONTENT_REGISTER WPN-013",
     "reviewFlags": [],
@@ -171,7 +171,7 @@
   {
     "id": "WPN-014",
     "name": "Hand Wraps",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Low-cost fast strikes",
     "source": "CONTENT_REGISTER WPN-014",
     "reviewFlags": [],
@@ -184,7 +184,7 @@
   {
     "id": "WPN-015",
     "name": "Brass Knuckles",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit-oriented punch",
     "source": "CONTENT_REGISTER WPN-015",
     "reviewFlags": [],
@@ -197,7 +197,7 @@
   {
     "id": "WPN-016",
     "name": "Karate Gloves",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Staggering strike",
     "source": "CONTENT_REGISTER WPN-016",
     "reviewFlags": [],
@@ -210,7 +210,7 @@
   {
     "id": "WPN-017",
     "name": "Power Gauntlets",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Heavy punch",
     "source": "CONTENT_REGISTER WPN-017",
     "reviewFlags": [],
@@ -223,7 +223,7 @@
   {
     "id": "WPN-018",
     "name": "Fists of Fiscal Fury",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded multi-hit combo",
     "source": "CONTENT_REGISTER WPN-018; renamed from \"Fists of Fury\" (D-019)",
     "reviewFlags": [],
@@ -236,7 +236,7 @@
   {
     "id": "WPN-019",
     "name": "Stapler",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Short ranged staple attack",
     "source": "CONTENT_REGISTER WPN-019",
     "reviewFlags": [],
@@ -249,7 +249,7 @@
   {
     "id": "WPN-020",
     "name": "Hole Puncher",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Heavy close hit",
     "source": "CONTENT_REGISTER WPN-020",
     "reviewFlags": [],
@@ -262,7 +262,7 @@
   {
     "id": "WPN-021",
     "name": "Clipboard",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fast balanced swing",
     "source": "CONTENT_REGISTER WPN-021",
     "reviewFlags": [],
@@ -275,7 +275,7 @@
   {
     "id": "WPN-022",
     "name": "Paper Shredder",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Short-range repeated damage",
     "source": "CONTENT_REGISTER WPN-022",
     "reviewFlags": [],
@@ -288,7 +288,7 @@
   {
     "id": "WPN-023",
     "name": "Printer Cannon",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Slow paper projectile",
     "source": "CONTENT_REGISTER WPN-023",
     "reviewFlags": [],
@@ -301,7 +301,7 @@
   {
     "id": "WPN-024",
     "name": "The Final Notice",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Powerful office attack with bounded debuff",
     "source": "CONTENT_REGISTER WPN-024",
     "reviewFlags": [],
@@ -314,7 +314,7 @@
   {
     "id": "WPN-025",
     "name": "Office Chair",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Wide slow impact",
     "source": "CONTENT_REGISTER WPN-025",
     "reviewFlags": [],
@@ -327,7 +327,7 @@
   {
     "id": "WPN-026",
     "name": "Fire Extinguisher",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Heavy hit with control",
     "source": "CONTENT_REGISTER WPN-026",
     "reviewFlags": [],
@@ -340,7 +340,7 @@
   {
     "id": "WPN-027",
     "name": "Sledgehammer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "High damage slow swing",
     "source": "CONTENT_REGISTER WPN-027",
     "reviewFlags": [],
@@ -353,7 +353,7 @@
   {
     "id": "WPN-028",
     "name": "Filing Cabinet",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Very slow area impact",
     "source": "CONTENT_REGISTER WPN-028",
     "reviewFlags": [],
@@ -366,7 +366,7 @@
   {
     "id": "WPN-029",
     "name": "Vending Machine",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Heavy shove",
     "source": "CONTENT_REGISTER WPN-029",
     "reviewFlags": [],
@@ -379,7 +379,7 @@
   {
     "id": "WPN-030",
     "name": "Industrial Wrecking Ball",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Large swing and displacement",
     "source": "CONTENT_REGISTER WPN-030",
     "reviewFlags": [],
@@ -392,7 +392,7 @@
   {
     "id": "WPN-031",
     "name": "Rubber Band Gun",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Weak rapid ranged",
     "source": "CONTENT_REGISTER WPN-031",
     "reviewFlags": [],
@@ -405,7 +405,7 @@
   {
     "id": "WPN-032",
     "name": "Pistol",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Single ranged shot",
     "source": "CONTENT_REGISTER WPN-032",
     "reviewFlags": [],
@@ -418,7 +418,7 @@
   {
     "id": "WPN-033",
     "name": "Shotgun",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Close-range spread",
     "source": "CONTENT_REGISTER WPN-033",
     "reviewFlags": [],
@@ -431,7 +431,7 @@
   {
     "id": "WPN-034",
     "name": "Submachine Gun",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fast burst",
     "source": "CONTENT_REGISTER WPN-034",
     "reviewFlags": [],
@@ -444,7 +444,7 @@
   {
     "id": "WPN-035",
     "name": "Assault Rifle",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Controlled ranged burst",
     "source": "CONTENT_REGISTER WPN-035",
     "reviewFlags": [],
@@ -457,7 +457,7 @@
   {
     "id": "WPN-036",
     "name": "Minigun",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Sustained fire with ramp",
     "source": "CONTENT_REGISTER WPN-036",
     "reviewFlags": [],
@@ -470,7 +470,7 @@
   {
     "id": "WPN-037",
     "name": "Slingshot",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Single accurate projectile",
     "source": "CONTENT_REGISTER WPN-037",
     "reviewFlags": [],
@@ -483,7 +483,7 @@
   {
     "id": "WPN-038",
     "name": "Darts",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Quick crit projectile",
     "source": "CONTENT_REGISTER WPN-038",
     "reviewFlags": [],
@@ -496,7 +496,7 @@
   {
     "id": "WPN-039",
     "name": "Bow",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Charged aimed shot",
     "source": "CONTENT_REGISTER WPN-039",
     "reviewFlags": [],
@@ -509,7 +509,7 @@
   {
     "id": "WPN-040",
     "name": "Crossbow",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Slow powerful bolt",
     "source": "CONTENT_REGISTER WPN-040",
     "reviewFlags": [],
@@ -522,7 +522,7 @@
   {
     "id": "WPN-041",
     "name": "Sniper Rifle",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Long interval high crit",
     "source": "CONTENT_REGISTER WPN-041",
     "reviewFlags": [],
@@ -535,7 +535,7 @@
   {
     "id": "WPN-042",
     "name": "The Perfect Shot",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded precision payoff",
     "source": "CONTENT_REGISTER WPN-042",
     "reviewFlags": [],
@@ -548,7 +548,7 @@
   {
     "id": "WPN-043",
     "name": "Party Popper",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Small area burst",
     "source": "CONTENT_REGISTER WPN-043",
     "reviewFlags": [],
@@ -561,7 +561,7 @@
   {
     "id": "WPN-044",
     "name": "Shaken Soda Can",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Delayed fictional burst",
     "source": "CONTENT_REGISTER WPN-044; renamed from \"Pressure Cooker\" (D-019)",
     "reviewFlags": [],
@@ -574,7 +574,7 @@
   {
     "id": "WPN-045",
     "name": "Microwave",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Short-range area pulse",
     "source": "CONTENT_REGISTER WPN-045",
     "reviewFlags": [],
@@ -587,7 +587,7 @@
   {
     "id": "WPN-046",
     "name": "Grenade Launcher",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Arcing splash",
     "source": "CONTENT_REGISTER WPN-046",
     "reviewFlags": [],
@@ -600,7 +600,7 @@
   {
     "id": "WPN-047",
     "name": "Rocket Launcher",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Slow large splash",
     "source": "CONTENT_REGISTER WPN-047",
     "reviewFlags": [],
@@ -613,7 +613,7 @@
   {
     "id": "WPN-048",
     "name": "Corporate Meltdown",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded chain-free area burst",
     "source": "CONTENT_REGISTER WPN-048",
     "reviewFlags": [],
@@ -626,7 +626,7 @@
   {
     "id": "WPN-049",
     "name": "Power Drill",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Repeated close ticks",
     "source": "CONTENT_REGISTER WPN-049",
     "reviewFlags": [],
@@ -639,7 +639,7 @@
   {
     "id": "WPN-050",
     "name": "Electric Screwdriver",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fast small hits",
     "source": "CONTENT_REGISTER WPN-050",
     "reviewFlags": [],
@@ -652,7 +652,7 @@
   {
     "id": "WPN-051",
     "name": "Nail Gun",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Rapid short projectiles",
     "source": "CONTENT_REGISTER WPN-051",
     "reviewFlags": [],
@@ -665,7 +665,7 @@
   {
     "id": "WPN-052",
     "name": "Chainsaw",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Continuous contact",
     "source": "CONTENT_REGISTER WPN-052",
     "reviewFlags": [],
@@ -678,7 +678,7 @@
   {
     "id": "WPN-053",
     "name": "Industrial Saw",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Wide repeated contact",
     "source": "CONTENT_REGISTER WPN-053",
     "reviewFlags": [],
@@ -691,7 +691,7 @@
   {
     "id": "WPN-054",
     "name": "Hydraulic Crusher",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Slow crushing cycle",
     "source": "CONTENT_REGISTER WPN-054",
     "reviewFlags": [],
@@ -704,7 +704,7 @@
   {
     "id": "WPN-055",
     "name": "Keyboard",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Quick electronic impact",
     "source": "CONTENT_REGISTER WPN-055",
     "reviewFlags": [],
@@ -717,7 +717,7 @@
   {
     "id": "WPN-056",
     "name": "Laser Pointer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Targeted disruption",
     "source": "CONTENT_REGISTER WPN-056",
     "reviewFlags": [],
@@ -730,7 +730,7 @@
   {
     "id": "WPN-057",
     "name": "Taser",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Brief shock",
     "source": "CONTENT_REGISTER WPN-057",
     "reviewFlags": [],
@@ -743,7 +743,7 @@
   {
     "id": "WPN-058",
     "name": "Shock Baton",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Melee shock",
     "source": "CONTENT_REGISTER WPN-058",
     "reviewFlags": [],
@@ -756,7 +756,7 @@
   {
     "id": "WPN-059",
     "name": "Tesla Coil",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded multi-target arcs",
     "source": "CONTENT_REGISTER WPN-059",
     "reviewFlags": [],
@@ -769,7 +769,7 @@
   {
     "id": "WPN-060",
     "name": "System Overload",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Timed disruption pulse",
     "source": "CONTENT_REGISTER WPN-060",
     "reviewFlags": [],
@@ -782,7 +782,7 @@
   {
     "id": "WPN-061",
     "name": "Hair Dryer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Short heat stream",
     "source": "CONTENT_REGISTER WPN-061",
     "reviewFlags": [],
@@ -795,7 +795,7 @@
   {
     "id": "WPN-062",
     "name": "Freeze Spray",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Chill cone",
     "source": "CONTENT_REGISTER WPN-062",
     "reviewFlags": [],
@@ -808,7 +808,7 @@
   {
     "id": "WPN-063",
     "name": "Flamethrower",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Burn stream",
     "source": "CONTENT_REGISTER WPN-063",
     "reviewFlags": [],
@@ -821,7 +821,7 @@
   {
     "id": "WPN-064",
     "name": "Freeze Ray",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Targeted chill",
     "source": "CONTENT_REGISTER WPN-064",
     "reviewFlags": [],
@@ -834,7 +834,7 @@
   {
     "id": "WPN-065",
     "name": "Lightning Rod",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Shock attack",
     "source": "CONTENT_REGISTER WPN-065",
     "reviewFlags": [],
@@ -847,7 +847,7 @@
   {
     "id": "WPN-066",
     "name": "Weather Machine",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded alternating elements",
     "source": "CONTENT_REGISTER WPN-066",
     "reviewFlags": [],
@@ -860,7 +860,7 @@
   {
     "id": "WPN-067",
     "name": "Bandage Launcher",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Targeted ally heal",
     "source": "CONTENT_REGISTER WPN-067",
     "reviewFlags": [],
@@ -873,7 +873,7 @@
   {
     "id": "WPN-068",
     "name": "First Aid Kit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Short-range restore",
     "source": "CONTENT_REGISTER WPN-068",
     "reviewFlags": [],
@@ -886,7 +886,7 @@
   {
     "id": "WPN-069",
     "name": "Syringe Gun",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ally heal projectile",
     "source": "CONTENT_REGISTER WPN-069",
     "reviewFlags": [],
@@ -899,7 +899,7 @@
   {
     "id": "WPN-070",
     "name": "Defibrillator",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Emergency living-ally healing",
     "source": "CONTENT_REGISTER WPN-070",
     "reviewFlags": [],
@@ -912,7 +912,7 @@
   {
     "id": "WPN-071",
     "name": "Healing Beam",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Sustained restore",
     "source": "CONTENT_REGISTER WPN-071",
     "reviewFlags": [],
@@ -925,7 +925,7 @@
   {
     "id": "WPN-072",
     "name": "Miracle Cure",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded cleanse and heal, no ordinary revival",
     "source": "CONTENT_REGISTER WPN-072",
     "reviewFlags": [],
@@ -938,7 +938,7 @@
   {
     "id": "WPN-073",
     "name": "Briefcase",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Impact plus barrier",
     "source": "CONTENT_REGISTER WPN-073",
     "reviewFlags": [],
@@ -951,7 +951,7 @@
   {
     "id": "WPN-074",
     "name": "Umbrella",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Directional protection",
     "source": "CONTENT_REGISTER WPN-074",
     "reviewFlags": [],
@@ -964,7 +964,7 @@
   {
     "id": "WPN-075",
     "name": "Trash Can Lid",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Quick defensive hit",
     "source": "CONTENT_REGISTER WPN-075",
     "reviewFlags": [],
@@ -977,7 +977,7 @@
   {
     "id": "WPN-076",
     "name": "Riot Shield",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mitigation and shove",
     "source": "CONTENT_REGISTER WPN-076",
     "reviewFlags": [],
@@ -990,7 +990,7 @@
   {
     "id": "WPN-077",
     "name": "Energy Shield",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Capped barrier",
     "source": "CONTENT_REGISTER WPN-077",
     "reviewFlags": [],
@@ -1003,7 +1003,7 @@
   {
     "id": "WPN-078",
     "name": "Impenetrable Wall",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Strong bounded protection, not permanent immunity",
     "source": "CONTENT_REGISTER WPN-078",
     "reviewFlags": [],
@@ -1016,7 +1016,7 @@
   {
     "id": "WPN-079",
     "name": "Rubber Chicken",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fast silly impact",
     "source": "CONTENT_REGISTER WPN-079",
     "reviewFlags": [],
@@ -1029,7 +1029,7 @@
   {
     "id": "WPN-080",
     "name": "Frying Pan",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Stagger hit",
     "source": "CONTENT_REGISTER WPN-080",
     "reviewFlags": [],
@@ -1042,7 +1042,7 @@
   {
     "id": "WPN-081",
     "name": "Wet Floor Sign",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Control sweep",
     "source": "CONTENT_REGISTER WPN-081",
     "reviewFlags": [],
@@ -1055,7 +1055,7 @@
   {
     "id": "WPN-082",
     "name": "Giant Shrimp",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Odd reach and attack",
     "source": "CONTENT_REGISTER WPN-082",
     "reviewFlags": [],
@@ -1068,7 +1068,7 @@
   {
     "id": "WPN-083",
     "name": "Shopping Cart",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Charge impact",
     "source": "CONTENT_REGISTER WPN-083",
     "reviewFlags": [],
@@ -1081,7 +1081,7 @@
   {
     "id": "WPN-084",
     "name": "The Kitchen Sink",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Slow diverse bounded impact",
     "source": "CONTENT_REGISTER WPN-084",
     "reviewFlags": [],
@@ -1094,7 +1094,7 @@
   {
     "id": "WPN-085",
     "name": "Magic Wand",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ability-support projectile",
     "source": "CONTENT_REGISTER WPN-085",
     "reviewFlags": [],
@@ -1107,7 +1107,7 @@
   {
     "id": "WPN-086",
     "name": "Cursed Pen",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Weakened application",
     "source": "CONTENT_REGISTER WPN-086",
     "reviewFlags": [],
@@ -1120,7 +1120,7 @@
   {
     "id": "WPN-087",
     "name": "Spellbook",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Timed buff or attack",
     "source": "CONTENT_REGISTER WPN-087",
     "reviewFlags": [],
@@ -1133,7 +1133,7 @@
   {
     "id": "WPN-088",
     "name": "Crystal Ball",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Targeted magical pulse",
     "source": "CONTENT_REGISTER WPN-088",
     "reviewFlags": [],
@@ -1146,7 +1146,7 @@
   {
     "id": "WPN-089",
     "name": "Necromancer Staff",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Rare explicit bounded revival candidate",
     "source": "CONTENT_REGISTER WPN-089",
     "reviewFlags": [],
@@ -1159,7 +1159,7 @@
   {
     "id": "WPN-090",
     "name": "The Forbidden Handbook",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "High-impact ability amplification",
     "source": "CONTENT_REGISTER WPN-090",
     "reviewFlags": [],
@@ -1172,7 +1172,7 @@
   {
     "id": "WPN-091",
     "name": "Suspicious Remote",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Short disruptive beam",
     "source": "CONTENT_REGISTER WPN-091",
     "reviewFlags": [],
@@ -1185,7 +1185,7 @@
   {
     "id": "WPN-092",
     "name": "Alien Probe",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Penetrating thrust",
     "source": "CONTENT_REGISTER WPN-092",
     "reviewFlags": [],
@@ -1198,7 +1198,7 @@
   {
     "id": "WPN-093",
     "name": "Ray Gun",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ranged penetration",
     "source": "CONTENT_REGISTER WPN-093",
     "reviewFlags": [],
@@ -1211,7 +1211,7 @@
   {
     "id": "WPN-094",
     "name": "Plasma Cannon",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Charged area shot",
     "source": "CONTENT_REGISTER WPN-094",
     "reviewFlags": [],
@@ -1224,7 +1224,7 @@
   {
     "id": "WPN-095",
     "name": "Gravity Gun",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Displacement",
     "source": "CONTENT_REGISTER WPN-095",
     "reviewFlags": [],
@@ -1237,7 +1237,7 @@
   {
     "id": "WPN-096",
     "name": "Portable Black Hole",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded area control, no infinite pull",
     "source": "CONTENT_REGISTER WPN-096",
     "reviewFlags": [],
