@@ -6,7 +6,9 @@
 import { Rng, withStream } from '../core/rng';
 import { GEAR } from './content';
 import { createCompany, type Company } from './company';
-import { ECONOMY } from './corporate';
+import { ECONOMY, companyMeta } from './corporate';
+import { PROGRESSION } from './content';
+import { applyXp } from './progression';
 import { addGear, equip } from './gear';
 import { generateCandidate, hire } from './recruit';
 import { uniqueChanceBp } from './shop';
@@ -56,7 +58,9 @@ export function startingTeamOptions(spec: string, seed: number): { company: Comp
       c = { ...c, rng: roll.bank };
       const taken = new Set([...options.flat(), ...team].map((e) => e.uniqueId).filter(Boolean));
       const uniques = [...UNIQUES.keys()].filter((u) => !taken.has(u)).sort();
-      if (roll.value && uniques.length && i === 0) {
+      // D-070 Nepotist: one starting option always includes a unique (option A's first seat).
+      const guaranteed = o === 0 && i === 0 && companyMeta(c, 'startUniqueGuaranteed') > 0;
+      if ((roll.value || guaranteed) && uniques.length && i === 0) {
         const pick = withStream(c.rng, 'recruitment', (rng) => rng.pick(uniques));
         c = { ...c, rng: pick.bank };
         const seq = c.seq.employee;
@@ -89,7 +93,16 @@ export function commitStart(c: Company, team: Employee[]): Company {
       next = a.company;
       const eq = equip(next, a.instanceId, e.id, { free: true }); // starter kit is issued free
       if (eq.ok) next = eq.company;
+      // D-070 Innovator: starter weapons arrive pre-upgraded.
+      const ups = Math.min(3, companyMeta(next, 'startWeaponUpgrades'));
+      if (ups > 0) next = { ...next, gear: next.gear.map((g) => (g.instanceId === a.instanceId ? { ...g, upgrade: ups } : g)) };
     }
+  }
+  // D-070 People Person: the founding team starts one level up (normal level-up choices are offered).
+  const lv = companyMeta(next, 'startLevelBonus');
+  if (lv > 0) {
+    const need = (PROGRESSION.levelXp as number[])[2] ?? 100; // cumulative XP for level 2
+    next = applyXp(next, next.employees.map((e) => ({ employeeId: e.id, xp: need * lv, roleBonusBp: 0, knockedOut: false })));
   }
   return next;
 }

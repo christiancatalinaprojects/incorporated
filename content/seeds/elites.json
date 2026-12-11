@@ -2,7 +2,7 @@
   {
     "id": "ELT-001",
     "name": "Pitch Perfect",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "periodically amplifies coordinated attacks",
     "source": "CONTENT_REGISTER ELT-001",
     "reviewFlags": [],
@@ -11,7 +11,7 @@
   {
     "id": "ELT-002",
     "name": "The Internship Program",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "limited scheduled reinforcements",
     "source": "CONTENT_REGISTER ELT-002",
     "reviewFlags": [],
@@ -20,7 +20,7 @@
   {
     "id": "ELT-003",
     "name": "Cubicle Maze",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "shifting safe/unsafe positioning",
     "source": "CONTENT_REGISTER ELT-003",
     "reviewFlags": [],
@@ -29,7 +29,7 @@
   {
     "id": "ELT-004",
     "name": "Security Audit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "temporary marked-target pressure",
     "source": "CONTENT_REGISTER ELT-004",
     "reviewFlags": [],
@@ -38,7 +38,7 @@
   {
     "id": "ELT-005",
     "name": "Escalation Queue",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "successive bounded attack waves",
     "source": "CONTENT_REGISTER ELT-005",
     "reviewFlags": [],
@@ -47,7 +47,7 @@
   {
     "id": "ELT-006",
     "name": "Complaint Storm",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "periodic weakening pulse",
     "source": "CONTENT_REGISTER ELT-006",
     "reviewFlags": [],
@@ -56,7 +56,7 @@
   {
     "id": "ELT-007",
     "name": "Margin Call",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "temporary pressure based on payroll/cash snapshot",
     "source": "CONTENT_REGISTER ELT-007",
     "reviewFlags": [],
@@ -65,7 +65,7 @@
   {
     "id": "ELT-008",
     "name": "The Risk Committee",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "rotating mitigation windows",
     "source": "CONTENT_REGISTER ELT-008",
     "reviewFlags": [],
@@ -74,7 +74,7 @@
   {
     "id": "ELT-009",
     "name": "Regional Takeover",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "enhanced department coordination",
     "source": "CONTENT_REGISTER ELT-009",
     "reviewFlags": [],
@@ -83,7 +83,7 @@
   {
     "id": "ELT-010",
     "name": "Mandatory Team-Building Offsite",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "periodic group support",
     "source": "CONTENT_REGISTER ELT-010; renamed from \"Corporate Retreat\" (D-019)",
     "reviewFlags": [],
@@ -92,7 +92,7 @@
   {
     "id": "ELT-011",
     "name": "Prototype Malfunction",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "telegraphed area pulses",
     "source": "CONTENT_REGISTER ELT-011",
     "reviewFlags": [],
@@ -101,7 +101,7 @@
   {
     "id": "ELT-012",
     "name": "Experimental Division",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "rotating elemental effects",
     "source": "CONTENT_REGISTER ELT-012",
     "reviewFlags": [],
@@ -110,7 +110,7 @@
   {
     "id": "ELT-013",
     "name": "Contract Trap",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "periodic ability restriction with warning",
     "source": "CONTENT_REGISTER ELT-013",
     "reviewFlags": [],
@@ -119,7 +119,7 @@
   {
     "id": "ELT-014",
     "name": "Cross-Examination",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "targets isolated/high-output units",
     "source": "CONTENT_REGISTER ELT-014",
     "reviewFlags": [],
@@ -128,7 +128,7 @@
   {
     "id": "ELT-015",
     "name": "Executive Protection",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "protective escort priority",
     "source": "CONTENT_REGISTER ELT-015",
     "reviewFlags": [],
@@ -137,7 +137,7 @@
   {
     "id": "ELT-016",
     "name": "The Quarterly Review",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "timed escalation checkpoints",
     "source": "CONTENT_REGISTER ELT-016",
     "reviewFlags": [],
@@ -146,7 +146,7 @@
   {
     "id": "ELT-017",
     "name": "VIP Guest List",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bounded reinforcement linked to surviving elite",
     "source": "CONTENT_REGISTER ELT-017",
     "reviewFlags": [],
@@ -155,7 +155,7 @@
   {
     "id": "ELT-018",
     "name": "Luxury Showroom",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "powerful gear with timed weaknesses",
     "source": "CONTENT_REGISTER ELT-018",
     "reviewFlags": [],
@@ -164,7 +164,7 @@
   {
     "id": "ELT-019",
     "name": "Proxy Vote",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "rotating team buffs",
     "source": "CONTENT_REGISTER ELT-019",
     "reviewFlags": [],
@@ -173,7 +173,7 @@
   {
     "id": "ELT-020",
     "name": "Special Committee",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "phase shifts on member loss",
     "source": "CONTENT_REGISTER ELT-020",
     "reviewFlags": [],

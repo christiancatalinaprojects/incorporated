@@ -145,7 +145,13 @@ describe('run state machine (RUN-01..03, ECO-05)', () => {
     expect(fought.company.mp.earned).toBe(mp);
   });
   it('payday settles once before the act clears; victory only after settlement (ECO-05)', () => {
-    let run = advanceTo(start(8), (r) => r.phase === 'payday');
+    // Payday flow is tested independently of boss balance: the boss meeting is swapped for an
+    // ordinary squad on the same boss floor (the floor plan still says 'boss', so payday follows).
+    let run = start(8);
+    for (let i = 0; i < 3000 && run.phase !== 'payday' && run.phase !== 'gameOver'; i++) {
+      if (run.phase === 'encounter' && run.battle?.kind === 'boss') run = { ...run, battle: { ...run.battle, kind: 'standard', bossId: null } };
+      run = botStep(run, 'reasonable');
+    }
     expect(run.phase).toBe('payday');
     const paid = R.settlePayday(run);
     expect(['elevator', 'emergency', 'gameOver']).toContain(paid.phase);

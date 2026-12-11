@@ -4,7 +4,7 @@
 
 An offline-first browser corporate-management auto-battler roguelite: 50 floors, 10 acts, fully automatic deterministic combat. Your company is the build.
 
-**Status: M4 (Run progression) complete.** Internal engineering build: a playable run with placeholder art (`npm run dev`), menu → company setup → floors, fights, shops, agency, events, elites, bosses, payday and autosave. The Combat Lab is under the menu. See `docs/project/milestones/` for what actually exists and what was tested.
+**Status: M5 (Content and bosses) complete.** Internal engineering build: a playable run with placeholder art (`npm run dev`), menu → company setup → floors, fights, shops, agency, events, elites, bosses, payday and autosave. All 13 bosses (with phases, telegraphs and reinforcements), 20 elites and 100 events are in. The Combat Lab (with every boss) is under the menu. See `docs/project/milestones/` for what actually exists and what was tested.
 
 ## Quick start
 

@@ -19,6 +19,7 @@ import { MANAGEMENT_SPECS, commitStart, startConfig, startingTeamOptions } from 
 import { hireCost } from '../../sim/company/employee';
 import { EVENTS, choiceAvailable, choiceCost } from '../../sim/run/events';
 import * as R from '../../sim/run/run';
+import { BOSS_DEFS, ELITE_DEFS, eliteFor, eliteName } from '../../sim/run/enemies';
 import type { RunState } from '../../sim/run/run';
 import { deserializeRun, serializeRun } from '../../sim/run/save';
 import { BattleRenderer, type RenderOptions } from '../battle/renderer';
@@ -377,7 +378,7 @@ export class Game {
         const actStart = p.floor % 5 === 1;
         return `<div class="floor elevator">
           <h2>🛗 Elevator</h2>
-          ${actStart && p.plan ? `<div class="act-card"><div class="act-h">Act ${Math.ceil(p.floor / 5)} · ${esc(envName(p.environment ?? ''))}</div><div>This act's boss: <strong>${esc(p.bossName ?? '???')}</strong> <span class="dim">— ${esc(bossBlurb(p.bossId ?? ''))}</span></div></div>` : ''}
+          ${actStart && p.plan ? `<div class="act-card"><div class="act-h">Act ${Math.ceil(p.floor / 5)} · ${esc(envName(p.environment ?? ''))}</div><div>This act's boss: <strong>${esc(p.bossName ?? '???')}</strong> <span class="dim">— ${esc(bossBlurb(p.bossId ?? ''))}</span></div>${p.bossId ? `<ul class="threats-inline">${(BOSS_DEFS[p.bossId]?.threats ?? []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>` : ''}
           <div class="next">
             <div class="next-icon">${FLOOR_ICON[t]}</div>
             <div><div class="next-h">Next: Floor ${p.floor} — ${FLOOR_LABEL[t]}</div>
@@ -398,10 +399,13 @@ export class Game {
         const arch = b.archetypeId;
         const kind = b.kind;
         const enemy: UnitSpec[] = R.enemyFor(run, b);
-        const title = kind === 'boss' ? `♛ Boss: ${bossName(b!.bossId!)}` : kind === 'elite' ? `☠ Elite: ${archetypeName(arch)}` : `⚔ ${archetypeName(arch)}`;
+        const eliteId = kind === 'elite' ? eliteFor(arch, b.seed) : null;
+        const title = kind === 'boss' ? `♛ Boss: ${bossName(b!.bossId!)}${(b.repeat ?? 0) > 0 ? ' (Rematch)' : ''}` : kind === 'elite' ? `☠ Elite: ${archetypeName(arch)} — ${eliteName(eliteId!)}` : `⚔ ${archetypeName(arch)}`;
+        const threats = kind === 'boss' ? (BOSS_DEFS[b.bossId!]?.threats ?? []) : eliteId ? (ELITE_DEFS[eliteId]?.threats ?? []) : [];
         return `<div class="floor encounter">
           <h2>${esc(title)}</h2>
           ${kind === 'boss' ? `<p class="dim">${esc(bossBlurb(b!.bossId!))}</p>` : ''}
+          ${threats.length ? `<div class="threats"><strong>Known threats</strong><ul>${threats.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${(b.repeat ?? 0) > 0 ? '<div class="warn-t small">Rematch: tougher, with an extra trick.</div>' : ''}</div>` : ''}
           ${kind !== 'standard' ? '<p class="warn-t">Losing this fight ends the run.</p>' : ''}
           <div class="versus">
             <div><h3>Your team</h3>${rosterList(c.employees.map((e) => ({ name: e.name, dept: e.department, level: e.level, rank: e.rank, hp: e.hpBp, weapon: e.slots.weapon ? gearName(c.gear.find((g) => g.instanceId === e.slots.weapon)!.defId) : 'Unarmed' })))}</div>

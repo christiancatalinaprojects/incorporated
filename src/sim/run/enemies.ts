@@ -8,7 +8,12 @@ import { Rng } from '../core/rng';
 import enemySeeds from '../../../content/seeds/enemies.json';
 import bossSeeds from '../../../content/seeds/bosses.json';
 import runConfig from '../../../content/config/run.v1.json';
-import type { Department, Family, UnitSpec } from '../combat/types';
+import bossData from '../../../content/authored/bosses.v1.json';
+import bossTuning from '../../../content/config/boss-tuning.v1.json';
+import eliteData from '../../../content/authored/elites.v1.json';
+import eliteSeeds from '../../../content/seeds/elites.json';
+import type { AbilityDef } from '../combat/abilities';
+import type { Department, Family, Modifier, UnitSpec } from '../combat/types';
 import { GEAR, type GearSlot } from '../company/content';
 import { buildBattleTeam, createCompany, type Company } from '../company/company';
 import { addGear, equip } from '../company/gear';
@@ -54,7 +59,7 @@ function actIndex(act: number): number {
 }
 
 /** Build an enemy squad as a real company (procedural employees, gear, ranks) and convert to combat units. */
-export function buildEnemy(opts: { seed: number; act: number; archetypeId: string; kind: EnemyKind; bossId?: string; difficulty?: number; prefix: string; floorInAct?: number }): UnitSpec[] {
+export function buildEnemy(opts: { seed: number; act: number; archetypeId: string; kind: EnemyKind; bossId?: string; difficulty?: number; prefix: string; floorInAct?: number; repeat?: number }): UnitSpec[] {
   const arch = ARCHETYPES.get(opts.archetypeId)!;
   const a = actIndex(opts.act);
   const endlessActs = Math.max(0, opts.act - 10);
@@ -78,7 +83,7 @@ export function buildEnemy(opts: { seed: number; act: number; archetypeId: strin
     rarityCap += EN.elite.gearRarityBonus;
   }
   if (opts.kind === 'boss') {
-    size = (EN.boss.escortsByAct[a] ?? 4) + 1;
+    size = BOSS_DEFS[opts.bossId ?? '']?.members ? 6 : (EN.boss.escortsByAct[a] ?? 4) + 1;
     dmgBp = applyBp(dmgBp, EN.boss.dmgBp);
     rarityCap += EN.boss.gearRarityBonus;
   }
@@ -120,25 +125,8 @@ export function buildEnemy(opts: { seed: number; act: number; archetypeId: strin
     id: `${opts.prefix}${u.id.replace('EMP-', '')}`,
     modifiers: [...u.modifiers, { stat: 'maxHp' as const, op: 'mult' as const, value: Math.max(1000, hpBp), layer: 'base' as const, source: 'act-scaling' }, { stat: 'damageBp' as const, op: 'flat' as const, value: Math.max(1000, dmgBp) - BP, layer: 'base' as const, source: 'act-scaling' }],
   }));
-  if (opts.kind === 'boss') {
-    const boss = BOSSES.find((b) => b.id === opts.bossId) ?? BOSSES[0]!;
-    const champ: UnitSpec = {
-      ...team[0]!,
-      id: `${opts.prefix}BOSS`,
-      name: boss.name,
-      personality: 'STRATEGIST',
-      rank: 'director',
-      tags: ['boss', boss.id],
-      modifiers: [
-        ...team[0]!.modifiers,
-        { stat: 'maxHp', op: 'mult', value: EN.boss.hpBpByAct[a] ?? 30000, layer: 'base', source: 'boss' },
-        { stat: 'power', op: 'flat', value: EN.boss.powerBonus, layer: 'base', source: 'boss' },
-        { stat: 'defense', op: 'flat', value: EN.boss.defenseBonus, layer: 'base', source: 'boss' },
-        { stat: 'knockbackResistBp', op: 'flat', value: 5000, layer: 'base', source: 'boss' },
-      ],
-    };
-    team = [champ, ...team.slice(1)];
-  }
+  if (opts.kind === 'elite') team = eliteTeam(team, eliteFor(opts.archetypeId, opts.seed));
+  if (opts.kind === 'boss') team = bossTeam(team, opts.bossId ?? BOSSES[0]!.id, a, opts.prefix, opts.repeat ?? 0);
   return team;
 }
 
@@ -148,4 +136,91 @@ function levelToAct(level: number): number {
   let act = 1;
   for (let i = 1; i < table.length; i++) if (table[i]! <= level) act = i;
   return act;
+}
+
+// ---------------------------------------------------------------- bosses (M5, D-068)
+
+export interface BossMember { name: string; department: Department; personality: UnitSpec['personality']; weaponId: string | null; abilities: AbilityDef[] }
+export interface BossDef {
+  champion: { department: Department; personality: UnitSpec['personality']; weaponId: string | null; name?: string };
+  members?: BossMember[];
+  threats: string[];
+  abilities: AbilityDef[];
+  rematch: AbilityDef[];
+}
+export const BOSS_DEFS = bossData.bosses as unknown as Record<string, BossDef>;
+const REMATCH = bossData.rematch;
+
+/** The boss's champion (and, for the Board, its five directors) built on top of real generated units. */
+function bossTeam(team0: UnitSpec[], bossId: string, a: number, prefix: string, repeat: number): UnitSpec[] {
+  let team = team0;
+  const seed = BOSSES.find((b) => b.id === bossId) ?? BOSSES[0]!;
+  const def = BOSS_DEFS[seed.id]!;
+  const r = clamp(repeat, 0, REMATCH.maxRepeat);
+  const tune = (bossTuning.bosses as Record<string, { hpBp: number; dmgBp: number }>)[seed.id] ?? { hpBp: BP, dmgBp: BP };
+  const hpMult = applyBp(applyBp(EN.boss.hpBpByAct[a] ?? 30000, BP + r * REMATCH.hpBpPerRepeat), tune.hpBp);
+  const bossMods = (hp: number): Modifier[] => [
+    { stat: 'maxHp', op: 'mult', value: hp, layer: 'base', source: 'boss' },
+    { stat: 'power', op: 'flat', value: EN.boss.powerBonus, layer: 'base', source: 'boss' },
+    { stat: 'defense', op: 'flat', value: EN.boss.defenseBonus, layer: 'base', source: 'boss' },
+    { stat: 'knockbackResistBp', op: 'flat', value: 5000, layer: 'base', source: 'boss' },
+    { stat: 'damageBp', op: 'flat', value: r * REMATCH.damageBpPerRepeat, layer: 'base', source: 'boss' },
+  ];
+  // Per-boss damage tuning applies to the whole boss side, summons included (they inherit 'boss-tuning').
+  const tuneMod: Modifier = { stat: 'damageBp', op: 'flat', value: tune.dmgBp - BP, layer: 'base', source: 'boss-tuning' };
+  team = team.map((u) => ({ ...u, modifiers: [...u.modifiers, tuneMod] }));
+  const champ: UnitSpec = {
+    ...team[0]!,
+    id: `${prefix}BOSS`,
+    name: def.champion.name ?? seed.name,
+    department: def.champion.department,
+    personality: def.champion.personality,
+    weaponId: def.champion.weaponId,
+    rank: 'director',
+    tags: ['boss', seed.id, `repeat:${r}`],
+    triggered: [...(team[0]!.triggered ?? []), ...def.abilities, ...(r > 0 ? def.rematch : [])],
+    modifiers: [...team[0]!.modifiers, ...bossMods(hpMult)],
+  };
+  if (!def.members) return [champ, ...team.slice(1)];
+  const members = def.members.map((m, i): UnitSpec => {
+    const baseUnit = team[i + 1] ?? team[0]!;
+    return {
+      ...baseUnit,
+      id: `${prefix}DIR${i + 1}`,
+      name: m.name,
+      department: m.department,
+      personality: m.personality,
+      weaponId: m.weaponId,
+      rank: 'director',
+      tags: ['boss', 'board', seed.id],
+      triggered: [...(baseUnit.triggered ?? []), ...m.abilities],
+      modifiers: [...baseUnit.modifiers, ...bossMods(applyBp(hpMult, EN.boss.boardMemberHpBp))],
+    };
+  });
+  return [champ, ...members];
+}
+
+// ---------------------------------------------------------------- elites (M5)
+
+export interface EliteDef { threats: string[]; leader: AbilityDef[]; members: AbilityDef[] }
+export const ELITE_DEFS = eliteData.elites as unknown as Record<string, EliteDef>;
+const ELITE_SEEDS = eliteSeeds as Array<{ id: string; name: string; environment: string }>;
+
+/** The elite concept for an elite squad: one of its environment's two concepts, fixed by the encounter seed. */
+export function eliteFor(archetypeId: string, seed: number): string {
+  const env = ARCHETYPES.get(archetypeId)?.environment;
+  const pool = ELITE_SEEDS.filter((e) => e.environment === env).map((e) => e.id).sort();
+  const all = pool.length ? pool : ELITE_SEEDS.map((e) => e.id).sort();
+  return all[(seed >>> 0) % all.length]!;
+}
+export const eliteName = (id: string) => ELITE_SEEDS.find((e) => e.id === id)?.name ?? id;
+
+function eliteTeam(team: UnitSpec[], eliteId: string): UnitSpec[] {
+  const def = ELITE_DEFS[eliteId];
+  if (!def) return team;
+  return team.map((u, i) => ({
+    ...u,
+    tags: [...(u.tags ?? []), 'elite', eliteId, ...(i === 0 ? ['elite-leader'] : [])],
+    triggered: [...(u.triggered ?? []), ...(i === 0 ? def.leader : []), ...def.members],
+  }));
 }

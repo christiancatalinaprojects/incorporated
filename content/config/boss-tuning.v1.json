@@ -1,0 +1,62 @@
+{
+  "version": "boss-tuning-1",
+  "status": "TUNABLE. Per-boss HP/damage scalars on the act boss curve. 11 bosses calibrated by tools/sim/tune-bosses.ts (6 seeds \u00d7 6 starts, acts 2/4/6 snapshots, target ~90% bot win, ~62 s winning fights, \u22642% timeouts); Union Buster and Board set by hand after mechanic fixes (provisional until M8).",
+  "target": {
+    "winBp": 9000,
+    "medianMs": 62000
+  },
+  "bosses": {
+    "BOSS-HUSTLE-BRO": {
+      "hpBp": 4650,
+      "dmgBp": 1000
+    },
+    "BOSS-FRANCHISEE": {
+      "hpBp": 5500,
+      "dmgBp": 1000
+    },
+    "BOSS-INFLUENCER": {
+      "hpBp": 7250,
+      "dmgBp": 1000
+    },
+    "BOSS-MICROMANAGER": {
+      "hpBp": 11650,
+      "dmgBp": 2200
+    },
+    "BOSS-KAREN": {
+      "hpBp": 9000,
+      "dmgBp": 6950
+    },
+    "BOSS-OFFICE-BULLY": {
+      "hpBp": 4650,
+      "dmgBp": 1000
+    },
+    "BOSS-NEPO-BABY": {
+      "hpBp": 5500,
+      "dmgBp": 1000
+    },
+    "BOSS-AUDITOR": {
+      "hpBp": 8150,
+      "dmgBp": 8050
+    },
+    "BOSS-UNION-BUSTER": {
+      "hpBp": 6000,
+      "dmgBp": 3000
+    },
+    "BOSS-CORPORATE-SHARK": {
+      "hpBp": 15150,
+      "dmgBp": 1000
+    },
+    "BOSS-CONSULTANT": {
+      "hpBp": 6400,
+      "dmgBp": 8450
+    },
+    "BOSS-VENTURE-CAPITALIST": {
+      "hpBp": 2900,
+      "dmgBp": 3950
+    },
+    "BOSS-BOARD-OF-DIRECTORS": {
+      "hpBp": 6000,
+      "dmgBp": 3000
+    }
+  }
+}

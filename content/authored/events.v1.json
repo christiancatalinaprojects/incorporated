@@ -1,6 +1,6 @@
 {
  "version": "events-1.0.0",
- "status": "Authored M4 starter set (25 of 100). Costs/cash in $ at Act 1, scaled by act. TUNABLE. Remaining events stay seed until M5.",
+ "status": "All 100 events authored (M4 starter set + M5 batch, D-071). Costs/cash in $ at Act 1, scaled by act. TUNABLE. Copy is placeholder pending one director review batch.",
  "events": {
   "EVT-001": [
    {
@@ -1059,6 +1059,3132 @@
      {
       "chanceBp": 10000,
       "text": "Safe and boring.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-021": [
+   {
+    "id": "buy",
+    "label": "Install bulletproof cubicle walls",
+    "costMajor": 55,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Cubicle walls now rated for small-arms fire. HR calls it 'open-plan adjacent.'",
+      "effects": [
+       {
+        "type": "asset",
+        "rarity": "any"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "leave",
+    "label": "Keep the open-plan nightmare",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Everyone can still see everyone eat. Nothing changes.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-024": [
+   {
+    "id": "upgrade",
+    "label": "Let the maintenance guy 'take a look'",
+    "costMajor": 30,
+    "outcomes": [
+     {
+      "chanceBp": 8000,
+      "text": "He tightened something. It's better now. Nobody knows what.",
+      "effects": [
+       {
+        "type": "upgradeGear"
+       }
+      ]
+     },
+     {
+      "chanceBp": 2000,
+      "text": "He took it apart and left for lunch. Forever.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Decline politely",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "He shrugs and wanders toward the boiler room, whistling.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-025": [
+   {
+    "id": "train",
+    "label": "Fund the 'future leaders' course",
+    "costMajor": 35,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Someone now says 'circle back' unironically. They're also better at their job.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 150,
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ignore",
+    "label": "Let the rumor die",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 7000,
+      "text": "It dies quietly, like a fern in a windowless office.",
+      "effects": []
+     },
+     {
+      "chanceBp": 3000,
+      "text": "Someone sulks into the next meeting.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": -500,
+        "battles": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-026": [
+   {
+    "id": "develop",
+    "label": "Approve a 'growth opportunity' instead",
+    "costMajor": 25,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "No transfer, but a new perspective. One bad habit gets replaced.",
+      "effects": [
+       {
+        "type": "replaceNegativeTrait",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Deny the request",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 7500,
+      "text": "Request denied. Productivity unaffected.",
+      "effects": []
+     },
+     {
+      "chanceBp": 2500,
+      "text": "They update their LinkedIn headline to 'Open to Work.'",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": -400,
+        "battles": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-027": [
+   {
+    "id": "espresso",
+    "label": "Install the industrial espresso machine",
+    "costMajor": 60,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "It hisses like a dragon. Output is up. Sleep is down.",
+      "effects": [
+       {
+        "type": "asset",
+        "rarity": "any"
+       },
+       {
+        "type": "buffNextBattles",
+        "stat": "attackSpeedBp",
+        "value": 800,
+        "battles": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "drip",
+    "label": "Keep the drip machine from 1998",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "It still tastes like burnt pennies. Tradition preserved.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-028": [
+   {
+    "id": "hr",
+    "label": "Send it to HR mediation",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 9000,
+      "text": "HR assigns parking by seniority and vibes. Peace returns.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 30,
+        "target": "all"
+       }
+      ]
+     },
+     {
+      "chanceBp": 1000,
+      "text": "HR assigns parking to themselves. Everyone's mad, but quietly.",
+      "effects": []
+     }
+    ],
+    "gate": {
+     "department": "HR"
+    }
+   },
+   {
+    "id": "fee",
+    "label": "Pay for a second parking lot",
+    "costMajor": 20,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Problem solved with money, the corporate way.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "ignore",
+    "label": "Let them fight for the spot",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6000,
+      "text": "Someone wins. Someone keys a car. Nobody saw anything.",
+      "effects": []
+     },
+     {
+      "chanceBp": 4000,
+      "text": "Side mirrors were harmed. A write-up follows.",
+      "effects": [
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-030": [
+   {
+    "id": "benefit",
+    "label": "Offer a wellness stipend",
+    "costMajor": 40,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Gym memberships for everyone. Nobody goes, but morale is up.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": 1500,
+        "target": "all"
+       },
+       {
+        "type": "buffNextBattles",
+        "stat": "damageTakenBp",
+        "value": -500,
+        "battles": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Change the subject to pizza",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6000,
+      "text": "The pizza works. For now.",
+      "effects": []
+     },
+     {
+      "chanceBp": 4000,
+      "text": "The pizza does not work. Someone files a grievance.",
+      "effects": [
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-031": [
+   {
+    "id": "marketing",
+    "label": "Have Marketing spin it",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 8500,
+      "text": "The caller hangs up convinced it was their fault. Masterful.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 15
+       }
+      ]
+     },
+     {
+      "chanceBp": 1500,
+      "text": "The caller records it. It goes semi-viral.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": -400,
+        "battles": 1
+       }
+      ]
+     }
+    ],
+    "gate": {
+     "department": "MARKETING"
+    }
+   },
+   {
+    "id": "pay",
+    "label": "Offer a goodwill refund",
+    "costMajor": 15,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "They take the money and still leave a two-star review.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "hold",
+    "label": "Put them on hold forever",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5000,
+      "text": "They give up. Hold music wins again.",
+      "effects": []
+     },
+     {
+      "chanceBp": 5000,
+      "text": "They call back. And back. Someone snaps.",
+      "effects": [
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-032": [
+   {
+    "id": "overtime",
+    "label": "Pay for overtime support",
+    "costMajor": 30,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The queue is cleared by caffeine and despair.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "risk",
+    "label": "Ride it out",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5500,
+      "text": "The spike passes. Nobody cried. Officially.",
+      "effects": []
+     },
+     {
+      "chanceBp": 4500,
+      "text": "The team is fried for the next meeting.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": -1200,
+        "target": "all"
+       },
+       {
+        "type": "buffNextBattles",
+        "stat": "attackSpeedBp",
+        "value": -600,
+        "battles": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-033": [
+   {
+    "id": "xp",
+    "label": "Celebrate with a training day",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The plaque is laminated. The lessons are real.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 100,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cash",
+    "label": "Cash the award voucher",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "It's a gift card. To a store that closed. You sell it anyway.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 45
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-034": [
+   {
+    "id": "train",
+    "label": "Book escalation training",
+    "costMajor": 30,
+    "outcomes": [
+     {
+      "chanceBp": 8000,
+      "text": "Someone learns to say 'I understand your frustration' and mean it.",
+      "effects": [
+       {
+        "type": "replaceNegativeTrait",
+        "target": "random"
+       }
+      ]
+     },
+     {
+      "chanceBp": 2000,
+      "text": "The trainer quits halfway. You still pay.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Skip it",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Escalations remain an extreme sport.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-035": [
+   {
+    "id": "marketing",
+    "label": "Marketing drops a meme apology",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 8000,
+      "text": "The meme apology outperforms the complaint. You're trending \u2014 positively.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 30
+       },
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": 600,
+        "battles": 1
+       }
+      ]
+     },
+     {
+      "chanceBp": 2000,
+      "text": "The meme lands badly. Nobody laughs, but nobody remembers either.",
+      "effects": []
+     }
+    ],
+    "gate": {
+     "department": "MARKETING"
+    }
+   },
+   {
+    "id": "pay",
+    "label": "Pay a crisis PR firm",
+    "costMajor": 45,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "They fix it with a press release and a tasteful font.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "ignore",
+    "label": "Pretend you didn't see it",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 4000,
+      "text": "The internet forgets. Miraculously.",
+      "effects": []
+     },
+     {
+      "chanceBp": 6000,
+      "text": "The internet does not forget. Brand damage hits in two floors.",
+      "effects": [
+       {
+        "type": "delayed",
+        "inFloors": 2,
+        "text": "The viral complaint resurfaces",
+        "effects": [
+         {
+          "type": "cash",
+          "major": -40
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-036": [
+   {
+    "id": "buy",
+    "label": "Buy new headsets",
+    "costMajor": 25,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Crystal-clear audio. Now everyone hears the complaints perfectly.",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "common"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "label": "Duct tape the old ones",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Crackly, but functional. Like most of the staff.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-037": [
+   {
+    "id": "asset",
+    "label": "Invest in a 'customer happiness' program",
+    "costMajor": 40,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A smiling mascot appears in the lobby. It is unsettling. It works.",
+      "effects": [
+       {
+        "type": "asset",
+        "rarity": "any"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cash",
+    "label": "Sell the survey data",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Ethically gray. Financially green.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 40
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-038": [
+   {
+    "id": "fix",
+    "label": "Fix the schedule",
+    "costMajor": 10,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Shifts realigned. Someone finally gets a lunch break.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": 800,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "risk",
+    "label": "Let them sort it out",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6000,
+      "text": "They sort it out. Mostly by yelling.",
+      "effects": []
+     },
+     {
+      "chanceBp": 4000,
+      "text": "Double-booked and exhausted.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": -1000,
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-039": [
+   {
+    "id": "sales",
+    "label": "Send your best closer",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6500,
+      "text": "Closed! Champagne for everyone (it's sparkling cider).",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 110
+       }
+      ]
+     },
+     {
+      "chanceBp": 3500,
+      "text": "The client 'needs to think about it.' Forever.",
+      "effects": []
+     }
+    ],
+    "gate": {
+     "department": "SALES"
+    }
+   },
+   {
+    "id": "pass",
+    "label": "Pass \u2014 they seem high-maintenance",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "They were. A competitor learns this the hard way.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-040": [
+   {
+    "id": "hire",
+    "label": "Interview the star of the call center",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 3500,
+      "text": "Wait \u2014 it's a legend. A unique candidate wants in.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1,
+        "unique": true
+       }
+      ]
+     },
+     {
+      "chanceBp": 6500,
+      "text": "A solid candidate with phone-hardened nerves.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Not hiring right now",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "They leave a voicemail. You never listen to it.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-041": [
+   {
+    "id": "pay",
+    "label": "Pay the tax bill",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Paid. The government thanks you with a form letter.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": -45
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dispute",
+    "label": "Accounting disputes it",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6500,
+      "text": "Accounting finds a loophole the size of a yacht.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 15
+       }
+      ]
+     },
+     {
+      "chanceBp": 3500,
+      "text": "The IRS finds Accounting. Penalties apply.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": -70
+       }
+      ]
+     }
+    ],
+    "gate": {
+     "department": "ACCOUNTING"
+    }
+   },
+   {
+    "id": "defer",
+    "label": "Defer payment (with interest)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Deferred. The bill comes back with friends in three floors.",
+      "effects": [
+       {
+        "type": "delayed",
+        "inFloors": 3,
+        "text": "The deferred tax bill comes due",
+        "effects": [
+         {
+          "type": "cash",
+          "major": -65
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-042": [
+   {
+    "id": "capacity",
+    "label": "Approve a payroll expansion",
+    "costMajor": 60,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The budget committee blinks first. Payroll capacity +10%.",
+      "effects": [
+       {
+        "type": "capacity",
+        "bp": 1000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cash",
+    "label": "Take the leftover budget as cash",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Use it or lose it. You used it.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 40
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-044": [
+   {
+    "id": "invest",
+    "label": "Invest in the 'can't-miss' opportunity",
+    "costMajor": 50,
+    "outcomes": [
+     {
+      "chanceBp": 5500,
+      "text": "It didn't miss. Returns land in two floors.",
+      "effects": [
+       {
+        "type": "delayed",
+        "inFloors": 2,
+        "text": "The investment pays out",
+        "effects": [
+         {
+          "type": "cash",
+          "major": 110
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "chanceBp": 4500,
+      "text": "It missed. Spectacularly.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "preserve",
+    "label": "Keep the cash under the mattress",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Boring. Safe. Your accountant nods approvingly.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-045": [
+   {
+    "id": "accounting",
+    "label": "Accounting negotiates",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 8500,
+      "text": "Accounting reads the contract back to them slowly. They fold.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 35
+       }
+      ]
+     },
+     {
+      "chanceBp": 1500,
+      "text": "Stalemate. Nobody wins, everybody bills hours.",
+      "effects": []
+     }
+    ],
+    "gate": {
+     "department": "ACCOUNTING"
+    }
+   },
+   {
+    "id": "sales",
+    "label": "Sales negotiates",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 7000,
+      "text": "Sales charms them into a discount and a fruit basket.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 30
+       }
+      ]
+     },
+     {
+      "chanceBp": 3000,
+      "text": "Sales accidentally agrees to buy more.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": -20
+       }
+      ]
+     }
+    ],
+    "gate": {
+     "department": "SALES"
+    }
+   },
+   {
+    "id": "decline",
+    "label": "Pay full price",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Full price paid. The vendor sends a thank-you card. Smugly.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-046": [
+   {
+    "id": "pay",
+    "label": "Pay the audit adjustment",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The auditors leave satisfied, which is terrifying.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": -40
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "contest",
+    "label": "Contest the findings",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5000,
+      "text": "Clerical error on their end. You're clean.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 10
+       }
+      ]
+     },
+     {
+      "chanceBp": 5000,
+      "text": "It was not a clerical error. Penalty plus a write-up.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": -60
+       },
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-047": [
+   {
+    "id": "replace",
+    "label": "Switch health plans (authorized replacement)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "New plan signed. Your old plan is gone \u2014 that's the deal.",
+      "effects": [
+       {
+        "type": "replacePlan"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "label": "Keep your current plan",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Same plan, same copay, same paperwork.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-048": [
+   {
+    "id": "buy",
+    "label": "Bid on a mystery lot",
+    "costMajor": 40,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "You won\u2026 something useful, actually.",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "uncommon"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pass",
+    "label": "Pass",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Someone else wins a framed photo of a CEO's boat.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-049": [
+   {
+    "id": "investigate",
+    "label": "Investigate quietly",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6000,
+      "text": "Found it: someone expensed a jet ski. Money recovered.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 50
+       }
+      ]
+     },
+     {
+      "chanceBp": 4000,
+      "text": "The investigation upsets everyone. Someone gets written up anyway.",
+      "effects": [
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "settle",
+    "label": "Pay the settlement and move on",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Settled. The jet ski stays a mystery.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": -30
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-050": [
+   {
+    "id": "xp",
+    "label": "Spend it on development",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Bonus spent on 'growth.' Everyone grows. Slightly.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 120,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cash",
+    "label": "Keep it as company funds",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The bonus is now 'reinvested in the business.' The staff noticed.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 60
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-051": [
+   {
+    "id": "recruit",
+    "label": "Absorb their best employee",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 3000,
+      "text": "A legend from the acquired company joins you.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1,
+        "unique": true
+       }
+      ]
+     },
+     {
+      "chanceBp": 7000,
+      "text": "A seasoned employee joins the merger fallout.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "asset",
+    "label": "Take their office furniture instead",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "You get their best asset. They get your printer.",
+      "effects": [
+       {
+        "type": "asset",
+        "rarity": "any"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-052": [
+   {
+    "id": "prepare",
+    "label": "Prepare a flawless presentation",
+    "costMajor": 35,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The board is impressed. Your team feels unstoppable.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": 800,
+        "battles": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wing",
+    "label": "Wing it",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5000,
+      "text": "Nobody noticed. The board was on their phones.",
+      "effects": []
+     },
+     {
+      "chanceBp": 5000,
+      "text": "The board noticed. Someone takes the blame.",
+      "effects": [
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-053": [
+   {
+    "id": "replace",
+    "label": "Replace a policy (authorized)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "One of your policies is swapped for a fresh compatible one.",
+      "effects": [
+       {
+        "type": "replacePolicy"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "label": "Keep current policies",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The binder stays the same thickness.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-054": [
+   {
+    "id": "develop",
+    "label": "Send someone to leadership camp",
+    "costMajor": 25,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "They came back with a lanyard and real confidence.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 140,
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "save",
+    "label": "Conserve funds",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Leadership remains self-taught.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-055": [
+   {
+    "id": "buy",
+    "label": "Buy proper safety equipment",
+    "costMajor": 45,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Hard hats for everyone. Even accounting.",
+      "effects": [
+       {
+        "type": "asset",
+        "rarity": "any"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "risk",
+    "label": "Accept the penalty risk",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5000,
+      "text": "The inspector forgot his clipboard. Lucky.",
+      "effects": []
+     },
+     {
+      "chanceBp": 5000,
+      "text": "Violation fine incoming in one floor.",
+      "effects": [
+       {
+        "type": "delayed",
+        "inFloors": 1,
+        "text": "The safety fine arrives",
+        "effects": [
+         {
+          "type": "cash",
+          "major": -45
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-056": [
+   {
+    "id": "mediate",
+    "label": "Mediate (HR)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 9000,
+      "text": "Both departments agree to hate a third department instead.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 60,
+        "target": "all"
+       }
+      ]
+     },
+     {
+      "chanceBp": 1000,
+      "text": "Truce, barely.",
+      "effects": []
+     }
+    ],
+    "gate": {
+     "department": "HR"
+    }
+   },
+   {
+    "id": "winner",
+    "label": "Pick a winning department",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The winners are pumped; the losers are not.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": 1000,
+        "battles": 1
+       },
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ignore",
+    "label": "Let them compete",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6000,
+      "text": "Healthy competition! Productivity up.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "attackSpeedBp",
+        "value": 500,
+        "battles": 1
+       }
+      ]
+     },
+     {
+      "chanceBp": 4000,
+      "text": "Unhealthy competition. Someone sabotaged the printer.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": -800,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-057": [
+   {
+    "id": "hire",
+    "label": "Meet the referral",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Your employee's cousin interviews. Surprisingly good.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Decline",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The cousin goes to a competitor. Thanksgiving will be awkward.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-058": [
+   {
+    "id": "retreat",
+    "label": "Book a recovery retreat",
+    "costMajor": 60,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Trust falls, a sauna and a buffet. Everyone recovers.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": 3000,
+        "target": "all"
+       },
+       {
+        "type": "removeStrike",
+        "target": "mostStrikes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pass",
+    "label": "Pass",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The retreat budget becomes a pizza Friday.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-059": [
+   {
+    "id": "develop",
+    "label": "Fund an award with real training",
+    "costMajor": 30,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The winner gets better and won't shut up about it.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 160,
+        "target": "random"
+       },
+       {
+        "type": "replaceNegativeTrait",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cash",
+    "label": "Make the award a gift card",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "$25 to a sandwich chain. Morale: stable.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 20
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-060": [
+   {
+    "id": "buy",
+    "label": "Buy from the procurement catalog",
+    "costMajor": 45,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A respectable item arrives in only six weeks (instantly).",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "uncommon"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pass",
+    "label": "Pass",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The catalog goes back in the drawer with the others.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-061": [
+   {
+    "id": "buy",
+    "label": "Buy the experimental prototype",
+    "costMajor": 70,
+    "outcomes": [
+     {
+      "chanceBp": 7000,
+      "text": "It works! Powerful and mostly stable.",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "rare"
+       }
+      ]
+     },
+     {
+      "chanceBp": 3000,
+      "text": "It works\u2026 and briefly zaps whoever holds it.",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "rare"
+       },
+       {
+        "type": "hp",
+        "bp": -1500,
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "refuse",
+    "label": "Refuse \u2014 you've seen this movie",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The prototype later explodes in someone else's office.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-062": [
+   {
+    "id": "treat",
+    "label": "Pay for proper treatment",
+    "costMajor": 20,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Treated, bandaged, back at work by lunch.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": 1500,
+        "target": "mostInjured"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "walk",
+    "label": "Walk it off",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6000,
+      "text": "It's fine. It's probably fine.",
+      "effects": []
+     },
+     {
+      "chanceBp": 4000,
+      "text": "It was not fine.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": -2000,
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-063": [
+   {
+    "id": "test",
+    "label": "Volunteer for a combat trial (elite fight)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A test squad wants to field-test on you. Win for premium rewards; losing ends the run.",
+      "effects": [
+       {
+        "type": "eliteOffer"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pass",
+    "label": "Pass",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The lab finds other volunteers. And more waivers.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-064": [
+   {
+    "id": "sign",
+    "label": "Sign for the package",
+    "costMajor": 40,
+    "outcomes": [
+     {
+      "chanceBp": 7000,
+      "text": "It's glowing. It's yours now.",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "rare"
+       }
+      ]
+     },
+     {
+      "chanceBp": 3000,
+      "text": "It's a very confused houseplant from space. Morale +1.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 40,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Refuse delivery",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The courier shrugs and floats away.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-065": [
+   {
+    "id": "funds",
+    "label": "Take the grant money",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Grant secured. Paperwork: 140 pages.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 80
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "asset",
+    "label": "Take the lab equipment instead",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A shiny lab asset, no strings attached (some strings).",
+      "effects": [
+       {
+        "type": "asset",
+        "rarity": "any"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-066": [
+   {
+    "id": "patch",
+    "label": "Install the patch",
+    "costMajor": 25,
+    "outcomes": [
+     {
+      "chanceBp": 8500,
+      "text": "Everything runs faster. Suspiciously faster.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "cooldownBp",
+        "value": 2000,
+        "battles": 2
+       },
+       {
+        "type": "upgradeGear"
+       }
+      ]
+     },
+     {
+      "chanceBp": 1500,
+      "text": "The patch bricks the coffee machine. Morale tanks.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "attackSpeedBp",
+        "value": -800,
+        "battles": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Never install updates",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Version 1.0 forever. Bold.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-067": [
+   {
+    "id": "refund",
+    "label": "Return a recalled item for store credit",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The manufacturer refunds you generously to avoid lawsuits.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 50
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "label": "Keep using it",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 7000,
+      "text": "It's fine. Recalls are just suggestions.",
+      "effects": []
+     },
+     {
+      "chanceBp": 3000,
+      "text": "It was recalled for a reason.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": -1500,
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-068": [
+   {
+    "id": "risky",
+    "label": "Run the bold experiment",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5000,
+      "text": "Breakthrough! The whole team is supercharged.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": 1500,
+        "battles": 2
+       }
+      ]
+     },
+     {
+      "chanceBp": 5000,
+      "text": "Eyebrows lost. Dignity lost.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": -1500,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "safe",
+    "label": "Run the safe control experiment",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Nothing interesting happens. Science.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 40,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-069": [
+   {
+    "id": "recruit",
+    "label": "Recruit at the robotics fair",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "An IT prodigy hands you a resume (on a USB stick).",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gear",
+    "label": "Buy a gadget",
+    "costMajor": 40,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "It beeps. It's useful.",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "uncommon"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-070": [
+   {
+    "id": "repair",
+    "label": "Pay for emergency cooling",
+    "costMajor": 25,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The servers stop screaming.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "accept",
+    "label": "Work in the heat",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "It's 95 degrees in here. Everyone is sluggish next fight.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "attackSpeedBp",
+        "value": -1000,
+        "battles": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-071": [
+   {
+    "id": "accept",
+    "label": "Accept the favorable-looking terms",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6500,
+      "text": "The terms were actually favorable. Cash now.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 70
+       }
+      ]
+     },
+     {
+      "chanceBp": 3500,
+      "text": "Page 47 had a surprise. It costs you in three floors.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 70
+       },
+       {
+        "type": "delayed",
+        "inFloors": 3,
+        "text": "Page 47 of the contract kicks in",
+        "effects": [
+         {
+          "type": "cash",
+          "major": -100
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Decline the contract",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Nothing signed. Nothing gained. Nothing lost.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-072": [
+   {
+    "id": "settle",
+    "label": "Settle out of court",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Settled. The NDA is longer than the lawsuit.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": -50
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "contest",
+    "label": "Contest it in court",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5500,
+      "text": "Case dismissed! Legal fees reimbursed.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 20
+       }
+      ]
+     },
+     {
+      "chanceBp": 4500,
+      "text": "You lose. Damages plus a scapegoat.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": -90
+       },
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-073": [
+   {
+    "id": "train",
+    "label": "Book compliance training",
+    "costMajor": 30,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Everyone learns what not to put in writing.",
+      "effects": [
+       {
+        "type": "removeStrike",
+        "target": "mostStrikes"
+       },
+       {
+        "type": "xp",
+        "amount": 30,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Skip it",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Compliance remains vibes-based.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-074": [
+   {
+    "id": "swap",
+    "label": "Use the loophole (authorized policy swap)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Legal found a way to swap a policy. Technically allowed.",
+      "effects": [
+       {
+        "type": "replacePolicy"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "label": "Keep your current policies",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The loophole is noted for later. It is never used.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-075": [
+   {
+    "id": "hr",
+    "label": "HR handles it discreetly",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 9000,
+      "text": "Resolved with a strongly worded memo.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 40,
+        "target": "all"
+       }
+      ]
+     },
+     {
+      "chanceBp": 1000,
+      "text": "The memo leaked. Of course it did.",
+      "effects": []
+     }
+    ],
+    "gate": {
+     "department": "HR"
+    }
+   },
+   {
+    "id": "fee",
+    "label": "Pay the confidentiality fee",
+    "costMajor": 35,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Money changes hands. Lips stay sealed.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "ignore",
+    "label": "Ignore it",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5000,
+      "text": "It blows over.",
+      "effects": []
+     },
+     {
+      "chanceBp": 5000,
+      "text": "It does not blow over.",
+      "effects": [
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-076": [
+   {
+    "id": "resolve",
+    "label": "Pay for representation",
+    "costMajor": 40,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The hearing goes your way. One strike is expunged.",
+      "effects": [
+       {
+        "type": "removeStrike",
+        "target": "mostStrikes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "accept",
+    "label": "Accept the outcome",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6000,
+      "text": "The hearing is postponed indefinitely.",
+      "effects": []
+     },
+     {
+      "chanceBp": 4000,
+      "text": "The hearing finds against you.",
+      "effects": [
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-077": [
+   {
+    "id": "buy",
+    "label": "Put a lawyer on retainer (new policy)",
+    "costMajor": 65,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A lawyer now answers your calls. Mostly to bill you.",
+      "effects": [
+       {
+        "type": "policy"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pass",
+    "label": "Pass",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "You'll call one when you need one. Famous last words.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-078": [
+   {
+    "id": "accept",
+    "label": "Accept the loan (terms disclosed)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Funds received. Repayment is due on the stated floor. Default means bankruptcy.",
+      "effects": [
+       {
+        "type": "loanOffer"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "reject",
+    "label": "Reject the fine print",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "You read it all. You said no. Legend.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-079": [
+   {
+    "id": "refund",
+    "label": "Demand the refund",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 7000,
+      "text": "Refund granted with a passive-aggressive email.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 35
+       }
+      ]
+     },
+     {
+      "chanceBp": 3000,
+      "text": "Refund denied. You keep the faulty goods.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "label": "Keep the original deal",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A deal's a deal.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-080": [
+   {
+    "id": "investigate",
+    "label": "Investigate the tip",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5500,
+      "text": "You find the embezzler and recover funds.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 60
+       }
+      ]
+     },
+     {
+      "chanceBp": 4500,
+      "text": "The investigation turns messy. Someone innocent gets written up.",
+      "effects": [
+       {
+        "type": "strike",
+        "target": "random"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Thank them and do nothing",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The whistle stops blowing.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-081": [
+   {
+    "id": "pay",
+    "label": "Pick up the check for a power lunch",
+    "costMajor": 45,
+    "outcomes": [
+     {
+      "chanceBp": 4000,
+      "text": "Over oysters, a legend agrees to join you.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1,
+        "unique": true
+       }
+      ]
+     },
+     {
+      "chanceBp": 6000,
+      "text": "A well-connected candidate is interested.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Eat at your desk",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Sad desk salad. Networking: zero.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-082": [
+   {
+    "id": "policy",
+    "label": "Adopt a crisis policy",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A new policy steadies the ship.",
+      "effects": [
+       {
+        "type": "policy"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "asset",
+    "label": "Buy a crisis asset",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A shiny asset for a shiny crisis.",
+      "effects": [
+       {
+        "type": "asset",
+        "rarity": "any"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "funds",
+    "label": "Take the emergency budget",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "You keep the cash. The crisis resolves itself (this time).",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 70
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-083": [
+   {
+    "id": "buy",
+    "label": "Buy the extremely expensive item",
+    "costMajor": 110,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "It's gold-plated. It's also very good.",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "rare"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pass",
+    "label": "Pass",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "You admire it through the glass like a peasant.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-084": [
+   {
+    "id": "marketing",
+    "label": "Marketing presents",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6500,
+      "text": "Standing ovation. The board approves a bonus.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 100
+       }
+      ]
+     },
+     {
+      "chanceBp": 3500,
+      "text": "The slides had typos. The board is unimpressed.",
+      "effects": []
+     }
+    ],
+    "gate": {
+     "department": "MARKETING"
+    }
+   },
+   {
+    "id": "decline",
+    "label": "Send a memo instead",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The memo is filed under 'later.'",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-085": [
+   {
+    "id": "hire",
+    "label": "Hire the recommended candidate",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A developed candidate with glowing references.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Decline the recommendation",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The director is mildly offended.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-086": [
+   {
+    "id": "accept",
+    "label": "Implement the cost-cutting memo",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Cheaper toilet paper, smaller cups. Cash now; morale later.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 80
+       },
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": -600,
+        "battles": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "refuse",
+    "label": "Refuse",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The memo is shredded. Ceremonially.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-087": [
+   {
+    "id": "restructure",
+    "label": "Restructure management (refund all skills)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Every skill is unlearned and the MP refunded. Rebuild as you like.",
+      "effects": [
+       {
+        "type": "refundSkills"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "label": "Keep your current structure",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The consultant leaves a $900 invoice. You don't pay it.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-088": [
+   {
+    "id": "replace",
+    "label": "Upgrade the executive health plan (authorized replacement)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "New primary plan signed. The old one is gone.",
+      "effects": [
+       {
+        "type": "replacePlan"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "retain",
+    "label": "Retain the current plan",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Same plan. Same deductible.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-089": [
+   {
+    "id": "gear",
+    "label": "Take the rare item",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A rare piece of equipment, gift-wrapped.",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "rare"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cash",
+    "label": "Take the cash",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Cash is king.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 90
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-090": [
+   {
+    "id": "pay",
+    "label": "Pay for damage control",
+    "costMajor": 35,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The memo is retracted. Mostly.",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "id": "accept",
+    "label": "Accept the conflict",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 5500,
+      "text": "People grumble but get over it.",
+      "effects": []
+     },
+     {
+      "chanceBp": 4500,
+      "text": "The memo starts a feud.",
+      "effects": [
+       {
+        "type": "strike",
+        "target": "random"
+       },
+       {
+        "type": "hp",
+        "bp": -800,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-092": [
+   {
+    "id": "buy",
+    "label": "Bid on the rare lot",
+    "costMajor": 95,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Sold, to the company with the most audacity.",
+      "effects": [
+       {
+        "type": "gear",
+        "rarity": "rare"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pass",
+    "label": "Pass",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "A billionaire buys it to put in a vault.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-093": [
+   {
+    "id": "investigate",
+    "label": "Plug the leak",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 6000,
+      "text": "Found the leaker. Information is power.",
+      "effects": [
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": 1000,
+        "battles": 2
+       }
+      ]
+     },
+     {
+      "chanceBp": 4000,
+      "text": "The leak was you. Embarrassing.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": -40
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "conserve",
+    "label": "Ignore the leak",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Leaks are just aggressive transparency.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-094": [
+   {
+    "id": "accept",
+    "label": "Sign the final contract",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Big money now; a big bill in three floors.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 150
+       },
+       {
+        "type": "delayed",
+        "inFloors": 3,
+        "text": "The final contract's liability comes due",
+        "effects": [
+         {
+          "type": "cash",
+          "major": -120
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Decline",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "You walk away from the table. Coolly.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-095": [
+   {
+    "id": "capacity",
+    "label": "Promise growth: expand payroll capacity",
+    "costMajor": 80,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Shareholders calm down. Payroll capacity +15%, at a cost.",
+      "effects": [
+       {
+        "type": "capacity",
+        "bp": 1500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cash",
+    "label": "Cut costs: take cash, lose morale",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The stock pops. The staff deflates.",
+      "effects": [
+       {
+        "type": "cash",
+        "major": 80
+       },
+       {
+        "type": "buffNextBattles",
+        "stat": "attackSpeedBp",
+        "value": -700,
+        "battles": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "refuse",
+    "label": "Refuse to engage",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Shareholders send angry emails. You archive them.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-096": [
+   {
+    "id": "recruit",
+    "label": "Network at the chairman's table",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 4500,
+      "text": "A legend at the table wants in.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1,
+        "unique": true
+       }
+      ]
+     },
+     {
+      "chanceBp": 5500,
+      "text": "A strong candidate gives you their card.",
+      "effects": [
+       {
+        "type": "candidate",
+        "developed": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "support",
+    "label": "Toast your team instead",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The chairman is moved. Everyone recovers and feels appreciated.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": 2000,
+        "target": "all"
+       },
+       {
+        "type": "xp",
+        "amount": 60,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-097": [
+   {
+    "id": "exit",
+    "label": "Offer your highest earner a golden handshake",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "They take the deal and leave with half severance and a smile. Their gear stays.",
+      "effects": [
+       {
+        "type": "dismissTopSalary",
+        "severanceBp": 5000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "label": "Keep everyone",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Nobody leaves. Payroll remains heroic.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-098": [
+   {
+    "id": "accept",
+    "label": "Accept last-minute funding (loan)",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Funds received. Repayment is due on the stated floor. Default means bankruptcy.",
+      "effects": [
+       {
+        "type": "loanOffer"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "label": "Decline",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "You finish on your own money.",
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "EVT-099": [
+   {
+    "id": "develop",
+    "label": "Invest in your people's legacy",
+    "costMajor": 40,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Everyone grows. The portrait wall gets a new frame.",
+      "effects": [
+       {
+        "type": "xp",
+        "amount": 150,
+        "target": "all"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "record",
+    "label": "Commission a company portrait",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "The portrait is magnificent. It changes nothing. It is perfect.",
+      "effects": [
+       {
+        "type": "mp",
+        "amount": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EVT-100": [
+   {
+    "id": "prepare",
+    "label": "Prepare for the final review",
+    "costMajor": 60,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Rested, rehearsed, ready.",
+      "effects": [
+       {
+        "type": "hp",
+        "bp": 2500,
+        "target": "all"
+       },
+       {
+        "type": "buffNextBattles",
+        "stat": "damageBp",
+        "value": 1000,
+        "battles": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pass",
+    "label": "Wing the final review",
+    "costMajor": 0,
+    "outcomes": [
+     {
+      "chanceBp": 10000,
+      "text": "Confidence is a strategy.",
       "effects": []
      }
     ]

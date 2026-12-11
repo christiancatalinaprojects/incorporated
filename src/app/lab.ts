@@ -5,8 +5,27 @@
 import { Battle } from '../sim/combat/battle';
 import { PRESETS as BASE } from '../sim/combat/teams';
 import { GENERATED_PRESETS } from '../sim/company/presets';
-const PRESETS = [...GENERATED_PRESETS, ...BASE];
-import type { BattleResult } from '../sim/combat/types';
+import { generatedCompany } from '../sim/company/presets';
+import { buildBattleTeam } from '../sim/company/company';
+import { BOSSES, buildEnemy } from '../sim/run/enemies';
+// M5: every boss against a generated company of a suitable act (bosses are tuned for real runs, so lab results vary).
+const BOSS_PRESETS: Preset[] = BOSSES.map((b, i) => {
+  const act = b.fixedFinale ? 10 : 2 + (i % 8);
+  return {
+    id: `boss-${b.id}`,
+    label: `Boss: ${b.name} (Act ${act})`,
+    description: `${b.name}: ${b.direction}. Generated Act ${act} company with 5 employees.`,
+    build: (seed): BattleSetup => ({
+      seed, label: b.name,
+      player: buildBattleTeam(generatedCompany(seed * 2 + 1, act, 5, 'Your Company')),
+      enemy: buildEnemy({ seed: seed * 7 + 3, act, archetypeId: 'ENM-001', kind: 'boss', bossId: b.id, prefix: 'B', floorInAct: 5 }),
+      playerCash: 50_000, playerPayrollUtilBp: 11000,
+    }),
+  };
+});
+const PRESETS = [...GENERATED_PRESETS, ...BOSS_PRESETS, ...BASE];
+import type { BattleResult, BattleSetup } from '../sim/combat/types';
+import type { Preset } from '../sim/combat/teams';
 import { BattleRenderer, type RenderOptions } from './battle/renderer';
 
 export function startLab(app: HTMLElement, onExit: () => void): () => void {

@@ -50,7 +50,7 @@ export type Phase =
   | 'gameOver'
   | 'victory';
 
-export interface PendingBattle { key: string; floor: number; kind: EnemyKind; archetypeId: string; bossId: string | null; seed: number; optional: boolean }
+export interface PendingBattle { key: string; floor: number; kind: EnemyKind; archetypeId: string; bossId: string | null; seed: number; optional: boolean; repeat?: number }
 export interface RewardChoice { awardId: string; kind: 'gear' | 'asset' | 'policy' | 'cash'; id: string | null; amount?: number }
 export interface LogEntry { floor: number; text: string }
 
@@ -171,7 +171,8 @@ function floorPhase(run: RunState): RunState {
     case 'elite':
     case 'boss': {
       const kind: EnemyKind = p.type === 'combat' ? 'standard' : p.type;
-      return { ...run, phase: 'encounter', battle: pendingBattle(run, p.floor, kind, p.archetypeId!, kind === 'boss' ? run.plan!.bossId : null, false) };
+      const battle = pendingBattle(run, p.floor, kind, p.archetypeId!, kind === 'boss' ? run.plan!.bossId : null, false);
+      return { ...run, phase: 'encounter', battle: kind === 'boss' ? { ...battle, repeat: run.plan!.repeat } : battle };
     }
     case 'shop':
       return { ...run, phase: 'shop', company: openShop(c, `shop:F${p.floor}`) };
@@ -205,7 +206,7 @@ function pendingBattle(run: RunState, floor: number, kind: EnemyKind, archetypeI
 const BUFF_STATS: ReadonlySet<string> = new Set(['attackSpeedBp', 'damageBp', 'cooldownBp', 'damageTakenBp', 'critChanceBp', 'healingBp']);
 
 export function enemyFor(run: RunState, b: PendingBattle): UnitSpec[] {
-  return buildEnemy({ seed: b.seed, act: Math.ceil(b.floor / 5), archetypeId: b.archetypeId, kind: b.kind, bossId: b.bossId ?? undefined, difficulty: run.difficulty, prefix: b.kind === 'boss' ? 'B' : 'E', floorInAct: ((b.floor - 1) % 5) + 1 });
+  return buildEnemy({ seed: b.seed, act: Math.ceil(b.floor / 5), archetypeId: b.archetypeId, kind: b.kind, bossId: b.bossId ?? undefined, difficulty: run.difficulty, prefix: b.kind === 'boss' ? 'B' : 'E', floorInAct: ((b.floor - 1) % 5) + 1, repeat: b.repeat ?? 0 });
 }
 
 /** Battle setup for the pending encounter. The UI replays exactly this; the sim commits it. */
@@ -384,7 +385,7 @@ export function chooseEvent(run0: RunState, choiceId: string): RunState {
   const side = r.side!;
   let run: RunState = { ...run0, company: r.company, buffs: [...run0.buffs, ...side.buffs], delayed: [...run0.delayed, ...side.delayed], eventOutcome: { text: r.outcome!.text, log: side.log } };
   if (side.candidateDeveloped !== null) {
-    const g = generateCandidate(run.company);
+    const g = generateCandidate(run.company, side.candidateUnique ? { uniqueId: side.candidateUnique } : {});
     run = { ...run, company: g.company, eventCandidate: g.candidate };
   }
   if (side.eliteOffer && run.plan) {

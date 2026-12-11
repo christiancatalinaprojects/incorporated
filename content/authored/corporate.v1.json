@@ -3674,7 +3674,12 @@
    {
     "kind": "meta",
     "key": "xpBp",
-    "value": 2000
+    "value": 4000
+   },
+   {
+    "kind": "meta",
+    "key": "startLevelBonus",
+    "value": 1
    }
   ],
   "SPEC-CAPITALIST": [
@@ -3719,13 +3724,23 @@
     "kind": "meta",
     "key": "uniqueChanceBp",
     "value": 10000
+   },
+   {
+    "kind": "meta",
+    "key": "startUniqueGuaranteed",
+    "value": 1
    }
   ],
   "SPEC-INNOVATOR": [
    {
     "kind": "meta",
     "key": "upgradeCostBp",
-    "value": -2500
+    "value": -4000
+   },
+   {
+    "kind": "meta",
+    "key": "startWeaponUpgrades",
+    "value": 1
    }
   ]
  }

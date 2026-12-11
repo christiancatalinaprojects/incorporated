@@ -153,8 +153,10 @@ export interface UnitSpec {
   dynamicMods?: DynamicMod[];
   /** Triggered effects from traits, signatures, mastery, level perks and gear. */
   triggered?: import('./abilities').AbilityDef[];
-  /** Enemy-only exclusive mechanics hooks (elite/boss) land in M5. */
+  /** 'boss', 'elite', boss concept id, 'summon' … (presentation and exclusive mechanics). */
   tags?: string[];
+  /** Salary per act (minor units); boss mechanics may target high earners. */
+  salary?: number;
 }
 
 export interface BattleSetup {
@@ -171,6 +173,8 @@ export interface BattleSetup {
   playerSharedReviveBp?: number;
   /** Test fixtures / future authored content: extra weapon profiles by id. */
   extraWeapons?: WeaponProfile[];
+  /** Player payroll utilization at battle start (bp; 10000 = at capacity), for bounded boss pressure. */
+  playerPayrollUtilBp?: number;
 }
 
 export type BattleOutcome = 'victory' | 'defeat';

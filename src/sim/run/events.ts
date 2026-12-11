@@ -10,15 +10,15 @@ import { withStream, type Rng } from '../core/rng';
 import { post } from '../economy/ledger';
 import eventSeeds from '../../../content/seeds/events.json';
 import eventData from '../../../content/authored/events.v1.json';
-import { GEAR, TRAITS } from '../company/content';
+import { GEAR, PROGRESSION, TRAITS, UNIQUES } from '../company/content';
 import { clone, findEmployee, type Company } from '../company/company';
-import { companyMeta } from '../company/corporate';
-import { acquireTrait, removeEmployee, strikeLabel } from '../company/discipline';
-import { meta } from '../company/employee';
+import { POLICIES, SKILLS, companyMeta } from '../company/corporate';
+import { acquireTrait, removeEmployee, severanceFor, strikeLabel } from '../company/discipline';
+import { meta, salaryOf } from '../company/employee';
 import { acceptLoan, actScaleBp, forecast, payMandatory } from '../company/finance';
 import { addGear, duplicateCompensation } from '../company/gear';
 import { applyXp } from '../company/progression';
-import { grantAsset, grantPolicy } from '../company/shop';
+import { grantAsset, grantPolicy, replacePrimaryPlan } from '../company/shop';
 import { RUN } from './enemies';
 
 export type EventEffect =
@@ -33,7 +33,14 @@ export type EventEffect =
   | { type: 'gear'; rarity: string }
   | { type: 'asset'; rarity: string }
   | { type: 'policy' }
-  | { type: 'candidate'; developed: number }
+  | { type: 'candidate'; developed: number; unique?: boolean }
+  | { type: 'upgradeGear' }
+  | { type: 'capacity'; bp: number }
+  | { type: 'replacePlan' }
+  | { type: 'replacePolicy' }
+  | { type: 'mp'; amount: number }
+  | { type: 'refundSkills' }
+  | { type: 'dismissTopSalary'; severanceBp: number }
   | { type: 'delayed'; inFloors: number; text: string; effects: EventEffect[] }
   | { type: 'loanOffer' }
   | { type: 'eliteOffer' };
@@ -55,14 +62,15 @@ export interface EventSideEffects {
   buffs: TempBuff[];
   delayed: Delayed[];
   candidateDeveloped: number | null;
+  candidateUnique: string | null;
   eliteOffer: boolean;
   log: string[];
 }
 
-/** Choose an event for a floor: environment pool + universal, unused majors only, generic fallback. */
+/** Choose an event for a floor: environment pool + universal (the shared 'Penthouse / Boardroom' pool serves both), unused majors only, generic fallback. */
 export function pickEvent(rng: Rng, environment: string, usedMajor: readonly string[]): string | null {
   const eligible = [...EVENTS.values()]
-    .filter((e) => (e.environment === null || e.environment === environment) && !(e.repetition === 'major' && usedMajor.includes(e.id)))
+    .filter((e) => (e.environment === null || e.environment === environment || (e.environment === 'ENV-PENTHOUSE' && environment === 'ENV-BOARDROOM')) && !(e.repetition === 'major' && usedMajor.includes(e.id)))
     .map((e) => e.id)
     .sort();
   if (eligible.length) return rng.pick(eligible);
@@ -97,7 +105,7 @@ function pickTarget(c: Company, rng: Rng, target: string): string | null {
 /** Apply a list of effects. Returns the new company plus side effects the run layer must persist. */
 export function applyEffects(c0: Company, effects: readonly EventEffect[], rng: Rng, source: string): { company: Company; side: EventSideEffects } {
   let c = c0;
-  const side: EventSideEffects = { buffs: [], delayed: [], candidateDeveloped: null, eliteOffer: false, log: [] };
+  const side: EventSideEffects = { buffs: [], delayed: [], candidateDeveloped: null, candidateUnique: null, eliteOffer: false, log: [] };
   const scale = (major: number) => applyBp(major * 100, actScaleBp(c.act));
   for (const fx of effects) {
     if (c.terminal) break;
@@ -195,9 +203,86 @@ export function applyEffects(c0: Company, effects: readonly EventEffect[], rng: 
       case 'policy':
         c = grantPolicy(c, '').company;
         break;
-      case 'candidate':
+      case 'candidate': {
         side.candidateDeveloped = fx.developed;
+        if (fx.unique) {
+          const open = [...UNIQUES.keys()].filter((u) => !c.uniquesConsumed.includes(u)).sort();
+          side.candidateUnique = open.length ? rng.pick(open) : null; // exhausted → procedural fallback (GEN-02)
+        }
         break;
+      }
+      case 'upgradeGear': {
+        const upgradable = c.gear
+          .filter((g) => GEAR.get(g.defId)!.slot !== 'accessory' && GEAR.get(g.defId)!.rarity !== 'mythic' && g.upgrade < 3)
+          .sort((a, b) => a.upgrade - b.upgrade || GEAR.get(b.defId)!.baseValue - GEAR.get(a.defId)!.baseValue || (a.instanceId < b.instanceId ? -1 : 1));
+        const g = upgradable[0];
+        if (!g) {
+          side.log.push('Nothing left to upgrade.');
+          break;
+        }
+        c = clone(c);
+        c.gear.find((x) => x.instanceId === g.instanceId)!.upgrade++;
+        side.log.push(`${GEAR.get(g.defId)!.name} upgraded to +${g.upgrade + 1}.`);
+        break;
+      }
+      case 'capacity':
+        c = { ...c, payrollCapacityBase: c.payrollCapacityBase + applyBp(c.payrollCapacityBase, clamp(fx.bp, 0, 3000)) };
+        side.log.push(`Payroll capacity +${fx.bp / 100}%.`);
+        break;
+      case 'replacePlan': {
+        const ko = (id: string) => (PROGRESSION.recovery.plans as Record<string, { koBp: number }>)[id]?.koBp ?? 0;
+        const all = Object.keys(PROGRESSION.recovery.plans).filter((id) => id !== c.healthPlan).sort();
+        const better = all.filter((id) => ko(id) > ko(c.healthPlan));
+        const pick = rng.pick(better.length ? better : all);
+        const r = replacePrimaryPlan(c, pick);
+        if (r.ok) {
+          c = r.company;
+          side.log.push(`Primary health plan replaced by ${pick}.`);
+        }
+        break;
+      }
+      case 'replacePolicy': {
+        const owned = c.policies.filter((p) => !POLICIES.get(p)?.primaryHealthPlan).sort();
+        if (!owned.length) {
+          const g = grantPolicy(c, '');
+          c = g.company;
+          side.log.push(g.granted ? `No policy to replace; adopted ${g.granted}.` : 'No eligible policy.');
+          break;
+        }
+        const out = rng.pick(owned);
+        const g = grantPolicy({ ...c, policies: c.policies.filter((p) => p !== out) }, '');
+        if (g.granted) {
+          c = g.company;
+          side.log.push(`Replaced ${out} with ${g.granted}.`);
+        }
+        break;
+      }
+      case 'mp':
+        c = { ...c, mp: { ...c.mp, earned: c.mp.earned + clamp(fx.amount, 0, 3) } };
+        side.log.push(`+${fx.amount} MP.`);
+        break;
+      case 'refundSkills': {
+        const refund = c.skills.reduce((t, id) => t + (SKILLS.get(id)?.cost ?? 0), 0);
+        c = { ...c, skills: [], mp: { ...c.mp, spent: Math.max(0, c.mp.spent - refund) } };
+        side.log.push(`Management restructured: ${refund} MP refunded.`);
+        break;
+      }
+      case 'dismissTopSalary': {
+        if (c.employees.length <= 1) {
+          side.log.push('Your last employee stays (they can never be dismissed).');
+          break;
+        }
+        const top = [...c.employees].sort((a, b) => salaryOf(b) - salaryOf(a) || (a.id < b.id ? -1 : 1))[0]!;
+        const sev = applyBp(severanceFor(c, top), clamp(fx.severanceBp, 0, BP));
+        if (sev > c.ledger.balance) {
+          side.log.push(`${top.name} would take the deal, but the severance isn't affordable.`);
+          break;
+        }
+        const pay = post(c.ledger, { txKey: `tx:${c.seq.tx}`, kind: 'severance', amount: -sev, floor: c.floor, refs: { employee: top.id } });
+        if (pay.ok) c = removeEmployee({ ...c, ledger: pay.ledger, seq: { ...c.seq, tx: c.seq.tx + 1 } }, top.id, 'dismissed');
+        side.log.push(`${top.name} took the golden handshake (${'$'}${(sev / 100).toFixed(2)}).`);
+        break;
+      }
       case 'loanOffer': {
         const r = acceptLoan(c, source);
         if (r.ok) c = r.company;

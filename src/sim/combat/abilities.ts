@@ -16,7 +16,25 @@ export type Selector =
   | 'allAllies'
   | 'otherAllies2'
   | 'enemiesNearSelf'
-  | 'allEnemies';
+  | 'allEnemies'
+  // Boss/elite selectors (M5)
+  | 'otherAllies'
+  | 'weakestOtherAlly'
+  | 'highestSalaryEnemy'
+  | 'highestThreatEnemy'
+  | 'lowestHpEnemy'
+  | 'backlineEnemies';
+
+/** A unit a boss can call in mid-battle (bounded reinforcements). Stats scale from the summoner's base. */
+export interface SummonTemplate {
+  name: string;
+  department: Department;
+  personality: import('./types').Personality;
+  weaponId: string | null;
+  rank: Rank;
+  /** Share of the summoner's base stats (maxHp, power, defense, intelligence). */
+  statBp: number;
+}
 
 export type Action =
   | { type: 'damage'; target: Selector; baseDamage: number; scaling: 'power' | 'intelligence'; staggerMs?: number; knockback?: number }
@@ -29,7 +47,18 @@ export type Action =
   | { type: 'spreadPositive'; count: number }
   | { type: 'entitlement'; kind: string; amountBp: number }
   | { type: 'chargeAbilities'; fractionBp: number }
-  | { type: 'delayAbilities'; delayMs: number };
+  | { type: 'delayAbilities'; delayMs: number }
+  // ---- Boss/elite exclusive actions (M5, D-068). All bounded and deterministic.
+  | { type: 'announce'; text: string; style: 'phase' | 'telegraph' | 'arena' | 'boss' }
+  | { type: 'telegraph'; text: string; delayMs: number; actions: Action[] }
+  | { type: 'summon'; summon: SummonTemplate; count: number; maxAlive: number }
+  | { type: 'sacrifice'; healOfVictimMaxHpBp: number; buffs: Array<{ stat: StatKey; value: number; durationMs: number }> }
+  | { type: 'debuffTopStat'; target: Selector; stats: StatKey[]; fractionBp: number; maxValue: number; durationMs: number }
+  | { type: 'suppressSynergy'; target: Selector; fractionBp: number; durationMs: number }
+  | { type: 'adapt'; resistBp: number; durationMs: number }
+  | { type: 'healCut'; target: Selector; bp: number; durationMs: number }
+  | { type: 'payrollPressure'; stat: StatKey; perPctOverBp: number; maxBp: number; durationMs: number }
+  | { type: 'scaleWithAllies'; stat: StatKey; perAllyValue: number; durationMs: number };
 
 export type Trigger =
   | { type: 'periodic'; cooldownMs: number; initialMs: number }
@@ -39,7 +68,8 @@ export type Trigger =
   | { type: 'victory' }
   | { type: 'passive' }
   | { type: 'onCrit'; cooldownMs: number }
-  | { type: 'selfLowHpOnce'; thresholdBp: number };
+  | { type: 'selfLowHpOnce'; thresholdBp: number }
+  | { type: 'allyKnockedOut'; maxUses: number };
 
 /** Passive keys are read directly by the damage pipeline. */
 export type PassiveKey = 'closeTheDeal' | 'bodyguard' | 'costReduction';

@@ -1,0 +1,2426 @@
+{
+ "version": "bosses-1.0.0",
+ "status": "M5 first pass (D-068). Mechanics DELEGATED, values TUNABLE, copy placeholder for director review.",
+ "rematch": {
+  "hpBpPerRepeat": 1500,
+  "damageBpPerRepeat": 1000,
+  "maxRepeat": 3
+ },
+ "bosses": {
+  "BOSS-HUSTLE-BRO": {
+   "champion": {
+    "department": "SALES",
+    "personality": "AGGRESSOR",
+    "weaponId": "WPN-016"
+   },
+   "threats": [
+    "Attack speed ramps up the longer the fight lasts",
+    "Calls in Gym Bros at 60% HP",
+    "Frenzy below 25% HP: much more damage and speed",
+    "Telegraphed '5 A.M. Cardio' slam hits everyone near him"
+   ],
+   "abilities": [
+    {
+     "id": "HB-INTRO",
+     "name": "Rise and Grind",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "RISE AND GRIND, BRO.",
+       "style": "boss"
+      }
+     ]
+    },
+    {
+     "id": "HB-PREWORKOUT",
+     "name": "Pre-Workout",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 5000,
+      "initialMs": 2000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "attackSpeedBp",
+       "value": 700,
+       "durationMs": 30000
+      }
+     ]
+    },
+    {
+     "id": "HB-HUSTLE",
+     "name": "Hustle Culture",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "otherAllies",
+       "status": "haste",
+       "stacks": 1,
+       "durationMs": 4000
+      }
+     ]
+    },
+    {
+     "id": "HB-CARDIO",
+     "name": "5 A.M. Cardio",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 16000,
+      "initialMs": 9000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "5 A.M. CARDIO INCOMING",
+       "delayMs": 1800,
+       "actions": [
+        {
+         "type": "damage",
+         "target": "enemiesNearSelf",
+         "baseDamage": 75,
+         "scaling": "power",
+         "knockback": 140,
+         "staggerMs": 500
+        }
+       ]
+      }
+     ],
+     "radius": 230
+    },
+    {
+     "id": "HB-P2",
+     "name": "Third Coffee",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 6000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: THIRD COFFEE",
+       "style": "phase"
+      },
+      {
+       "type": "status",
+       "target": "self",
+       "status": "haste",
+       "stacks": 3,
+       "durationMs": 8000
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Gym Bro",
+        "department": "SALES",
+        "personality": "AGGRESSOR",
+        "weaponId": "WPN-013",
+        "rank": "intern",
+        "statBp": 4500
+       },
+       "count": 2,
+       "maxAlive": 3
+      }
+     ]
+    },
+    {
+     "id": "HB-P3",
+     "name": "Low-HP Frenzy",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2500
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: ROID RAGE (LEGALLY DISTINCT)",
+       "style": "phase"
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "damageBp",
+       "value": 3000,
+       "durationMs": 40000
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "attackSpeedBp",
+       "value": 3000,
+       "durationMs": 40000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "HB-R1",
+     "name": "Sponsored Content",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 14000,
+      "initialMs": 7000
+     },
+     "actions": [
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Gym Bro",
+        "department": "SALES",
+        "personality": "AGGRESSOR",
+        "weaponId": "WPN-013",
+        "rank": "intern",
+        "statBp": 5000
+       },
+       "count": 1,
+       "maxAlive": 3
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-FRANCHISEE": {
+   "champion": {
+    "department": "SALES",
+    "personality": "STRATEGIST",
+    "weaponId": "MYTH-GOLDEN-SPATULA"
+   },
+   "threats": [
+    "Opens new Franchise Locations (reinforcements) all fight long",
+    "Grows stronger for every ally still standing",
+    "Merger at 50% HP shields the whole team"
+   ],
+   "abilities": [
+    {
+     "id": "FR-INTRO",
+     "name": "Grand Opening",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "NOW SERVING: YOUR DEMISE",
+       "style": "boss"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Franchise Location",
+        "department": "SALES",
+        "personality": "AGGRESSOR",
+        "weaponId": "WPN-080",
+        "rank": "intern",
+        "statBp": 3000
+       },
+       "count": 2,
+       "maxAlive": 3
+      }
+     ]
+    },
+    {
+     "id": "FR-STANDARDS",
+     "name": "Brand Standards",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "scaleWithAllies",
+       "stat": "damageBp",
+       "perAllyValue": 500,
+       "durationMs": 8000
+      },
+      {
+       "type": "buff",
+       "target": "deptAllies",
+       "stat": "damageBp",
+       "value": 1000,
+       "durationMs": 8000
+      }
+     ]
+    },
+    {
+     "id": "FR-EXPAND",
+     "name": "Expansion Plan",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 22000,
+      "initialMs": 14000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "NOW OPENING: ANOTHER LOCATION",
+       "delayMs": 2000,
+       "actions": [
+        {
+         "type": "summon",
+         "summon": {
+          "name": "Franchise Location",
+          "department": "SALES",
+          "personality": "AGGRESSOR",
+          "weaponId": "WPN-080",
+          "rank": "intern",
+          "statBp": 3000
+         },
+         "count": 2,
+         "maxAlive": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "FR-P2",
+     "name": "Merger",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: HOSTILE MERGER",
+       "style": "phase"
+      },
+      {
+       "type": "barrier",
+       "target": "allAllies",
+       "ofMaxHpBp": 1500
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Franchise Location",
+        "department": "SALES",
+        "personality": "AGGRESSOR",
+        "weaponId": "WPN-080",
+        "rank": "intern",
+        "statBp": 3500
+       },
+       "count": 1,
+       "maxAlive": 4
+      }
+     ]
+    },
+    {
+     "id": "FR-P3",
+     "name": "Going-Out-of-Business Sale",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: EVERYTHING MUST GO",
+       "style": "phase"
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "attackSpeedBp",
+       "value": 4000,
+       "durationMs": 40000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "FR-R1",
+     "name": "Drive-Thru",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 11000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "otherAllies",
+       "stat": "attackSpeedBp",
+       "value": 1500,
+       "durationMs": 6000
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-INFLUENCER": {
+   "champion": {
+    "department": "MARKETING",
+    "personality": "COWARD",
+    "weaponId": "WPN-056"
+   },
+   "threats": [
+    "Arrives with Followers and keeps buffing them",
+    "Spreads haste and buffs between allies",
+    "Livestream exposes your whole team",
+    "Apology video at 55% HP: shield and more Followers"
+   ],
+   "abilities": [
+    {
+     "id": "IN-INTRO",
+     "name": "Smash That Like Button",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "DON'T FORGET TO LIKE AND SUBSCRIBE",
+       "style": "boss"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Follower",
+        "department": "MARKETING",
+        "personality": "WILDCARD",
+        "weaponId": "WPN-031",
+        "rank": "intern",
+        "statBp": 3500
+       },
+       "count": 3,
+       "maxAlive": 5
+      }
+     ]
+    },
+    {
+     "id": "IN-SPONSOR",
+     "name": "Sponsored Post",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 2500
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "otherAllies",
+       "status": "haste",
+       "stacks": 2,
+       "durationMs": 4000
+      },
+      {
+       "type": "buff",
+       "target": "otherAllies",
+       "stat": "damageBp",
+       "value": 1500,
+       "durationMs": 5000
+      }
+     ]
+    },
+    {
+     "id": "IN-VIRAL",
+     "name": "Going Viral",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "spreadPositive",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "id": "IN-LIVE",
+     "name": "Livestream",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 18000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "GOING LIVE IN 3\u2026 2\u2026",
+       "delayMs": 2000,
+       "actions": [
+        {
+         "type": "status",
+         "target": "allEnemies",
+         "status": "exposed",
+         "stacks": 2,
+         "durationMs": 5000
+        },
+        {
+         "type": "summon",
+         "summon": {
+          "name": "Follower",
+          "department": "MARKETING",
+          "personality": "WILDCARD",
+          "weaponId": "WPN-031",
+          "rank": "intern",
+          "statBp": 3500
+         },
+         "count": 2,
+         "maxAlive": 6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "IN-P2",
+     "name": "Apology Video",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5500
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: THE APOLOGY VIDEO",
+       "style": "phase"
+      },
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 3000
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Follower",
+        "department": "MARKETING",
+        "personality": "WILDCARD",
+        "weaponId": "WPN-031",
+        "rank": "intern",
+        "statBp": 3500
+       },
+       "count": 3,
+       "maxAlive": 6
+      }
+     ]
+    },
+    {
+     "id": "IN-P3",
+     "name": "Ratio'd",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: RATIO'D",
+       "style": "phase"
+      },
+      {
+       "type": "buff",
+       "target": "otherAllies",
+       "stat": "attackSpeedBp",
+       "value": 3000,
+       "durationMs": 30000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "IN-R1",
+     "name": "Collab",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 9000
+     },
+     "actions": [
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Brand Ambassador",
+        "department": "MARKETING",
+        "personality": "ASSASSIN",
+        "weaponId": "WPN-038",
+        "rank": "intern",
+        "statBp": 5000
+       },
+       "count": 1,
+       "maxAlive": 6
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-MICROMANAGER": {
+   "champion": {
+    "department": "ACCOUNTING",
+    "personality": "STRATEGIST",
+    "weaponId": "MYTH-CLIPBOARD-OF-AUTHORITY"
+   },
+   "threats": [
+    "Marks your biggest threat: exposed targets take more damage",
+    "Speeds up every subordinate",
+    "Mandatory Overtime: big damage and haste for his team",
+    "Hourly check-ins bring Assistant Managers"
+   ],
+   "abilities": [
+    {
+     "id": "MM-INTRO",
+     "name": "Per My Last Email",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PER MY LAST EMAIL\u2026",
+       "style": "boss"
+      }
+     ]
+    },
+    {
+     "id": "MM-MARK",
+     "name": "Performance Improvement Plan",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 6000,
+      "initialMs": 2000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "highestThreatEnemy",
+       "status": "exposed",
+       "stacks": 3,
+       "durationMs": 6000
+      }
+     ]
+    },
+    {
+     "id": "MM-WHIP",
+     "name": "Crack the Whip",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "otherAllies",
+       "status": "haste",
+       "stacks": 2,
+       "durationMs": 6000
+      },
+      {
+       "type": "buff",
+       "target": "otherAllies",
+       "stat": "cooldownBp",
+       "value": 3000,
+       "durationMs": 6000
+      }
+     ]
+    },
+    {
+     "id": "MM-OT",
+     "name": "Mandatory Overtime",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 17000,
+      "initialMs": 9000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "MANDATORY OVERTIME ANNOUNCED",
+       "delayMs": 2000,
+       "actions": [
+        {
+         "type": "buff",
+         "target": "otherAllies",
+         "stat": "damageBp",
+         "value": 2500,
+         "durationMs": 8000
+        },
+        {
+         "type": "status",
+         "target": "allAllies",
+         "status": "haste",
+         "stacks": 3,
+         "durationMs": 6000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "MM-P2",
+     "name": "Hourly Check-ins",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: HOURLY CHECK-INS",
+       "style": "phase"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Assistant Manager",
+        "department": "ACCOUNTING",
+        "personality": "GUARDIAN",
+        "weaponId": "WPN-021",
+        "rank": "intern",
+        "statBp": 5000
+       },
+       "count": 2,
+       "maxAlive": 4
+      }
+     ]
+    },
+    {
+     "id": "MM-P3",
+     "name": "Micromanaging Everyone",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: EVERYONE IS ON A PIP",
+       "style": "phase"
+      },
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "exposed",
+       "stacks": 2,
+       "durationMs": 8000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "MM-R1",
+     "name": "Read Receipts",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "interrupt",
+       "target": "highestThreatEnemy",
+       "delayMs": 2000
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-KAREN": {
+   "champion": {
+    "department": "MARKETING",
+    "personality": "CHALLENGER",
+    "weaponId": "MYTH-MANAGER-SUMMONER"
+   },
+   "threats": [
+    "Interrupts your strongest employee's abilities",
+    "Delays everyone's abilities with one-star reviews",
+    "Telegraphed 'Corporate Is Hearing About This' weakens your team",
+    "Escalates to a Regional Manager at 55% HP"
+   ],
+   "abilities": [
+    {
+     "id": "KA-INTRO",
+     "name": "Speak to the Manager",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "I'D LIKE TO SPEAK TO YOUR MANAGER.",
+       "style": "boss"
+      }
+     ]
+    },
+    {
+     "id": "KA-MANAGER",
+     "name": "Where Is Your Manager",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "interrupt",
+       "target": "highestThreatEnemy",
+       "delayMs": 3000
+      },
+      {
+       "type": "status",
+       "target": "highestThreatEnemy",
+       "status": "shock",
+       "stacks": 1,
+       "durationMs": 3000
+      }
+     ]
+    },
+    {
+     "id": "KA-REVIEW",
+     "name": "One-Star Review",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 11000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "interrupt",
+       "target": "allEnemies",
+       "delayMs": 1200
+      }
+     ]
+    },
+    {
+     "id": "KA-CORP",
+     "name": "Corporate Is Hearing About This",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 18000,
+      "initialMs": 10000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "CORPORATE IS HEARING ABOUT THIS",
+       "delayMs": 2200,
+       "actions": [
+        {
+         "type": "damage",
+         "target": "allEnemies",
+         "baseDamage": 55,
+         "scaling": "intelligence"
+        },
+        {
+         "type": "status",
+         "target": "allEnemies",
+         "status": "weakened",
+         "stacks": 2,
+         "durationMs": 6000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "KA-P2",
+     "name": "Escalation",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5500
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: ESCALATION",
+       "style": "phase"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Regional Manager",
+        "department": "SECURITY",
+        "personality": "GUARDIAN",
+        "weaponId": "WPN-076",
+        "rank": "intern",
+        "statBp": 7000
+       },
+       "count": 1,
+       "maxAlive": 2
+      }
+     ]
+    },
+    {
+     "id": "KA-P3",
+     "name": "Unhinged",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: THE HAIRCUT GOES SUPER SAIYAN",
+       "style": "phase"
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "attackSpeedBp",
+       "value": 4000,
+       "durationMs": 40000
+      },
+      {
+       "type": "interrupt",
+       "target": "allEnemies",
+       "delayMs": 2000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "KA-R1",
+     "name": "Coupon Expired",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 13000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "chill",
+       "stacks": 1,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-OFFICE-BULLY": {
+   "champion": {
+    "department": "SECURITY",
+    "personality": "OPPORTUNIST",
+    "weaponId": "WPN-027"
+   },
+   "threats": [
+    "Hunts your lowest-HP employee",
+    "Gets stronger and heals with every knockout",
+    "Telegraphed Locker Slam stuns and launches anyone nearby",
+    "Brings goons at 50% HP"
+   ],
+   "abilities": [
+    {
+     "id": "OB-INTRO",
+     "name": "Nice Lunch",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "NICE LUNCH. IT'S MINE NOW.",
+       "style": "boss"
+      }
+     ]
+    },
+    {
+     "id": "OB-SWIRLY",
+     "name": "Swirly",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "lowestHpEnemy",
+       "baseDamage": 85,
+       "scaling": "power",
+       "knockback": 200,
+       "staggerMs": 500
+      }
+     ]
+    },
+    {
+     "id": "OB-MONEY",
+     "name": "Lunch Money",
+     "trigger": {
+      "type": "onKill"
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "damageBp",
+       "value": 2000,
+       "durationMs": 20000
+      },
+      {
+       "type": "heal",
+       "target": "self",
+       "ofMaxHpBp": 1000,
+       "scaling": "intelligence"
+      }
+     ]
+    },
+    {
+     "id": "OB-SLAM",
+     "name": "Locker Slam",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "LOCKER SLAM WINDING UP",
+       "delayMs": 1500,
+       "actions": [
+        {
+         "type": "damage",
+         "target": "enemiesNearSelf",
+         "baseDamage": 80,
+         "scaling": "power",
+         "knockback": 250
+        },
+        {
+         "type": "status",
+         "target": "enemiesNearSelf",
+         "status": "stun",
+         "stacks": 1,
+         "durationMs": 1000
+        }
+       ]
+      }
+     ],
+     "radius": 220
+    },
+    {
+     "id": "OB-P2",
+     "name": "Telling On You",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: HE BROUGHT FRIENDS",
+       "style": "phase"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Goon",
+        "department": "SECURITY",
+        "personality": "AGGRESSOR",
+        "weaponId": "WPN-004",
+        "rank": "intern",
+        "statBp": 5500
+       },
+       "count": 2,
+       "maxAlive": 3
+      }
+     ]
+    },
+    {
+     "id": "OB-P3",
+     "name": "Detention",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2500
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: DETENTION FOR EVERYONE",
+       "style": "phase"
+      },
+      {
+       "type": "status",
+       "target": "self",
+       "status": "haste",
+       "stacks": 3,
+       "durationMs": 10000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "OB-R1",
+     "name": "Wedgie",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "lowestHpEnemy",
+       "status": "stun",
+       "stacks": 1,
+       "durationMs": 800
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-NEPO-BABY": {
+   "champion": {
+    "department": "SALES",
+    "personality": "WILDCARD",
+    "weaponId": "WPN-012"
+   },
+   "threats": [
+    "Wields legendary gear he did nothing to earn",
+    "Calls Dad at 65% HP: big shield and family lawyers",
+    "Trust fund shield at 30% HP",
+    "'Buy the Company' cuts your best stat temporarily"
+   ],
+   "abilities": [
+    {
+     "id": "NB-INTRO",
+     "name": "Do You Know Who My Father Is",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "DO YOU KNOW WHO MY FATHER IS?",
+       "style": "boss"
+      }
+     ]
+    },
+    {
+     "id": "NB-CARD",
+     "name": "Daddy's Card",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "damageBp",
+       "value": 1500,
+       "durationMs": 9000
+      },
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 800
+      }
+     ]
+    },
+    {
+     "id": "NB-BUY",
+     "name": "Buy the Company",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 20000,
+      "initialMs": 10000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "BUYING THE COMPANY (AND YOU)",
+       "delayMs": 2000,
+       "actions": [
+        {
+         "type": "debuffTopStat",
+         "target": "allEnemies",
+         "stats": [
+          "damageBp",
+          "attackSpeedBp",
+          "abilityBp",
+          "critChanceBp"
+         ],
+         "fractionBp": 5000,
+         "maxValue": 3000,
+         "durationMs": 6000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "NB-P2",
+     "name": "Calling Dad",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 6500
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: HE'S CALLING HIS DAD",
+       "style": "phase"
+      },
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 4000
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Family Lawyer",
+        "department": "ACCOUNTING",
+        "personality": "COWARD",
+        "weaponId": "WPN-086",
+        "rank": "intern",
+        "statBp": 5000
+       },
+       "count": 2,
+       "maxAlive": 3
+      }
+     ]
+    },
+    {
+     "id": "NB-P3",
+     "name": "Trust Fund",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 3000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: TRUST FUND UNLOCKED",
+       "style": "phase"
+      },
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 4000
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "damageBp",
+       "value": 3000,
+       "durationMs": 40000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "NB-R1",
+     "name": "Unpaid Internship",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Unpaid Intern",
+        "department": "IT",
+        "personality": "AGGRESSOR",
+        "weaponId": "WPN-019",
+        "rank": "intern",
+        "statBp": 4000
+       },
+       "count": 1,
+       "maxAlive": 4
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-AUDITOR": {
+   "champion": {
+    "department": "ACCOUNTING",
+    "personality": "STRATEGIST",
+    "weaponId": "MYTH-CALCULATOR-OF-DOOM"
+   },
+   "threats": [
+    "Targets your highest-paid employees",
+    "Line-item reviews temporarily cut their best stat (never below half)",
+    "Full Audit hits everyone's best stat for a few seconds",
+    "Junior Auditors join at 50% HP"
+   ],
+   "abilities": [
+    {
+     "id": "AU-INTRO",
+     "name": "Random Audit",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "THIS IS A COMPLETELY RANDOM AUDIT.",
+       "style": "boss"
+      }
+     ]
+    },
+    {
+     "id": "AU-REVIEW",
+     "name": "Line-Item Review",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "debuffTopStat",
+       "target": "highestSalaryEnemy",
+       "stats": [
+        "damageBp",
+        "attackSpeedBp",
+        "critChanceBp",
+        "abilityBp",
+        "defense"
+       ],
+       "fractionBp": 5000,
+       "maxValue": 3000,
+       "durationMs": 7000
+      }
+     ]
+    },
+    {
+     "id": "AU-DISALLOW",
+     "name": "Expense Disallowed",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "highestSalaryEnemy",
+       "baseDamage": 110,
+       "scaling": "intelligence"
+      }
+     ]
+    },
+    {
+     "id": "AU-FULL",
+     "name": "Full Audit",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 18000,
+      "initialMs": 9000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "FULL AUDIT IN PROGRESS",
+       "delayMs": 2000,
+       "actions": [
+        {
+         "type": "debuffTopStat",
+         "target": "allEnemies",
+         "stats": [
+          "damageBp",
+          "attackSpeedBp",
+          "critChanceBp",
+          "abilityBp",
+          "defense"
+         ],
+         "fractionBp": 3000,
+         "maxValue": 2000,
+         "durationMs": 6000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "AU-P2",
+     "name": "Junior Auditors",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: THE INTERNS HAVE CALCULATORS",
+       "style": "phase"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Junior Auditor",
+        "department": "ACCOUNTING",
+        "personality": "ASSASSIN",
+        "weaponId": "WPN-038",
+        "rank": "intern",
+        "statBp": 4500
+       },
+       "count": 2,
+       "maxAlive": 3
+      }
+     ]
+    },
+    {
+     "id": "AU-P3",
+     "name": "Creative Accounting",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: CREATIVE ACCOUNTING",
+       "style": "phase"
+      },
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 2500
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "cooldownBp",
+       "value": 4000,
+       "durationMs": 40000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "AU-R1",
+     "name": "Penalties and Interest",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 14000,
+      "initialMs": 7000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "highestSalaryEnemy",
+       "baseDamage": 60,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-UNION-BUSTER": {
+   "champion": {
+    "department": "SECURITY",
+    "personality": "GUARDIAN",
+    "weaponId": "WPN-004"
+   },
+   "threats": [
+    "Divide and Conquer temporarily halves your team synergies",
+    "Cut Benefits reduces healing received",
+    "Anti-union seminar chills and damages everyone",
+    "Strikebreakers at 50% HP"
+   ],
+   "abilities": [
+    {
+     "id": "UB-INTRO",
+     "name": "Let's Not Get Hasty",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "LET'S NOT DO ANYTHING HASTY, LIKE ORGANIZE.",
+       "style": "boss"
+      }
+     ]
+    },
+    {
+     "id": "UB-DIVIDE",
+     "name": "Divide and Conquer",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "suppressSynergy",
+       "target": "allEnemies",
+       "fractionBp": 5000,
+       "durationMs": 6000
+      }
+     ]
+    },
+    {
+     "id": "UB-CUT",
+     "name": "Cut Benefits",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "healCut",
+       "target": "allEnemies",
+       "bp": 4000,
+       "durationMs": 6000
+      }
+     ]
+    },
+    {
+     "id": "UB-SEMINAR",
+     "name": "Mandatory Seminar",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 18000,
+      "initialMs": 10000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "MANDATORY ANTI-UNION SEMINAR",
+       "delayMs": 2000,
+       "actions": [
+        {
+         "type": "damage",
+         "target": "allEnemies",
+         "baseDamage": 55,
+         "scaling": "power"
+        },
+        {
+         "type": "status",
+         "target": "allEnemies",
+         "status": "chill",
+         "stacks": 2,
+         "durationMs": 4000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "UB-P2",
+     "name": "Strikebreakers",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: STRIKEBREAKERS",
+       "style": "phase"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Strikebreaker",
+        "department": "SECURITY",
+        "personality": "AGGRESSOR",
+        "weaponId": "WPN-002",
+        "rank": "intern",
+        "statBp": 5500
+       },
+       "count": 2,
+       "maxAlive": 3
+      }
+     ]
+    },
+    {
+     "id": "UB-P3",
+     "name": "Lockout",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: LOCKOUT",
+       "style": "phase"
+      },
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 2000,
+       "durationMs": 40000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "UB-R1",
+     "name": "Right to Work",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "suppressSynergy",
+       "target": "allEnemies",
+       "fractionBp": 3000,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-CORPORATE-SHARK": {
+   "champion": {
+    "department": "SALES",
+    "personality": "ASSASSIN",
+    "weaponId": "WPN-010"
+   },
+   "threats": [
+    "Stronger the further your payroll is over capacity (capped)",
+    "Hunts your highest-paid employee",
+    "Leveraged Buyout strikes your back row and causes bleeding",
+    "Feeding frenzy on every knockout"
+   ],
+   "abilities": [
+    {
+     "id": "SH-INTRO",
+     "name": "Blood in the Water",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "I SMELL OVERHEAD.",
+       "style": "boss"
+      },
+      {
+       "type": "payrollPressure",
+       "stat": "damageBp",
+       "perPctOverBp": 60,
+       "maxBp": 3000,
+       "durationMs": 120000
+      }
+     ]
+    },
+    {
+     "id": "SH-ACQ",
+     "name": "Hostile Acquisition",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "highestSalaryEnemy",
+       "baseDamage": 100,
+       "scaling": "power",
+       "staggerMs": 400
+      }
+     ]
+    },
+    {
+     "id": "SH-FRENZY",
+     "name": "Feeding Frenzy",
+     "trigger": {
+      "type": "onKill"
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "self",
+       "status": "haste",
+       "stacks": 3,
+       "durationMs": 6000
+      },
+      {
+       "type": "heal",
+       "target": "self",
+       "ofMaxHpBp": 1500,
+       "scaling": "intelligence"
+      }
+     ]
+    },
+    {
+     "id": "SH-LBO",
+     "name": "Leveraged Buyout",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 17000,
+      "initialMs": 9000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "LEVERAGED BUYOUT INCOMING",
+       "delayMs": 1800,
+       "actions": [
+        {
+         "type": "damage",
+         "target": "backlineEnemies",
+         "baseDamage": 90,
+         "scaling": "power"
+        },
+        {
+         "type": "status",
+         "target": "backlineEnemies",
+         "status": "bleed",
+         "stacks": 2,
+         "durationMs": 5000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-P2",
+     "name": "Circling",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: THE SHARK IS CIRCLING",
+       "style": "phase"
+      },
+      {
+       "type": "payrollPressure",
+       "stat": "attackSpeedBp",
+       "perPctOverBp": 60,
+       "maxBp": 3000,
+       "durationMs": 120000
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Remora",
+        "department": "SALES",
+        "personality": "ASSASSIN",
+        "weaponId": "WPN-008",
+        "rank": "intern",
+        "statBp": 4000
+       },
+       "count": 2,
+       "maxAlive": 3
+      }
+     ]
+    },
+    {
+     "id": "SH-P3",
+     "name": "Apex Predator",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: APEX PREDATOR",
+       "style": "phase"
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "damageBp",
+       "value": 2500,
+       "durationMs": 40000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "SH-R1",
+     "name": "Golden Parachute Denied",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 13000,
+      "initialMs": 7000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "highestSalaryEnemy",
+       "status": "bleed",
+       "stacks": 2,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-CONSULTANT": {
+   "champion": {
+    "department": "IT",
+    "personality": "STRATEGIST",
+    "weaponId": "MYTH-POWERPOINT-CLICKER"
+   },
+   "threats": [
+    "Adapts: resists whichever weapon family hurt him most recently",
+    "Pivots strategy: cleanses and speeds up",
+    "300-slide deck delays, chills and shocks everyone",
+    "Mixed teams beat his adaptation"
+   ],
+   "abilities": [
+    {
+     "id": "CO-INTRO",
+     "name": "Let's Circle Back",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "LET'S CIRCLE BACK AND TAKE THIS OFFLINE.",
+       "style": "boss"
+      }
+     ]
+    },
+    {
+     "id": "CO-ADAPT",
+     "name": "Synergy Analysis",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "adapt",
+       "resistBp": 3500,
+       "durationMs": 10000
+      }
+     ]
+    },
+    {
+     "id": "CO-PIVOT",
+     "name": "Strategy Pivot",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 13000,
+      "initialMs": 7000
+     },
+     "actions": [
+      {
+       "type": "cleanse",
+       "target": "self",
+       "count": 2
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "attackSpeedBp",
+       "value": 2000,
+       "durationMs": 6000
+      }
+     ]
+    },
+    {
+     "id": "CO-DECK",
+     "name": "300-Slide Deck",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 18000,
+      "initialMs": 9000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "PRESENTING A 300-SLIDE DECK",
+       "delayMs": 2500,
+       "actions": [
+        {
+         "type": "interrupt",
+         "target": "allEnemies",
+         "delayMs": 2000
+        },
+        {
+         "type": "status",
+         "target": "allEnemies",
+         "status": "chill",
+         "stacks": 2,
+         "durationMs": 4000
+        },
+        {
+         "type": "status",
+         "target": "allEnemies",
+         "status": "shock",
+         "stacks": 1,
+         "durationMs": 3000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CO-P2",
+     "name": "Associates",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: BILLABLE ASSOCIATES",
+       "style": "phase"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Associate Consultant",
+        "department": "IT",
+        "personality": "COWARD",
+        "weaponId": "WPN-056",
+        "rank": "intern",
+        "statBp": 4500
+       },
+       "count": 2,
+       "maxAlive": 3
+      }
+     ]
+    },
+    {
+     "id": "CO-P3",
+     "name": "Best Practices",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: INDUSTRY BEST PRACTICES",
+       "style": "phase"
+      },
+      {
+       "type": "adapt",
+       "resistBp": 5000,
+       "durationMs": 20000
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "CO-R1",
+     "name": "Change Management",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "adapt",
+       "resistBp": 2500,
+       "durationMs": 8000
+      },
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 1000
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-VENTURE-CAPITALIST": {
+   "champion": {
+    "department": "ACCOUNTING",
+    "personality": "STRATEGIST",
+    "weaponId": "WPN-024"
+   },
+   "threats": [
+    "Funds a portfolio of startups (reinforcements)",
+    "Series A buffs and shields his allies",
+    "Pivot or Perish: sacrifices a weak ally to heal and empower himself",
+    "Unicorn Exit hits everyone and refunds the portfolio"
+   ],
+   "abilities": [
+    {
+     "id": "VC-INTRO",
+     "name": "Disrupting Disruption",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "WE'RE DISRUPTING DISRUPTION.",
+       "style": "boss"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Portfolio Startup",
+        "department": "IT",
+        "personality": "AGGRESSOR",
+        "weaponId": "WPN-049",
+        "rank": "intern",
+        "statBp": 4500
+       },
+       "count": 3,
+       "maxAlive": 5
+      }
+     ]
+    },
+    {
+     "id": "VC-SERIESA",
+     "name": "Series A",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "otherAllies",
+       "stat": "damageBp",
+       "value": 1500,
+       "durationMs": 8000
+      },
+      {
+       "type": "barrier",
+       "target": "otherAllies",
+       "ofMaxHpBp": 800
+      }
+     ]
+    },
+    {
+     "id": "VC-PIVOT",
+     "name": "Pivot or Perish",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 14000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "sacrifice",
+       "healOfVictimMaxHpBp": 6000,
+       "buffs": [
+        {
+         "stat": "damageBp",
+         "value": 1500,
+         "durationMs": 20000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "VC-EXIT",
+     "name": "Unicorn Exit",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 20000,
+      "initialMs": 12000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "PREPARING A UNICORN EXIT",
+       "delayMs": 2000,
+       "actions": [
+        {
+         "type": "damage",
+         "target": "allEnemies",
+         "baseDamage": 70,
+         "scaling": "power"
+        },
+        {
+         "type": "summon",
+         "summon": {
+          "name": "Portfolio Startup",
+          "department": "IT",
+          "personality": "AGGRESSOR",
+          "weaponId": "WPN-049",
+          "rank": "intern",
+          "statBp": 4500
+         },
+         "count": 2,
+         "maxAlive": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "VC-P2",
+     "name": "Bridge Round",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: BRIDGE ROUND",
+       "style": "phase"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Portfolio Startup",
+        "department": "IT",
+        "personality": "AGGRESSOR",
+        "weaponId": "WPN-049",
+        "rank": "intern",
+        "statBp": 5000
+       },
+       "count": 2,
+       "maxAlive": 5
+      }
+     ]
+    },
+    {
+     "id": "VC-P3",
+     "name": "Fire Sale",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: FIRE SALE",
+       "style": "phase"
+      },
+      {
+       "type": "sacrifice",
+       "healOfVictimMaxHpBp": 8000,
+       "buffs": [
+        {
+         "stat": "attackSpeedBp",
+         "value": 3000,
+         "durationMs": 30000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "rematch": [
+    {
+     "id": "VC-R1",
+     "name": "Due Diligence",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 7000
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "otherAllies",
+       "ofMaxHpBp": 1000
+      }
+     ]
+    }
+   ]
+  },
+  "BOSS-BOARD-OF-DIRECTORS": {
+   "champion": {
+    "department": "ACCOUNTING",
+    "personality": "STRATEGIST",
+    "weaponId": "MYTH-GOLDEN-HANDSHAKE",
+    "name": "The Chairman"
+   },
+   "members": [
+    {
+     "name": "Director of Sales",
+     "department": "SALES",
+     "personality": "AGGRESSOR",
+     "weaponId": "WPN-009",
+     "abilities": [
+      {
+       "id": "BD-SALES",
+       "name": "Quota Crusher",
+       "trigger": {
+        "type": "periodic",
+        "cooldownMs": 9000,
+        "initialMs": 4000
+       },
+       "actions": [
+        {
+         "type": "buff",
+         "target": "self",
+         "stat": "damageBp",
+         "value": 2000,
+         "durationMs": 6000
+        },
+        {
+         "type": "damage",
+         "target": "currentTarget",
+         "baseDamage": 70,
+         "scaling": "power"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Director of Security",
+     "department": "SECURITY",
+     "personality": "GUARDIAN",
+     "weaponId": "WPN-078",
+     "abilities": [
+      {
+       "id": "BD-SEC",
+       "name": "Executive Protection",
+       "trigger": {
+        "type": "periodic",
+        "cooldownMs": 10000,
+        "initialMs": 4000
+       },
+       "actions": [
+        {
+         "type": "barrier",
+         "target": "weakestOtherAlly",
+         "ofMaxHpBp": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Director of IT",
+     "department": "IT",
+     "personality": "STRATEGIST",
+     "weaponId": "WPN-060",
+     "abilities": [
+      {
+       "id": "BD-IT",
+       "name": "Network Outage",
+       "trigger": {
+        "type": "periodic",
+        "cooldownMs": 12000,
+        "initialMs": 6000
+       },
+       "actions": [
+        {
+         "type": "interrupt",
+         "target": "allEnemies",
+         "delayMs": 1500
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Director of HR",
+     "department": "HR",
+     "personality": "GUARDIAN",
+     "weaponId": "WPN-068",
+     "abilities": [
+      {
+       "id": "BD-HR",
+       "name": "Executive Wellness",
+       "trigger": {
+        "type": "periodic",
+        "cooldownMs": 12000,
+        "initialMs": 6000
+       },
+       "actions": [
+        {
+         "type": "heal",
+         "target": "allAllies",
+         "ofMaxHpBp": 400,
+         "scaling": "intelligence"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Director of Marketing",
+     "department": "MARKETING",
+     "personality": "COWARD",
+     "weaponId": "WPN-066",
+     "abilities": [
+      {
+       "id": "BD-MKT",
+       "name": "Narrative Control",
+       "trigger": {
+        "type": "periodic",
+        "cooldownMs": 10000,
+        "initialMs": 5000
+       },
+       "actions": [
+        {
+         "type": "status",
+         "target": "allEnemies",
+         "status": "exposed",
+         "stacks": 1,
+         "durationMs": 5000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "threats": [
+    "Six executives: the Chairman plus five department directors",
+    "Each director has a role: offense, protection, disruption, healing, exposure",
+    "Every fallen director triggers an Emergency Board Meeting (shields and damage, up to 4 times)",
+    "Quarterly Earnings Call hits everyone; Golden Parachute at 20% HP"
+   ],
+   "abilities": [
+    {
+     "id": "BD-INTRO",
+     "name": "Call to Order",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "THIS MEETING IS CALLED TO ORDER.",
+       "style": "boss"
+      }
+     ]
+    },
+    {
+     "id": "BD-EARNINGS",
+     "name": "Quarterly Earnings Call",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 16000,
+      "initialMs": 9000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "QUARTERLY EARNINGS CALL",
+       "delayMs": 2200,
+       "actions": [
+        {
+         "type": "damage",
+         "target": "allEnemies",
+         "baseDamage": 75,
+         "scaling": "power"
+        },
+        {
+         "type": "status",
+         "target": "allEnemies",
+         "status": "weakened",
+         "stacks": 1,
+         "durationMs": 5000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "BD-EMERGENCY",
+     "name": "Emergency Board Meeting",
+     "trigger": {
+      "type": "allyKnockedOut",
+      "maxUses": 4
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "EMERGENCY BOARD MEETING",
+       "style": "phase"
+      },
+      {
+       "type": "barrier",
+       "target": "otherAllies",
+       "ofMaxHpBp": 1000
+      },
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 1000,
+       "durationMs": 12000
+      }
+     ]
+    },
+    {
+     "id": "BD-P2",
+     "name": "Hostile Takeover Defense",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 2: POISON PILL",
+       "style": "phase"
+      },
+      {
+       "type": "summon",
+       "summon": {
+        "name": "Executive Assistant",
+        "department": "HR",
+        "personality": "COWARD",
+        "weaponId": "WPN-068",
+        "rank": "intern",
+        "statBp": 4000
+       },
+       "count": 2,
+       "maxAlive": 3
+      }
+     ]
+    },
+    {
+     "id": "BD-P3",
+     "name": "Golden Parachute",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 2000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "PHASE 3: GOLDEN PARACHUTE",
+       "style": "phase"
+      },
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 5000
+      },
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "attackSpeedBp",
+       "value": 3000,
+       "durationMs": 40000
+      }
+     ]
+    }
+   ],
+   "rematch": []
+  }
+ }
+}

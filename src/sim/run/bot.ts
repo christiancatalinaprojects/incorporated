@@ -8,7 +8,7 @@
 import { findEmployee, workforceCapOf } from '../company/company';
 import { GEAR } from '../company/content';
 import { forecast, emergencyOptions } from '../company/finance';
-import { equip } from '../company/gear';
+import { equip, upgrade } from '../company/gear';
 import { canPromote, promote, resolveLevelOffer, masteryReady, startMastery, resolveMastery } from '../company/progression';
 import { agencyHireCost, buy, hireFromAgency } from '../company/shop';
 import { EVENTS, choiceAvailable, choiceCost } from './events';
@@ -111,8 +111,17 @@ export function botStep(run0: RunState, policy: BotPolicy): RunState {
       }
       return R.leaveActivity(run);
     }
-    case 'maintenance':
+    case 'maintenance': {
+      if (policy === 'reasonable') {
+        // Upgrade equipped gear (cheapest first) while the act's payroll stays covered.
+        const equipped = run.company.gear.filter((g) => g.location.kind === 'slot').map((g) => g.instanceId);
+        for (const id of equipped) {
+          const u = upgrade(run.company, id, 'maintenance');
+          if (u.ok && u.company.ledger.balance >= reserve({ ...run, company: u.company }) + 3000) run = { ...run, company: u.company };
+        }
+      }
       return R.leaveActivity(run);
+    }
     case 'eliteOffer': {
       const healthy = run.company.employees.every((e) => e.hpBp >= 7000) && run.company.employees.length >= 3;
       return R.answerEliteOffer(run, policy === 'reasonable' && healthy);

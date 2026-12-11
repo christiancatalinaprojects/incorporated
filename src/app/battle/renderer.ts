@@ -57,7 +57,7 @@ export class BattleRenderer {
   private lastHit = new Map<string, number>();
   private lastAbility = new Map<string, number>();
   private lastReaction = new Map<string, number>();
-  private banner: { text: string; born: number } | null = null;
+  private banner: { text: string; born: number; style?: 'phase' | 'telegraph' | 'boss' | 'arena' } | null = null;
   private wall = 0;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
@@ -112,6 +112,12 @@ export class BattleRenderer {
         }
       } else if (e.type === 'reaction') {
         // Grouped below: one label per reaction type per moment.
+      } else if (e.type === 'announce') {
+        // Boss/elite mechanics: telegraphs warn before the effect lands (D-068).
+        this.banner = { text: e.style === 'telegraph' ? `⚠ ${e.text}` : e.text, born: wallMs, style: e.style };
+      } else if (e.type === 'summon') {
+        const u = b.byKey.get(e.unit);
+        if (u) this.float(u, 'REINFORCEMENTS!', '#ffd43b', 18, -20);
       } else if (e.type === 'overtime') {
         this.banner = { text: e.level >= 3 ? 'OVERTIME — NO MORE HEALING' : `OVERTIME ${e.level}`, born: wallMs };
       } else if (e.type === 'end') {
@@ -209,8 +215,32 @@ export class BattleRenderer {
     c.textAlign = 'right';
     c.fillText('RIVAL FIRM', VIEW_W - 16, 28);
 
-    if (this.banner && this.wall - this.banner.born < 2500) {
-      c.fillStyle = 'rgba(31,58,107,0.9)';
+    // Boss health bar (champion) and remaining executives.
+    const boss = b.units.find((u) => u.side === 'enemy' && u.spec.tags?.includes('boss') && !u.spec.tags.includes('board'));
+    if (boss) {
+      const w = 420;
+      const x0 = VIEW_W / 2 - w / 2;
+      const frac = boss.alive ? Math.max(0, boss.hp) / Math.max(1, boss.stats.maxHp) : 0;
+      c.fillStyle = '#222';
+      c.fillRect(x0 - 2, 48, w + 4, 22);
+      c.fillStyle = '#6b0f0f';
+      c.fillRect(x0, 50, w, 18);
+      c.fillStyle = '#e03131';
+      c.fillRect(x0, 50, w * frac, 18);
+      for (const t of [0.6, 0.5, 0.25]) {
+        c.fillStyle = 'rgba(255,255,255,0.5)';
+        c.fillRect(x0 + w * t, 50, 2, 18);
+      }
+      c.fillStyle = '#fff';
+      c.font = 'bold 13px system-ui, sans-serif';
+      c.textAlign = 'center';
+      const board = b.units.filter((u) => u.side === 'enemy' && u.spec.tags?.includes('board'));
+      c.fillText(`${boss.name.toUpperCase()}${board.length ? ` · DIRECTORS ${board.filter((u) => u.alive).length}/${board.length}` : ''}`, VIEW_W / 2, 64);
+    }
+
+    if (this.banner && this.wall - this.banner.born < (this.banner.style === 'telegraph' ? 2200 : 2500)) {
+      const st = this.banner.style;
+      c.fillStyle = st === 'telegraph' ? 'rgba(201,42,42,0.92)' : st === 'phase' ? 'rgba(176,106,0,0.92)' : 'rgba(31,58,107,0.9)';
       c.fillRect(0, 200, VIEW_W, 56);
       c.fillStyle = '#fff';
       c.font = 'bold 28px system-ui, sans-serif';
@@ -219,7 +249,23 @@ export class BattleRenderer {
     }
   }
 
+  /** Bosses and directors are drawn larger (D-023; placeholder art). */
   private drawUnit(b: Battle, u: UnitState, opts: RenderOptions): void {
+    const tags = u.spec.tags ?? [];
+    const scale = tags.includes('boss') ? (tags.includes('board') ? 1.2 : 1.4) : tags.includes('elite-leader') ? 1.15 : tags.includes('summon') ? 0.85 : 1;
+    if (scale === 1) return this.drawUnitInner(b, u, opts);
+    const c = this.ctx;
+    const x = this.sx(u.x);
+    const feet = this.sy(u.y);
+    c.save();
+    c.translate(x, feet);
+    c.scale(scale, scale);
+    c.translate(-x, -feet);
+    this.drawUnitInner(b, u, opts);
+    c.restore();
+  }
+
+  private drawUnitInner(b: Battle, u: UnitState, opts: RenderOptions): void {
     const c = this.ctx;
     const color = DEPT_COLOR[u.spec.department];
     const x = this.sx(u.x);

@@ -50,6 +50,17 @@ interface StatusInst {
 interface AbilityRt {
   def: AbilityDef;
   cdMs: number;
+  uses: number;
+}
+
+/** Bounds for boss/elite mechanics (D-068): reinforcements and delayed telegraphed effects. */
+const MAX_SUMMONS_PER_BATTLE = 16;
+const MAX_SCHEDULED = 64;
+
+interface Scheduled {
+  atMs: number;
+  src: string;
+  def: AbilityDef;
 }
 
 interface TempMod {
@@ -94,6 +105,10 @@ export interface UnitState {
   healReceivedBp: number;
   reactionCdUntil: Record<string, number>;
   lastAttackMs: number;
+  /** Damage taken by attacker weapon family (Consultant adaptation). */
+  damageByFamily: Partial<Record<Family, number>>;
+  adapt: { family: Family; bp: number; untilMs: number } | null;
+  healCuts: Array<{ bp: number; untilMs: number }>;
   report: UnitReport;
 }
 
@@ -144,6 +159,8 @@ export type BattleEvent =
   | { t: number; type: 'knockback'; tgt: string; toX: number }
   | { t: number; type: 'intercept'; guard: string; ally: string; amount: number }
   | { t: number; type: 'overtime'; level: number }
+  | { t: number; type: 'announce'; src: string; text: string; style: 'phase' | 'telegraph' | 'arena' | 'boss' }
+  | { t: number; type: 'summon'; unit: string; by: string }
   | { t: number; type: 'end'; outcome: BattleOutcome; reason: EndReason };
 
 export interface BattleOptions {
@@ -189,6 +206,12 @@ export class Battle {
   reason: EndReason | null = null;
   projectiles: Projectile[] = [];
   private delayed: DelayedHit[] = [];
+  private scheduled: Scheduled[] = [];
+  private summons = 0;
+  private spawnQueue: Array<{ unit: UnitState; by: string }> = [];
+  private profiles!: Map<string, WeaponProfile>;
+  /** Overtime schedule: boss fights use the later boss schedule (D-072); hard limit is always 120 s. */
+  private ot: typeof C.overtime = C.overtime;
   private intents: Intent[] = [];
   private nextTickIntents: Intent[] = [];
   private seq = 0;
@@ -216,36 +239,11 @@ export class Battle {
     this.synergies.enemy = synE.active;
     this.dynamic = { player: synP.dynamic, enemy: synE.dynamic };
 
-    const build = (spec: UnitSpec, side: Side, syn: typeof synP) => {
-      const rawWeapon = spec.weaponId && profiles.has(spec.weaponId) ? profiles.get(spec.weaponId)! : weaponFor(spec.department, spec.weaponId);
-      const upg = clamp(spec.weaponUpgrade ?? 0, 0, 3);
-      const weapon = upg ? { ...rawWeapon, baseDamage: applyBp(rawWeapon.baseDamage, BP + upg * 1000) } : rawWeapon;
-      const baseRaw: Partial<Stats> = { ...(C.departmentBase[spec.department] as Partial<Stats>), ...spec.base };
-      const snapMods = [...spec.modifiers, ...(syn.modsByUnit.get(spec.id) ?? [])];
-      const { stats } = computeStats(baseRaw, snapMods);
-      const rankIdx = RANK_ORDER.indexOf(spec.rank);
-      const abilities = ABILITIES.filter(
-        (a) => a.department === spec.department && !!a.rank && RANK_ORDER.indexOf(a.rank) <= rankIdx,
-      )
-        .concat(spec.triggered ?? [])
-        .map((def) => ({ def, cdMs: def.trigger.type === 'periodic' ? def.trigger.initialMs : 0 }));
-      const u: UnitState = {
-        key: `${side}:${spec.id}`, id: spec.id, name: spec.name, side, spec, weapon, family: weapon.family,
-        proficient: PROFICIENCY[spec.department].includes(weapon.family),
-        row: 'mid', baseRaw, snapMods, tempMods: [], stats, statsDirty: false, hp: stats.maxHp, alive: true,
-        x: 0, y: 0, laneOffset: 0, attackTimerMs: 0, targetKey: null, retargetMs: 0, wildcardMs: 0,
-        statuses: {}, stunImmuneUntil: 0, staggerUntil: 0, airborne: null, landingProtectUntil: 0, abilities,
-        dyn: [...(spec.dynamicMods ?? [])], lowHpUsed: new Set(),
-        koPreventionCharges: spec.koPreventionCharges ?? 0, reviveAvailable: spec.reviveOnce ?? null,
-        healReceivedBp: (syn.healReceivedBpByUnit.get(spec.id) ?? 0) + (spec.healReceivedBp ?? 0), reactionCdUntil: {}, lastAttackMs: -1,
-        report: emptyReport(spec, side, stats.maxHp),
-      };
-      return u;
-    };
-
+    this.profiles = profiles;
+    if (setup.enemy.some((u) => u.tags?.includes('boss'))) this.ot = C.bossOvertime;
     const all = [
-      ...setup.player.map((s) => build(s, 'player', synP)),
-      ...setup.enemy.map((s) => build(s, 'enemy', synE)),
+      ...setup.player.map((s) => this.buildUnit(s, 'player', synP)),
+      ...setup.enemy.map((s) => this.buildUnit(s, 'enemy', synE)),
     ].sort((a, b) => cmp(a.key, b.key));
     for (const u of all) {
       if (this.byKey.has(u.key)) throw new Error(`duplicate unit id ${u.key}`);
@@ -266,6 +264,32 @@ export class Battle {
   }
 
   // ------------------------------------------------------------ setup helpers
+
+  private buildUnit(spec: UnitSpec, side: Side, syn: { modsByUnit: Map<string, Modifier[]>; healReceivedBpByUnit: Map<string, number> } | null): UnitState {
+    const profiles = this.profiles;
+    const rawWeapon = spec.weaponId && profiles.has(spec.weaponId) ? profiles.get(spec.weaponId)! : weaponFor(spec.department, spec.weaponId);
+    const upg = clamp(spec.weaponUpgrade ?? 0, 0, 3);
+    const weapon = upg ? { ...rawWeapon, baseDamage: applyBp(rawWeapon.baseDamage, BP + upg * 1000) } : rawWeapon;
+    const baseRaw: Partial<Stats> = { ...(C.departmentBase[spec.department] as Partial<Stats>), ...spec.base };
+    const snapMods = [...spec.modifiers, ...(syn?.modsByUnit.get(spec.id) ?? [])];
+    const { stats } = computeStats(baseRaw, snapMods);
+    const rankIdx = RANK_ORDER.indexOf(spec.rank);
+    const abilities = ABILITIES.filter((a) => a.department === spec.department && !!a.rank && RANK_ORDER.indexOf(a.rank) <= rankIdx)
+      .concat(spec.triggered ?? [])
+      .map((def) => ({ def, cdMs: def.trigger.type === 'periodic' ? def.trigger.initialMs : 0, uses: 0 }));
+    return {
+      key: `${side}:${spec.id}`, id: spec.id, name: spec.name, side, spec, weapon, family: weapon.family,
+      proficient: PROFICIENCY[spec.department].includes(weapon.family),
+      row: 'mid', baseRaw, snapMods, tempMods: [], stats, statsDirty: false, hp: stats.maxHp, alive: true,
+      x: 0, y: 0, laneOffset: 0, attackTimerMs: 0, targetKey: null, retargetMs: 0, wildcardMs: 0,
+      statuses: {}, stunImmuneUntil: 0, staggerUntil: 0, airborne: null, landingProtectUntil: 0, abilities,
+      dyn: [...(spec.dynamicMods ?? [])], lowHpUsed: new Set(),
+      koPreventionCharges: spec.koPreventionCharges ?? 0, reviveAvailable: spec.reviveOnce ?? null,
+      healReceivedBp: (syn?.healReceivedBpByUnit.get(spec.id) ?? 0) + (spec.healReceivedBp ?? 0), reactionCdUntil: {}, lastAttackMs: -1,
+      damageByFamily: {}, adapt: null, healCuts: [],
+      report: emptyReport(spec, side, stats.maxHp),
+    };
+  }
 
   private applyBattleStart(): void {
     for (const u of this.units) {
@@ -347,9 +371,11 @@ export class Battle {
     this.nextTickIntents = [];
     this.updateOvertime();
     this.tickTimers();
+    this.runScheduled();
     for (const u of this.units) if (u.alive) this.decide(u);
     this.advanceProjectiles();
     this.resolve();
+    this.flushSpawns();
     this.checkTerminal();
     return !this.done;
   }
@@ -444,7 +470,7 @@ export class Battle {
   }
 
   private overtimeMults(): { damageBp: number; healingBp: number } {
-    const o = C.overtime;
+    const o = this.ot;
     let damageBp = BP;
     let healingBp = BP;
     for (const m of o.markers) if (this.nowMs >= m.atMs) ({ damageBp, healingBp } = m);
@@ -455,7 +481,7 @@ export class Battle {
   }
 
   private updateOvertime(): void {
-    const lvl = C.overtime.markers.filter((m) => this.nowMs >= m.atMs).length;
+    const lvl = this.ot.markers.filter((m) => this.nowMs >= m.atMs).length;
     if (lvl > this.overtimeLevel) {
       this.overtimeLevel = lvl;
       this.emit({ t: this.nowMs, type: 'overtime', level: lvl });
@@ -809,6 +835,17 @@ export class Battle {
       case 'otherAllies2': return allies.filter((a) => a.key !== u.key).sort((a, b) => b.stats.power - a.stats.power || cmp(a.key, b.key)).slice(0, 2);
       case 'enemiesNearSelf': return this.enemiesOf(u).filter((e) => inRange(u, e, radius));
       case 'allEnemies': return this.enemiesOf(u);
+      case 'otherAllies': return allies.filter((a) => a.key !== u.key);
+      case 'weakestOtherAlly':
+        return allies.filter((a) => a.key !== u.key && a.hp > 0).sort((a, b) => this.hpBp(a) - this.hpBp(b) || cmp(a.key, b.key)).slice(0, 1);
+      case 'highestSalaryEnemy':
+        return this.enemiesOf(u).sort((a, b) => (b.spec.salary ?? 0) - (a.spec.salary ?? 0) || b.stats.power - a.stats.power || cmp(a.key, b.key)).slice(0, 1);
+      case 'highestThreatEnemy':
+        return this.enemiesOf(u).sort((a, b) => b.report.damageDealt + b.report.healingDone - (a.report.damageDealt + a.report.healingDone) || b.stats.power - a.stats.power || cmp(a.key, b.key)).slice(0, 1);
+      case 'lowestHpEnemy':
+        return this.enemiesOf(u).filter((e) => e.hp > 0).sort((a, b) => this.hpBp(a) - this.hpBp(b) || cmp(a.key, b.key)).slice(0, 1);
+      case 'backlineEnemies':
+        return this.enemiesOf(u).filter((e) => e.row === 'back');
     }
   }
 
@@ -819,7 +856,10 @@ export class Battle {
       targets: 'target' in action ? this.select(u, action.target, trigger, def.radius ?? 0) : [],
     }));
     const anyTarget = plans.some(
-      (p) => p.targets.length > 0 || ['spreadPositive', 'entitlement', 'chargeAbilities', 'delayAbilities'].includes(p.action.type),
+      (p) =>
+        p.targets.length > 0 ||
+        ['spreadPositive', 'entitlement', 'chargeAbilities', 'delayAbilities', 'announce', 'telegraph', 'summon', 'adapt', 'payrollPressure', 'scaleWithAllies'].includes(p.action.type) ||
+        (p.action.type === 'sacrifice' && this.alliesOf(u).some((a) => a.key !== u.key && a.hp > 0)),
     );
     if (!anyTarget) return false;
     u.report.abilityUses++;
@@ -900,9 +940,149 @@ export class Battle {
         case 'delayAbilities':
           for (const a of u.abilities) if (a.def.trigger.type === 'periodic') a.cdMs += action.delayMs;
           break;
+        default:
+          this.runBossAction(u, def, action, targets);
       }
     }
     return true;
+  }
+
+  // ------------------------------------------------------------ boss/elite mechanics (M5, D-068)
+
+  private runBossAction(u: UnitState, def: AbilityDef, action: Action, targets: UnitState[]): void {
+    switch (action.type) {
+      case 'announce':
+        this.emit({ t: this.nowMs, type: 'announce', src: u.key, text: action.text, style: action.style });
+        break;
+      case 'telegraph':
+        // The warning shows now; the effect lands after the delay if the caster is still standing.
+        this.emit({ t: this.nowMs, type: 'announce', src: u.key, text: action.text, style: 'telegraph' });
+        if (this.scheduled.length < MAX_SCHEDULED) {
+          this.scheduled.push({ atMs: this.nowMs + Math.max(TICK, action.delayMs), src: u.key, def: { id: `${def.id}:tg`, name: action.text, trigger: { type: 'passive' }, actions: action.actions, radius: def.radius } });
+        }
+        break;
+      case 'summon': {
+        const alive = this.units.filter((x) => x.alive && x.side === u.side && x.spec.tags?.includes(`summon:${u.id}`)).length;
+        const n = Math.min(action.count, action.maxAlive - alive, MAX_SUMMONS_PER_BATTLE - this.summons);
+        for (let k = 0; k < n; k++) this.summon(u, action.summon);
+        break;
+      }
+      case 'sacrifice': {
+        const victim = this.alliesOf(u).filter((a) => a.key !== u.key && a.hp > 0).sort((a, b) => this.hpBp(a) - this.hpBp(b) || cmp(a.key, b.key))[0];
+        if (!victim) break;
+        const heal = applyBp(victim.stats.maxHp, action.healOfVictimMaxHpBp);
+        victim.hp = 0;
+        victim.alive = false;
+        victim.airborne = null;
+        victim.report.knockedOut = true;
+        victim.report.koCount++;
+        this.emit({ t: this.nowMs, type: 'ko', unit: victim.key, by: u.key });
+        this.pushIntent({ k: 'heal', seq: 0, src: u.key, tgt: u.key, amount: heal });
+        for (const b of action.buffs) {
+          this.pushIntent({ k: 'buff', seq: 0, src: u.key, tgt: u.key, durationMs: b.durationMs, mod: { stat: b.stat, op: 'flat', value: b.value, layer: 'temporary', source: def.id } });
+        }
+        break;
+      }
+      case 'debuffTopStat':
+        for (const t of targets) {
+          const best = [...action.stats].sort((a, b) => t.stats[b] - t.stats[a] || cmp(a, b))[0];
+          if (!best || t.stats[best] <= 0) continue;
+          const value = -Math.min(action.maxValue, applyBp(t.stats[best], action.fractionBp));
+          this.pushIntent({ k: 'buff', seq: 0, src: u.key, tgt: t.key, durationMs: action.durationMs, mod: { stat: best, op: 'flat', value, layer: 'temporary', source: def.id } });
+          u.report.disruptionMs += Math.min(action.durationMs, 3000);
+        }
+        break;
+      case 'suppressSynergy':
+        for (const t of targets) {
+          for (const m of t.snapMods) {
+            if (m.layer !== 'synergy' || m.op === 'mult') continue;
+            const value = -applyBp(m.value, action.fractionBp);
+            if (value === 0) continue;
+            this.pushIntent({ k: 'buff', seq: 0, src: u.key, tgt: t.key, durationMs: action.durationMs, mod: { stat: m.stat, op: m.op, value, layer: 'temporary', source: def.id } });
+          }
+        }
+        break;
+      case 'adapt': {
+        const top = (Object.entries(u.damageByFamily) as Array<[Family, number]>).sort((a, b) => b[1] - a[1] || cmp(a[0], b[0]))[0];
+        if (top) {
+          u.adapt = { family: top[0], bp: clamp(action.resistBp, 0, 6000), untilMs: this.nowMs + action.durationMs };
+          u.damageByFamily = {};
+          this.emit({ t: this.nowMs, type: 'announce', src: u.key, text: `Adapted to ${top[0].toLowerCase()} attacks`, style: 'boss' });
+        }
+        break;
+      }
+      case 'healCut':
+        for (const t of targets) t.healCuts.push({ bp: clamp(action.bp, 0, 7000), untilMs: this.nowMs + action.durationMs });
+        break;
+      case 'payrollPressure': {
+        const over = Math.max(0, (this.setup.playerPayrollUtilBp ?? 0) - BP);
+        const value = Math.min(action.maxBp, divRound(over * action.perPctOverBp, 100));
+        if (value > 0) {
+          this.pushIntent({ k: 'buff', seq: 0, src: u.key, tgt: u.key, durationMs: action.durationMs, mod: { stat: action.stat, op: 'flat', value, layer: 'temporary', source: def.id } });
+        }
+        break;
+      }
+      case 'scaleWithAllies': {
+        const n = this.alliesOf(u).filter((a) => a.key !== u.key && a.alive).length;
+        if (n > 0) {
+          this.pushIntent({ k: 'buff', seq: 0, src: u.key, tgt: u.key, durationMs: action.durationMs, mod: { stat: action.stat, op: 'flat', value: action.perAllyValue * n, layer: 'temporary', source: def.id } });
+        }
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
+  /** Reinforcement: a new unit scaled from the summoner, placed beside it, inheriting act scaling. */
+  private summon(u: UnitState, t: import('./abilities').SummonTemplate): void {
+    this.summons++;
+    const scale = (v: number | undefined) => (v === undefined ? undefined : Math.max(1, applyBp(v, t.statBp)));
+    const base: Partial<Stats> = {
+      ...u.spec.base,
+      maxHp: scale(u.baseRaw.maxHp), power: scale(u.baseRaw.power), defense: scale(u.baseRaw.defense), intelligence: scale(u.baseRaw.intelligence),
+    };
+    const spec: UnitSpec = {
+      id: `${u.id}-S${this.summons}`, name: t.name, department: t.department, personality: t.personality, rank: t.rank, level: u.spec.level,
+      base, modifiers: u.spec.modifiers.filter((m) => m.source === 'act-scaling' || m.source === 'elite' || m.source === 'difficulty' || m.source === 'boss-tuning'),
+      weaponId: t.weaponId, tags: ['summon', `summon:${u.id}`],
+    };
+    const nu = this.buildUnit(spec, u.side, null);
+    this.refreshStats(nu);
+    nu.report.maxHp = nu.stats.maxHp;
+    nu.hp = nu.stats.maxHp;
+    nu.report.startHp = nu.hp;
+    nu.row = 'front';
+    const dir = u.side === 'player' ? 1 : -1;
+    nu.x = clamp(u.x + dir * 40 * M, 0, C.arena.width * M);
+    nu.y = divRound(((this.summons % 4) + 1) * C.arena.depth * M, 5);
+    nu.laneOffset = ((this.summons % 5) - 2) * LANE_SPACING * M;
+    nu.attackTimerMs = divRound(this.attackInterval(nu) * (2000 + this.rng.int(4001)), BP);
+    // Joins at the end of the tick so no loop over units is mutated mid-iteration.
+    this.spawnQueue.push({ unit: nu, by: u.key });
+  }
+
+  private flushSpawns(): void {
+    if (!this.spawnQueue.length) return;
+    for (const { unit, by } of this.spawnQueue) {
+      this.units.push(unit);
+      this.byKey.set(unit.key, unit);
+      this.emit({ t: this.nowMs, type: 'summon', unit: unit.key, by });
+    }
+    this.spawnQueue = [];
+    this.units.sort((a, b) => cmp(a.key, b.key));
+  }
+
+  /** Telegraphed effects whose warning time has elapsed. Stable order: due time, then caster key. */
+  private runScheduled(): void {
+    if (!this.scheduled.length) return;
+    const due = this.scheduled.filter((x) => x.atMs <= this.nowMs).sort((a, b) => a.atMs - b.atMs || cmp(a.src, b.src));
+    if (!due.length) return;
+    this.scheduled = this.scheduled.filter((x) => x.atMs > this.nowMs);
+    for (const d of due) {
+      const u = this.byKey.get(d.src);
+      if (u && u.alive && u.hp > 0) this.runActions(u, d.def, null);
+    }
   }
 
   // ------------------------------------------------------------ resolution
@@ -966,6 +1146,16 @@ export class Battle {
       } else {
         u.alive = false;
         u.airborne = null;
+        // Bounded reactions to a fallen ally (e.g. an emergency board meeting).
+        for (const ally of this.units) {
+          if (!ally.alive || ally.hp <= 0 || ally.side !== u.side) continue;
+          for (const a of ally.abilities) {
+            const trig = a.def.trigger;
+            if (trig.type !== 'allyKnockedOut' || a.uses >= trig.maxUses) continue;
+            a.uses++;
+            this.runActions(ally, a.def, u);
+          }
+        }
       }
       const killer = by ? this.byKey.get(by) : undefined;
       if (killer && killer.side !== u.side) {
@@ -1111,6 +1301,7 @@ export class Battle {
     );
     if (auraHolder) taken -= 600;
     mult = applyBp(mult, Math.max(0, BP + taken));
+    if (tgt.adapt && this.nowMs < tgt.adapt.untilMs && i.tags.family === tgt.adapt.family) mult = applyBp(mult, BP - tgt.adapt.bp);
     mult = Math.max(BP - C.formulas.maxDamageReductionBp, mult);
     let final = amount > 0 ? Math.max(C.formulas.minDamagePerHit, applyBp(amount, mult)) : 0;
 
@@ -1129,6 +1320,7 @@ export class Battle {
     tgt.hp -= final;
     const effective = Math.min(before, final);
     tgt.report.damageTaken += effective;
+    if (i.tags.family && effective > 0) tgt.damageByFamily[i.tags.family] = (tgt.damageByFamily[i.tags.family] ?? 0) + effective;
     if (src && src.side !== tgt.side) src.report.damageDealt += effective; // no ally farming (COM-14)
     const big = i.crit || final >= applyBp(tgt.stats.maxHp, 1500);
     this.emit({ t: this.nowMs, type: 'hit', src: i.src, tgt: tgt.key, amount: final, crit: i.crit, big });
@@ -1141,7 +1333,9 @@ export class Battle {
     let amount = applyBp(i.amount, this.overtimeMults().healingBp);
     if (src) amount = applyBp(amount, Math.max(0, BP + this.dynSum(src, 'healingBp')));
     const poison = (tgt.statuses.poison?.stacks ?? 0) * C.statuses.poison.healReductionPerStackBp;
-    amount = applyBp(amount, Math.max(0, BP - poison + tgt.healReceivedBp));
+    let cut = 0;
+    for (const hc of tgt.healCuts) if (this.nowMs < hc.untilMs) cut = Math.max(cut, hc.bp); // strongest applies, never stacked
+    amount = applyBp(amount, Math.max(0, BP - poison - cut + tgt.healReceivedBp));
     const effective = Math.max(0, Math.min(amount, tgt.stats.maxHp - tgt.hp));
     tgt.hp += effective;
     if (src) src.report.healingDone += effective; // effective healing only, no overheal
@@ -1267,7 +1461,7 @@ export class Battle {
     } else if (!enemyUp) {
       outcome = 'victory';
       reason = 'enemies_defeated';
-    } else if (this.nowMs >= C.overtime.hardLimitMs) {
+    } else if (this.nowMs >= this.ot.hardLimitMs) {
       outcome = 'defeat';
       reason = 'timeout';
     }

@@ -1,0 +1,769 @@
+{
+ "version": "elites-1.0.0",
+ "status": "M5 first pass. Mechanics DELEGATED from CONTENT_REGISTER directions; values TUNABLE; copy placeholder.",
+ "elites": {
+  "ELT-001": {
+   "threats": [
+    "Every 9 s the whole squad gets a coordinated damage boost"
+   ],
+   "leader": [
+    {
+     "id": "E1-PITCH",
+     "name": "Perfect Pitch",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 2000,
+       "durationMs": 4000
+      },
+      {
+       "type": "announce",
+       "text": "PERFECT PITCH!",
+       "style": "boss"
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-002": {
+   "threats": [
+    "Interns arrive on a schedule (two waves, max 3 at once)"
+   ],
+   "leader": [
+    {
+     "id": "E2-WAVE",
+     "name": "Intern Orientation",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "NEW INTERN COHORT ARRIVING",
+       "delayMs": 1500,
+       "actions": [
+        {
+         "type": "summon",
+         "summon": {
+          "name": "Intern",
+          "department": "IT",
+          "personality": "AGGRESSOR",
+          "weaponId": "WPN-019",
+          "rank": "intern",
+          "statBp": 4000
+         },
+         "count": 2,
+         "maxAlive": 3
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-003": {
+   "threats": [
+    "Cubicle walls shift: periodic warning, then whoever is near the leader is stunned"
+   ],
+   "leader": [
+    {
+     "id": "E3-MAZE",
+     "name": "Wall Shift",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 11000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "THE CUBICLE WALLS ARE MOVING",
+       "delayMs": 1500,
+       "actions": [
+        {
+         "type": "damage",
+         "target": "enemiesNearSelf",
+         "baseDamage": 45,
+         "scaling": "power",
+         "knockback": 180
+        },
+        {
+         "type": "status",
+         "target": "enemiesNearSelf",
+         "status": "stun",
+         "stacks": 1,
+         "durationMs": 900
+        }
+       ]
+      }
+     ],
+     "radius": 220
+    }
+   ],
+   "members": []
+  },
+  "ELT-004": {
+   "threats": [
+    "Marks your top performer: they take more damage for a few seconds"
+   ],
+   "leader": [
+    {
+     "id": "E4-AUDIT",
+     "name": "Badge Check",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "highestThreatEnemy",
+       "status": "exposed",
+       "stacks": 3,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-005": {
+   "threats": [
+    "Callers keep coming: up to three waves of reinforcements"
+   ],
+   "leader": [
+    {
+     "id": "E5-QUEUE",
+     "name": "Hold Music",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "YOUR CALL IS IMPORTANT TO US",
+       "delayMs": 1200,
+       "actions": [
+        {
+         "type": "summon",
+         "summon": {
+          "name": "Escalated Caller",
+          "department": "MARKETING",
+          "personality": "WILDCARD",
+          "weaponId": "WPN-031",
+          "rank": "intern",
+          "statBp": 3500
+         },
+         "count": 2,
+         "maxAlive": 4
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-006": {
+   "threats": [
+    "A complaint pulse weakens your whole team every 10 s"
+   ],
+   "leader": [
+    {
+     "id": "E6-STORM",
+     "name": "Complaint Storm",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 10000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "COMPLAINT STORM BREWING",
+       "delayMs": 1500,
+       "actions": [
+        {
+         "type": "status",
+         "target": "allEnemies",
+         "status": "weakened",
+         "stacks": 1,
+         "durationMs": 4000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-007": {
+   "threats": [
+    "Stronger the further your payroll is over capacity (capped)",
+    "Shields itself when hurt"
+   ],
+   "leader": [
+    {
+     "id": "E7-MARGIN",
+     "name": "Margin Call",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "payrollPressure",
+       "stat": "damageBp",
+       "perPctOverBp": 50,
+       "maxBp": 2500,
+       "durationMs": 120000
+      }
+     ]
+    },
+    {
+     "id": "E7-HEDGE",
+     "name": "Hedge",
+     "trigger": {
+      "type": "selfLowHpOnce",
+      "thresholdBp": 5000
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 2500
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-008": {
+   "threats": [
+    "Rotating mitigation: the squad shrugs off damage in timed windows"
+   ],
+   "leader": [
+    {
+     "id": "E8-RISK",
+     "name": "Risk Mitigation",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "RISK MITIGATED",
+       "style": "boss"
+      },
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageTakenBp",
+       "value": -2500,
+       "durationMs": 3500
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-009": {
+   "threats": [
+    "Department coordination: every same-department ally is buffed"
+   ],
+   "leader": [
+    {
+     "id": "E9-REGION",
+     "name": "Regional Alignment",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "deptAllies",
+       "stat": "damageBp",
+       "value": 1500,
+       "durationMs": 6000
+      },
+      {
+       "type": "status",
+       "target": "deptAllies",
+       "status": "haste",
+       "stacks": 1,
+       "durationMs": 4000
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-010": {
+   "threats": [
+    "Team-building pulses heal and shield the squad"
+   ],
+   "leader": [
+    {
+     "id": "E10-TRUST",
+     "name": "Trust Fall",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 11000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "heal",
+       "target": "allAllies",
+       "ofMaxHpBp": 700,
+       "scaling": "intelligence"
+      },
+      {
+       "type": "barrier",
+       "target": "allAllies",
+       "ofMaxHpBp": 500
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-011": {
+   "threats": [
+    "Telegraphed area pulses around the prototype"
+   ],
+   "leader": [
+    {
+     "id": "E11-PULSE",
+     "name": "Unstable Prototype",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 9000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "PROTOTYPE OVERHEATING",
+       "delayMs": 1500,
+       "actions": [
+        {
+         "type": "damage",
+         "target": "enemiesNearSelf",
+         "baseDamage": 60,
+         "scaling": "intelligence"
+        },
+        {
+         "type": "status",
+         "target": "enemiesNearSelf",
+         "status": "burn",
+         "stacks": 2,
+         "durationMs": 4000
+        }
+       ]
+      }
+     ],
+     "radius": 260
+    }
+   ],
+   "members": []
+  },
+  "ELT-012": {
+   "threats": [
+    "Rotating elements: chill, then shock, then burn on your team"
+   ],
+   "leader": [
+    {
+     "id": "E12-A",
+     "name": "Cryo Test",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "chill",
+       "stacks": 1,
+       "durationMs": 3000
+      }
+     ]
+    },
+    {
+     "id": "E12-B",
+     "name": "Voltage Test",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "shock",
+       "stacks": 1,
+       "durationMs": 3000
+      }
+     ]
+    },
+    {
+     "id": "E12-C",
+     "name": "Thermal Test",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 13000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allEnemies",
+       "status": "burn",
+       "stacks": 1,
+       "durationMs": 3000
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-013": {
+   "threats": [
+    "Fine print: warns, then delays your abilities for a moment"
+   ],
+   "leader": [
+    {
+     "id": "E13-TRAP",
+     "name": "Read the Fine Print",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 5000
+     },
+     "actions": [
+      {
+       "type": "telegraph",
+       "text": "THERE'S A CLAUSE FOR THAT",
+       "delayMs": 1800,
+       "actions": [
+        {
+         "type": "interrupt",
+         "target": "allEnemies",
+         "delayMs": 1800
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-014": {
+   "threats": [
+    "Cross-examines your highest-output and back-row employees"
+   ],
+   "leader": [
+    {
+     "id": "E14-CROSS",
+     "name": "Objection",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 8000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "highestThreatEnemy",
+       "baseDamage": 70,
+       "scaling": "intelligence",
+       "staggerMs": 400
+      }
+     ]
+    },
+    {
+     "id": "E14-WIT",
+     "name": "Hostile Witness",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "damage",
+       "target": "backlineEnemies",
+       "baseDamage": 40,
+       "scaling": "intelligence"
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-015": {
+   "threats": [
+    "Bodyguards shield the leader; leader is tougher while escorted"
+   ],
+   "leader": [
+    {
+     "id": "E15-ESC",
+     "name": "Close Protection",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 7000,
+      "initialMs": 2000
+     },
+     "actions": [
+      {
+       "type": "barrier",
+       "target": "self",
+       "ofMaxHpBp": 1200
+      },
+      {
+       "type": "scaleWithAllies",
+       "stat": "damageTakenBp",
+       "perAllyValue": -500,
+       "durationMs": 7000
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-016": {
+   "threats": [
+    "Timed escalation: stronger at every checkpoint"
+   ],
+   "leader": [
+    {
+     "id": "E16-Q",
+     "name": "Quarterly Checkpoint",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 15000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "QUARTERLY CHECKPOINT",
+       "style": "phase"
+      },
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 1500,
+       "durationMs": 60000
+      },
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "attackSpeedBp",
+       "value": 1000,
+       "durationMs": 60000
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-017": {
+   "threats": [
+    "VIP guests keep arriving while the host stands (max 3)"
+   ],
+   "leader": [
+    {
+     "id": "E17-VIP",
+     "name": "Plus-One",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 13000,
+      "initialMs": 4000
+     },
+     "actions": [
+      {
+       "type": "summon",
+       "summon": {
+        "name": "VIP Guest",
+        "department": "SALES",
+        "personality": "CHALLENGER",
+        "weaponId": "WPN-082",
+        "rank": "intern",
+        "statBp": 4500
+       },
+       "count": 1,
+       "maxAlive": 3
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-018": {
+   "threats": [
+    "Luxury gear: huge damage, but timed 'maintenance' windows expose them"
+   ],
+   "leader": [
+    {
+     "id": "E18-LUX",
+     "name": "Showroom Polish",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 2500,
+       "durationMs": 120000
+      }
+     ]
+    },
+    {
+     "id": "E18-MAINT",
+     "name": "Scheduled Maintenance",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "SCHEDULED MAINTENANCE",
+       "style": "boss"
+      },
+      {
+       "type": "status",
+       "target": "allAllies",
+       "status": "exposed",
+       "stacks": 2,
+       "durationMs": 3500
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-019": {
+   "threats": [
+    "Rotating team buffs: speed, then damage, then defense"
+   ],
+   "leader": [
+    {
+     "id": "E19-A",
+     "name": "Motion Carried: Speed",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 3000
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "allAllies",
+       "status": "haste",
+       "stacks": 2,
+       "durationMs": 5000
+      }
+     ]
+    },
+    {
+     "id": "E19-B",
+     "name": "Motion Carried: Damage",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 8000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 2000,
+       "durationMs": 5000
+      }
+     ]
+    },
+    {
+     "id": "E19-C",
+     "name": "Motion Carried: Defense",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 15000,
+      "initialMs": 13000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageTakenBp",
+       "value": -2000,
+       "durationMs": 5000
+      }
+     ]
+    }
+   ],
+   "members": []
+  },
+  "ELT-020": {
+   "threats": [
+    "Every fallen member triggers a committee reshuffle: shields and damage (3 times)"
+   ],
+   "leader": [
+    {
+     "id": "E20-RESHUFFLE",
+     "name": "Committee Reshuffle",
+     "trigger": {
+      "type": "allyKnockedOut",
+      "maxUses": 3
+     },
+     "actions": [
+      {
+       "type": "announce",
+       "text": "COMMITTEE RESHUFFLE",
+       "style": "phase"
+      },
+      {
+       "type": "barrier",
+       "target": "otherAllies",
+       "ofMaxHpBp": 1500
+      },
+      {
+       "type": "buff",
+       "target": "allAllies",
+       "stat": "damageBp",
+       "value": 1200,
+       "durationMs": 10000
+      }
+     ]
+    }
+   ],
+   "members": []
+  }
+ }
+}

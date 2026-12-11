@@ -6,6 +6,9 @@
 import eventSeeds from '../../content/seeds/events.json';
 import eventData from '../../content/authored/events.v1.json';
 import { BOSSES } from '../sim/run/enemies';
+import bossData from '../../content/authored/bosses.v1.json';
+import eliteData from '../../content/authored/elites.v1.json';
+import eliteSeeds from '../../content/seeds/elites.json';
 import { z } from 'zod';
 import { STAT_KEYS } from '../sim/combat/stats';
 import { WEAPONS, UNARMED } from '../sim/combat/weapons';
@@ -162,6 +165,7 @@ export function validateAuthored(): string[] {
     errors.push(`gear counts ${JSON.stringify(counts)} must be 96/60/60/13`);
   }
   errors.push(...validateEvents());
+  errors.push(...validateBossesAndElites());
   for (const b of BOSSES) if (!GEAR.get(b.mythic) || GEAR.get(b.mythic)!.rarity !== 'mythic') errors.push(`${b.id}: mythic ${b.mythic} missing`);
   return errors;
 }
@@ -179,7 +183,14 @@ const EventEffectSchema: z.ZodType<unknown> = z.lazy(() =>
     z.object({ type: z.literal('gear'), rarity: z.enum(['any', 'common', 'uncommon', 'rare', 'legendary']) }),
     z.object({ type: z.literal('asset'), rarity: z.string() }),
     z.object({ type: z.literal('policy') }),
-    z.object({ type: z.literal('candidate'), developed: z.number().int().min(0).max(1) }),
+    z.object({ type: z.literal('candidate'), developed: z.number().int().min(0).max(1), unique: z.boolean().optional() }),
+    z.object({ type: z.literal('upgradeGear') }),
+    z.object({ type: z.literal('capacity'), bp: z.number().int().min(1).max(3000) }),
+    z.object({ type: z.literal('replacePlan') }),
+    z.object({ type: z.literal('replacePolicy') }),
+    z.object({ type: z.literal('mp'), amount: z.number().int().min(1).max(3) }),
+    z.object({ type: z.literal('refundSkills') }),
+    z.object({ type: z.literal('dismissTopSalary'), severanceBp: z.number().int().min(0).max(10000) }),
     z.object({ type: z.literal('delayed'), inFloors: z.number().int().min(1).max(10), text: z.string().min(1), effects: z.array(EventEffectSchema).min(1) }),
     z.object({ type: z.literal('loanOffer') }),
     z.object({ type: z.literal('eliteOffer') }),
@@ -208,6 +219,80 @@ function validateEvents(): string[] {
         }
       }
     }
+  }
+  return errors;
+}
+
+// ---------------------------------------------------------------- bosses and elites (M5)
+// Exclusive mechanics: their action vocabulary is a superset of the player one and is
+// only accepted here, so player content can never use boss-only actions (GEN-06).
+const BOSS_SELECTOR = z.enum([...SELECTOR.options, 'otherAllies', 'weakestOtherAlly', 'highestSalaryEnemy', 'highestThreatEnemy', 'lowestHpEnemy', 'backlineEnemies'] as [string, ...string[]]);
+const DEPT = z.enum(['SALES', 'SECURITY', 'IT', 'HR', 'ACCOUNTING', 'MARKETING']);
+const PERS = z.enum(['AGGRESSOR', 'OPPORTUNIST', 'CHALLENGER', 'ASSASSIN', 'GUARDIAN', 'STRATEGIST', 'COWARD', 'WILDCARD']);
+const BossTrigger = z.union([Trigger, z.object({ type: z.literal('allyKnockedOut'), maxUses: z.number().int().min(1).max(6) })]);
+const BossAction: z.ZodType<unknown> = z.lazy(() =>
+  z.union([
+    z.object({ type: z.enum(['damage', 'heal', 'barrier', 'status', 'buff', 'cleanse', 'interrupt']), target: BOSS_SELECTOR }).passthrough(),
+    Action,
+    z.object({ type: z.literal('announce'), text: z.string().min(1).max(60), style: z.enum(['phase', 'telegraph', 'arena', 'boss']) }),
+    z.object({ type: z.literal('telegraph'), text: z.string().min(1).max(60), delayMs: z.number().int().min(500).max(5000), actions: z.array(BossAction).min(1) }),
+    z.object({ type: z.literal('summon'), count: z.number().int().min(1).max(3), maxAlive: z.number().int().min(1).max(6), summon: z.object({ name: z.string().min(1), department: DEPT, personality: PERS, weaponId: z.string().nullable(), rank: z.literal('intern'), statBp: z.number().int().min(1000).max(9000) }) }),
+    z.object({ type: z.literal('sacrifice'), healOfVictimMaxHpBp: z.number().int().min(0).max(10000), buffs: z.array(z.object({ stat: STAT, value: int, durationMs: pos })) }),
+    z.object({ type: z.literal('debuffTopStat'), target: BOSS_SELECTOR, stats: z.array(STAT).min(1), fractionBp: z.number().int().min(1).max(5000), maxValue: pos, durationMs: z.number().int().min(500).max(10000) }),
+    z.object({ type: z.literal('suppressSynergy'), target: BOSS_SELECTOR, fractionBp: z.number().int().min(1).max(5000), durationMs: z.number().int().min(500).max(10000) }),
+    z.object({ type: z.literal('adapt'), resistBp: z.number().int().min(1).max(6000), durationMs: pos }),
+    z.object({ type: z.literal('healCut'), target: BOSS_SELECTOR, bp: z.number().int().min(1).max(7000), durationMs: z.number().int().min(500).max(10000) }),
+    z.object({ type: z.literal('payrollPressure'), stat: STAT, perPctOverBp: pos, maxBp: z.number().int().min(1).max(3000), durationMs: pos }),
+    z.object({ type: z.literal('scaleWithAllies'), stat: STAT, perAllyValue: int, durationMs: pos }),
+  ]),
+);
+const BossAbility = z.object({ id: z.string().min(1), name: z.string().min(1), trigger: BossTrigger, actions: z.array(BossAction).min(1), radius: pos.optional() });
+
+function validateBossesAndElites(): string[] {
+  const errors: string[] = [];
+  const weaponOk = (id: string | null) => id === null || WEAPONS.has(id);
+  const checkAbilities = (where: string, list: unknown[]) => {
+    const ids = new Set<string>();
+    for (const a of list) {
+      const r = BossAbility.safeParse(a);
+      if (!r.success) errors.push(`${where}: ${r.error.issues.slice(0, 3).map((x) => `${x.path.join('.')} ${x.message}`).join('; ')}`);
+      const id = (a as { id: string }).id;
+      if (ids.has(id)) errors.push(`${where}: duplicate ability id ${id}`);
+      ids.add(id);
+      JSON.stringify(a, (k, v) => {
+        if (k === 'summon' && v && typeof v === 'object' && !weaponOk((v as { weaponId: string | null }).weaponId)) errors.push(`${where}: summon weapon ${(v as { weaponId: string }).weaponId} unknown`);
+        return v;
+      });
+    }
+  };
+  const bosses = bossData.bosses as Record<string, { champion: { weaponId: string | null; department: string }; threats: string[]; abilities: unknown[]; rematch: unknown[]; members?: Array<{ weaponId: string | null; abilities: unknown[] }> }>;
+  for (const b of BOSSES) {
+    const d = bosses[b.id];
+    if (!d) {
+      errors.push(`${b.id}: no authored mechanics`);
+      continue;
+    }
+    if (!weaponOk(d.champion.weaponId)) errors.push(`${b.id}: champion weapon ${d.champion.weaponId} unknown`);
+    if (!DEPT.safeParse(d.champion.department).success) errors.push(`${b.id}: bad department`);
+    if (d.threats.length < 2) errors.push(`${b.id}: needs at least two disclosed threats`);
+    const phases = (d.abilities as Array<{ trigger: { type: string } }>).filter((a) => a.trigger.type === 'selfLowHpOnce').length;
+    if (phases < 2) errors.push(`${b.id}: needs at least two HP phases (D-068)`);
+    const telegraphs = JSON.stringify(d.abilities).match(/"telegraph"/g)?.length ?? 0;
+    if (telegraphs < 1) errors.push(`${b.id}: needs a telegraphed signature move`);
+    checkAbilities(b.id, [...d.abilities, ...d.rematch, ...(d.members ?? []).flatMap((m) => m.abilities)]);
+    for (const m of d.members ?? []) if (!weaponOk(m.weaponId)) errors.push(`${b.id}: member weapon ${m.weaponId} unknown`);
+    if (!b.fixedFinale && d.rematch.length < 1) errors.push(`${b.id}: needs a rematch enhancement`);
+  }
+  const elites = eliteData.elites as Record<string, { threats: string[]; leader: unknown[]; members: unknown[] }>;
+  for (const e of eliteSeeds as Array<{ id: string }>) {
+    const d = elites[e.id];
+    if (!d) {
+      errors.push(`${e.id}: no authored mechanics`);
+      continue;
+    }
+    if (!d.threats.length) errors.push(`${e.id}: threats must be disclosed`);
+    if (!d.leader.length) errors.push(`${e.id}: needs an exclusive mechanic`);
+    checkAbilities(e.id, [...d.leader, ...d.members]);
   }
   return errors;
 }
