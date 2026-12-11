@@ -28,10 +28,10 @@
   },
   {
     "id": "DIFF-04",
-    "name": "Overtime",
+    "name": "Crunch Time",
     "stage": "seed",
     "direction": "Stricter combat",
-    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "source": "GDD META-002 / CONTENT_BIBLE §10; renamed from \"Overtime\" (D-019)",
     "reviewFlags": [],
     "tier": 4
   },

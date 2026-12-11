@@ -190,7 +190,7 @@
     "id": "UNQ-012",
     "name": "Linus — The Engineer",
     "stage": "seed",
-    "direction": "Fixed identity; signature Engineer",
+    "direction": "Fixed identity; signature Overengineered",
     "source": "CONTENT_REGISTER UNQ-012",
     "reviewFlags": [],
     "department": "DEPT-IT",
@@ -360,7 +360,7 @@
     "id": "UNQ-022",
     "name": "Warren — The Investor",
     "stage": "seed",
-    "direction": "Fixed identity; signature Capital Reserve",
+    "direction": "Fixed identity; signature War Chest",
     "source": "CONTENT_REGISTER UNQ-022",
     "reviewFlags": [],
     "department": "DEPT-ACCOUNTING",
@@ -409,13 +409,11 @@
   },
   {
     "id": "UNQ-025",
-    "name": "Enron Eric — The Creative Accountant",
+    "name": "Off-Books Eric — The Creative Accountant",
     "stage": "seed",
     "direction": "Fixed identity; signature Creative Ledger",
-    "source": "CONTENT_REGISTER UNQ-025",
-    "reviewFlags": [
-      "real company name; clearance review (flagged in register)"
-    ],
+    "source": "CONTENT_REGISTER UNQ-025; renamed from \"Enron Eric — The Creative Accountant\" (D-019)",
+    "reviewFlags": [],
     "department": "DEPT-ACCOUNTING",
     "personality": "PERS-WILDCARD",
     "startingTraits": [
@@ -445,13 +443,11 @@
   },
   {
     "id": "UNQ-027",
-    "name": "Banksy Bob — The Creative Genius",
+    "name": "Graffiti Bob — The Creative Genius",
     "stage": "seed",
     "direction": "Fixed identity; signature Unconventional Genius",
-    "source": "CONTENT_REGISTER UNQ-027",
-    "reviewFlags": [
-      "real artist name; clearance review (flagged in register)"
-    ],
+    "source": "CONTENT_REGISTER UNQ-027; renamed from \"Banksy Bob — The Creative Genius\" (D-019)",
+    "reviewFlags": [],
     "department": "DEPT-MARKETING",
     "personality": "PERS-WILDCARD",
     "startingTraits": [
@@ -503,7 +499,7 @@
     "direction": "Fixed identity; signature PR Disaster",
     "source": "CONTENT_REGISTER UNQ-030",
     "reviewFlags": [
-      "meme name; keep per humor direction, confirm"
+      "kept on purpose (D-006 go-hard humor, approved 2026-12-11)"
     ],
     "department": "DEPT-MARKETING",
     "personality": "PERS-WILDCARD",

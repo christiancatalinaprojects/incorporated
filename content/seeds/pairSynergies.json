@@ -145,10 +145,10 @@
   },
   {
     "id": "SYN-PAIR-HR-ACCOUNTING",
-    "name": "Employee Benefits",
+    "name": "Total Rewards Package",
     "stage": "seed",
     "direction": "Eligible treatment costs reduced",
-    "source": "CONTENT_BIBLE §4",
+    "source": "CONTENT_BIBLE §4; renamed from \"Employee Benefits\" (D-019)",
     "reviewFlags": [],
     "departments": [
       "DEPT-HR",

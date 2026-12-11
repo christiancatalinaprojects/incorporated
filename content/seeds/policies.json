@@ -81,10 +81,10 @@
   },
   {
     "id": "POL-009",
-    "name": "Conflict Resolution",
+    "name": "Mediation Program",
     "stage": "seed",
     "direction": "Eligible event conflict mitigation",
-    "source": "CONTENT_REGISTER POL-009",
+    "source": "CONTENT_REGISTER POL-009; renamed from \"Conflict Resolution\" (D-019)",
     "reviewFlags": [],
     "category": "HR",
     "primaryHealthPlan": false

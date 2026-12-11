@@ -31,10 +31,10 @@
   },
   {
     "id": "BOSS-MICROMANAGER",
-    "name": "Micromanager",
+    "name": "The Taskmaster",
     "stage": "seed",
     "direction": "Marks target, accelerates subordinates",
-    "source": "CONTENT_BIBLE §7",
+    "source": "CONTENT_BIBLE §7; renamed from \"Micromanager\" (D-019)",
     "reviewFlags": [],
     "mythic": "MYTH-CLIPBOARD-OF-AUTHORITY",
     "fixedFinale": false
@@ -46,7 +46,7 @@
     "direction": "Interrupts and suppresses department abilities",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [
-      "meme name; keep per humor direction, confirm"
+      "kept on purpose (D-006 go-hard humor, approved 2026-12-11)"
     ],
     "mythic": "MYTH-MANAGER-SUMMONER",
     "fixedFinale": false
@@ -68,7 +68,7 @@
     "direction": "Legendary equipment, emergency shield",
     "source": "CONTENT_BIBLE §7",
     "reviewFlags": [
-      "meme term; keep per humor direction, confirm"
+      "kept on purpose (D-006 go-hard humor, approved 2026-12-11)"
     ],
     "mythic": "MYTH-DADDYS-CREDIT-CARD",
     "fixedFinale": false

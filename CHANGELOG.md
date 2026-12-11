@@ -12,3 +12,4 @@ Rows are appended in the same column order. Versions are internal engineering bu
 | 0.1.0 | 2026-12-11 | M0 | Content schema registry, 1,117 seed entries from register/bible, validator with locked counts and references | TECH-002, QA §3 | content/catalog.test.ts |
 | 0.1.0 | 2026-12-11 | M0 | Traceability generator, decision log, architecture doc, rename proposals batch 1 | CLAUDE.md §3 | — |
 | 0.1.0 | 2026-12-11 | M0 | Placeholder app shell with landscape-only rotate screen | D-004 | — |
+| 0.1.1 | 2026-12-11 | M0 | Applied approved rename batch 1 (18 names, IDs unchanged); tier 4 "Crunch Time"; 0 name collisions remain | D-019, D-020 | content/catalog.test.ts |

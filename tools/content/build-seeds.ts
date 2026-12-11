@@ -599,6 +599,57 @@ const catalogs = {
   difficultyTiers,
   researchDepts,
 };
+// ---------- approved renames (RENAME_PROPOSALS batch 1, approved 2026-12-11, D-019) ----------
+// IDs never change; only display names. Spec names are kept in `source` notes.
+const RENAMES: Record<string, string> = {
+  'MPATH-ACCOUNTING-AUDITOR': 'Controller',
+  'MPATH-MARKETING-INFLUENCER': 'Trendsetter',
+  'BOSS-MICROMANAGER': 'The Taskmaster',
+  'MPATH-SECURITY-GUARDIAN': 'Protector',
+  'SIG-022': 'War Chest',
+  'POL-009': 'Mediation Program',
+  'ENM-059': 'Governance Committee',
+  'ELT-010': 'Mandatory Team-Building Offsite',
+  'SIG-012': 'Overengineered',
+  'AST-112': 'Catered Lunch Program',
+  'DIFF-04': 'Crunch Time',
+  'SYN-PAIR-HR-ACCOUNTING': 'Total Rewards Package',
+  'WPN-044': 'Shaken Soda Can',
+  'UNQ-025': 'Off-Books Eric — The Creative Accountant',
+  'UNQ-027': 'Graffiti Bob — The Creative Genius',
+  'WPN-011': 'Plasma Blade',
+  'WPN-018': 'Fists of Fiscal Fury',
+  'WPN-006': 'Bargain-Bin Thunder Hammer',
+};
+const KEPT_ON_PURPOSE = 'kept on purpose (D-006 go-hard humor, approved 2026-12-11)';
+type Named = { id: string; name: string; source: string; reviewFlags: string[]; direction: string };
+const applied = new Set<string>();
+for (const rows of Object.values({
+  departments, weaponFamilies, abilities, personalities, statuses, reactions, weapons, outfits, accessories,
+  mythics, traits, signatures, uniques, masteryPaths, masteryUpgrades, assets, policies, healthPlans,
+  managementSpecs, managementBranches, skills, deptSynergies, pairSynergies, familySynergies, environments,
+  enemies, elites, bosses, events, difficultyTiers, researchDepts,
+}) as Named[][]) {
+  for (const r of rows) {
+    const to = RENAMES[r.id];
+    if (to) {
+      r.source = `${r.source}; renamed from "${r.name}" (D-019)`;
+      r.name = to;
+      r.reviewFlags = [];
+      applied.add(r.id);
+    } else if (r.reviewFlags.some((f) => f.includes('keep per humor direction'))) {
+      r.reviewFlags = [KEPT_ON_PURPOSE];
+    }
+  }
+}
+const missing = Object.keys(RENAMES).filter((id) => !applied.has(id));
+if (missing.length) throw new Error(`renames target unknown IDs: ${missing.join(', ')}`);
+// Unique directions mention their signature's name; refresh after renames.
+const sigName = new Map((signatures as Named[]).map((s) => [s.id, s.name]));
+for (const u of uniques as Array<Named & { signature: string }>) {
+  u.direction = `Fixed identity; signature ${sigName.get(u.signature)}`;
+}
+
 mkdirSync(OUT, { recursive: true });
 for (const [name, rows] of Object.entries(catalogs)) {
   writeFileSync(join(OUT, `${name}.json`), JSON.stringify(rows, null, 2) + '\n');

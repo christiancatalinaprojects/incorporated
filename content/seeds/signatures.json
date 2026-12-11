@@ -100,10 +100,10 @@
   },
   {
     "id": "SIG-012",
-    "name": "Engineer",
+    "name": "Overengineered",
     "stage": "seed",
     "direction": "upgraded weapon output",
-    "source": "CONTENT_REGISTER UNQ-012",
+    "source": "CONTENT_REGISTER UNQ-012; renamed from \"Engineer\" (D-019)",
     "reviewFlags": [],
     "unique": "UNQ-012"
   },
@@ -190,10 +190,10 @@
   },
   {
     "id": "SIG-022",
-    "name": "Capital Reserve",
+    "name": "War Chest",
     "stage": "seed",
     "direction": "bounded cash-based combat scaling",
-    "source": "CONTENT_REGISTER UNQ-022",
+    "source": "CONTENT_REGISTER UNQ-022; renamed from \"Capital Reserve\" (D-019)",
     "reviewFlags": [],
     "unique": "UNQ-022"
   },

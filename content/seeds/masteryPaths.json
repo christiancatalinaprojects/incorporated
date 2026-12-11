@@ -28,10 +28,10 @@
   },
   {
     "id": "MPATH-SECURITY-GUARDIAN",
-    "name": "Guardian",
+    "name": "Protector",
     "stage": "seed",
     "direction": "Security mastery path",
-    "source": "CONTENT_BIBLE §6",
+    "source": "CONTENT_BIBLE §6; renamed from \"Guardian\" (D-019)",
     "reviewFlags": [],
     "department": "DEPT-SECURITY"
   },
@@ -118,10 +118,10 @@
   },
   {
     "id": "MPATH-ACCOUNTING-AUDITOR",
-    "name": "Auditor",
+    "name": "Controller",
     "stage": "seed",
     "direction": "Accounting mastery path",
-    "source": "CONTENT_BIBLE §6",
+    "source": "CONTENT_BIBLE §6; renamed from \"Auditor\" (D-019)",
     "reviewFlags": [],
     "department": "DEPT-ACCOUNTING"
   },
@@ -136,10 +136,10 @@
   },
   {
     "id": "MPATH-MARKETING-INFLUENCER",
-    "name": "Influencer",
+    "name": "Trendsetter",
     "stage": "seed",
     "direction": "Marketing mastery path",
-    "source": "CONTENT_BIBLE §6",
+    "source": "CONTENT_BIBLE §6; renamed from \"Influencer\" (D-019)",
     "reviewFlags": [],
     "department": "DEPT-MARKETING"
   },

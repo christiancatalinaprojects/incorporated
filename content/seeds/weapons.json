@@ -66,13 +66,11 @@
   },
   {
     "id": "WPN-006",
-    "name": "Mjölnir Knockoff",
+    "name": "Bargain-Bin Thunder Hammer",
     "stage": "seed",
     "direction": "Large bounded impact with shock",
-    "source": "CONTENT_REGISTER WPN-006",
-    "reviewFlags": [
-      "evokes Marvel/mythology IP; clearance review"
-    ],
+    "source": "CONTENT_REGISTER WPN-006; renamed from \"Mjölnir Knockoff\" (D-019)",
+    "reviewFlags": [],
     "slot": "weapon",
     "family": "FAM-BLUNT",
     "group": null,
@@ -133,13 +131,11 @@
   },
   {
     "id": "WPN-011",
-    "name": "Energy Sword",
+    "name": "Plasma Blade",
     "stage": "seed",
     "direction": "Penetrating arc",
-    "source": "CONTENT_REGISTER WPN-011",
-    "reviewFlags": [
-      "term strongly associated with Halo; clearance review"
-    ],
+    "source": "CONTENT_REGISTER WPN-011; renamed from \"Energy Sword\" (D-019)",
+    "reviewFlags": [],
     "slot": "weapon",
     "family": "FAM-BLADE",
     "group": null,
@@ -226,13 +222,11 @@
   },
   {
     "id": "WPN-018",
-    "name": "Fists of Fury",
+    "name": "Fists of Fiscal Fury",
     "stage": "seed",
     "direction": "Bounded multi-hit combo",
-    "source": "CONTENT_REGISTER WPN-018",
-    "reviewFlags": [
-      "film title; clearance review"
-    ],
+    "source": "CONTENT_REGISTER WPN-018; renamed from \"Fists of Fury\" (D-019)",
+    "reviewFlags": [],
     "slot": "weapon",
     "family": "FAM-UNARMED",
     "group": null,
@@ -566,13 +560,11 @@
   },
   {
     "id": "WPN-044",
-    "name": "Pressure Cooker",
+    "name": "Shaken Soda Can",
     "stage": "seed",
     "direction": "Delayed fictional burst",
-    "source": "CONTENT_REGISTER WPN-044",
-    "reviewFlags": [
-      "real-world bombing association; rename recommended"
-    ],
+    "source": "CONTENT_REGISTER WPN-044; renamed from \"Pressure Cooker\" (D-019)",
+    "reviewFlags": [],
     "slot": "weapon",
     "family": "FAM-EXPLOSIVE",
     "group": null,

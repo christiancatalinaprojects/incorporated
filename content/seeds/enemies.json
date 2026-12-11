@@ -523,10 +523,10 @@
   },
   {
     "id": "ENM-059",
-    "name": "Corporate Governance",
+    "name": "Governance Committee",
     "stage": "seed",
     "direction": "HR/Accounting",
-    "source": "CONTENT_REGISTER ENM-059",
+    "source": "CONTENT_REGISTER ENM-059; renamed from \"Corporate Governance\" (D-019)",
     "reviewFlags": [],
     "environment": "ENV-BOARDROOM"
   },

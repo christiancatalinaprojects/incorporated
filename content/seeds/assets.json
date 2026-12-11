@@ -1111,10 +1111,10 @@
   },
   {
     "id": "AST-112",
-    "name": "Team Lunch",
+    "name": "Catered Lunch Program",
     "stage": "seed",
     "direction": "Support",
-    "source": "CONTENT_REGISTER AST-112",
+    "source": "CONTENT_REGISTER AST-112; renamed from \"Team Lunch\" (D-019)",
     "reviewFlags": [],
     "category": "Employee Benefits",
     "rarity": null
