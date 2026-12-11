@@ -11,7 +11,10 @@ import { addGear, equip } from './gear';
 import { generateCandidate, hire } from './recruit';
 import { uniqueChanceBp } from './shop';
 import { UNIQUES } from './content';
-import { generateUnique, type Employee } from './employee';
+import { DEPARTMENTS, generateUnique, type Employee } from './employee';
+import type { Department } from '../combat/types';
+
+const FRONTLINE: Department[] = ['SALES', 'SECURITY', 'MARKETING'];
 
 export const MANAGEMENT_SPECS = Object.keys(ECONOMY.starts).sort();
 
@@ -38,6 +41,16 @@ export function startingTeamOptions(spec: string, seed: number): { company: Comp
   const options: Employee[][] = [];
   for (let o = 0; o < ECONOMY.startingTeamOptions; o++) {
     const team: Employee[] = [];
+    // D-062: every option has distinct departments (up to six) and at least one frontline
+    // department (Sales/Security/Marketing), so no starting choice is unplayable on floor 1.
+    const plan = withStream(c.rng, 'recruitment', (rng) => {
+      const order = rng.shuffle([...DEPARTMENTS]);
+      const front = order.findIndex((d) => FRONTLINE.includes(d));
+      const target = cfg.employees > 1 ? 1 : 0;
+      if (front !== target) [order[target], order[front]] = [order[front]!, order[target]!]; // slot 0 may become a unique
+      return order;
+    });
+    c = { ...c, rng: plan.bank };
     for (let i = 0; i < cfg.employees; i++) {
       const roll = withStream(c.rng, 'recruitment', (rng) => rng.chanceBp(Math.floor(uniqueChanceBp(c) / 2)));
       c = { ...c, rng: roll.bank };
@@ -51,7 +64,7 @@ export function startingTeamOptions(spec: string, seed: number): { company: Comp
         c = { ...c, seq: { ...c.seq, employee: seq + 1 } };
         team.push(e);
       } else {
-        const g = generateCandidate(c);
+        const g = generateCandidate(c, { department: plan.value[i % plan.value.length] });
         c = g.company;
         team.push(g.candidate);
       }

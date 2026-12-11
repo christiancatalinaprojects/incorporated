@@ -1,0 +1,44 @@
+policy=reasonable seeds/start=16 runs=96  wall=46.2s
+
+act  kind      fights  win%   KO/emp/won-fight  median s  p90 s
+  1  standard     192    97               1.8      19.5   31.1
+  1  elite         54    94               3.6      16.9   29.2
+  1  boss          88    97               5.0      13.7   25.3
+  2  standard     185    96               0.8      21.5   43.0
+  2  elite         50    92               2.6      30.0   53.7
+  2  boss          74   100               0.0      16.5   31.2
+  3  standard     155    99               1.9      22.7   47.1
+  3  elite         38    97               3.9      24.2   45.0
+  3  boss          72    86               5.1      26.8   67.5
+  4  standard     123    93               3.3      23.4   38.2
+  4  elite         32   100               5.9      30.9   51.2
+  4  boss          53    94               1.6      24.8   44.8
+  5  standard      93    99               0.9      20.7   39.4
+  5  elite         29    90               0.0      32.8   66.7
+  5  boss          46   100               0.6      18.2   37.8
+  6  standard      86    99               0.0      24.5   72.7
+  6  elite         36    89               0.8      33.4   45.1
+  6  boss          41    98               1.8      26.8   64.0
+  7  standard      90    97               0.8      31.6   63.0
+  7  elite         11    82               2.2      58.5   80.4
+  7  boss          35    97               1.3      38.8   61.4
+  8  standard      60    93               2.3      26.5   62.3
+  8  elite         31    68               0.0      39.5   69.4
+  8  boss          20    95               1.0      27.8   76.9
+  9  standard      40    98               2.5      26.5   47.5
+  9  elite          7   100               0.0      30.9   69.5
+  9  boss          18    83               7.1      32.4   47.9
+ 10  standard      28    93               0.6      40.2   71.6
+ 10  elite          8    88               0.0      37.2  102.4
+ 10  boss          12    92               0.0      39.4   60.6
+
+start                    reach-act(p50)  victory%  reasons
+CAPITALIST                            7        13  {"elite_defeat":5,"combat_defeat":6,"board_defeated":2,"boss_defeat":3}
+ENTREPRENEUR                          9        31  {"elite_defeat":4,"board_defeated":5,"combat_defeat":4,"boss_defeat":3}
+INNOVATOR                             3         0  {"elite_defeat":4,"combat_defeat":6,"boss_defeat":6}
+MICROMANAGER                          8        19  {"elite_defeat":3,"combat_defeat":8,"board_defeated":3,"boss_defeat":2}
+NEPOTIST                              4         6  {"elite_defeat":4,"combat_defeat":7,"board_defeated":1,"boss_defeat":4}
+PEOPLE-PERSON                         4         0  {"elite_defeat":8,"combat_defeat":3,"boss_defeat":5}
+
+KO per employee per won fight (all): 1.9%  (D-052 target ≈5%)
+fired/run 0.04  incidents/run 0.79  sim ms/run p50 280

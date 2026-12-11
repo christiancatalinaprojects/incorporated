@@ -1,4 +1,4 @@
-# Architecture (M0)
+# Architecture (M0, updated M4)
 
 Answers CLAUDE.md "Before changing code" §2: stack and rationale, offline caching, simulation/render separation, test runner, data validation, asset pipeline and desktop path. Label: **DELEGATED** (Claude's call), reversible unless noted.
 
@@ -23,7 +23,8 @@ src/sim/       pure deterministic core — no DOM, no clock, no Math.random, no 
   core/        rng (seeded streams), fixed-point math
   economy/     money, ledger, payroll   (M3 adds shops, healthcare, loans)
   combat/      (M1) fixed-tick battle engine, effects, statuses
-  run/         (M4) floor state machine, generation
+  company/     (M2–M3) employees, gear, progression, discipline, economy, shops, management
+  run/         (M4) act generator, enemy companies, events/incidents, run state machine, saves, autoplay bot
 src/content/   schemas, validation, loaders (shared by tools, tests and the game)
 src/app/       presentation: renderer, UI, audio, input — consumes sim output only
 tools/         node scripts: content build/validate, traceability, headless simulation
@@ -63,6 +64,10 @@ Layouts target 16:9 down to phone landscape (~640×360 CSS px). Portrait orienta
 | Profile | reputation ledger, unlocks, alumni, achievements, tier unlocks, settings, local records, completed run IDs | `schemaVersion` |
 | Run save (one per slot) | runId, masterSeed, `RngBank` (10 stream states), contentVersion, phase, roster, ledger, payroll entries, debts, ownership indexes, pending offers/choices, scheduled consequences, combat checkpoint | `schemaVersion` + `contentVersion` pinned at run start |
 | Journal | monotonic `revision`, last committed transaction key | detects stale tabs and half-written commits |
+
+**As built in M4.** `src/sim/run/save.ts` writes `{format, version, content, checksum, savedFloor, body}`; the body is the whole `RunState` (company, RNG bank, act plan, pending battle with its fixed seed, offers, scheduled consequences, committed encounter keys, claimed award IDs). `src/app/game/store.ts` keeps `current` + `backup` in one IndexedDB store (localStorage if IndexedDB is unavailable). Profile records and the journal arrive with meta progression in M7.
+
+**Run flow.** `src/sim/run/run.ts` is a pure state machine: elevator → (incident) → encounter | event | shop | agency | maintenance | policy vendor → report/rewards → (optional elite) → boss payday → next floor; emergencies interrupt and resume. `fight()` simulates from `battleSetup()`; the UI replays the identical setup and its trace hash must match, so presentation can't change an outcome.
 
 - Every committed decision writes a new revision atomically (single IndexedDB transaction). On load, an incomplete journal entry is rolled back, never half-applied.
 - A run resumes against the content snapshot it started with; content updates never silently change an in-progress run.

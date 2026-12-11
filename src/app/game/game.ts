@@ -1,0 +1,539 @@
+/**
+ * Playable run UI (M4 checkpoint, D-060 early corporate style). One controller owns the
+ * RunState; every user action maps to a pure sim transition, then the screen re-renders
+ * and the run autosaves. Presentation never decides outcomes: battles replay the exact
+ * BattleSetup the sim commits (fight() verifies the trace hash).
+ */
+import { Battle } from '../../sim/combat/battle';
+import type { BattleResult, UnitSpec } from '../../sim/combat/types';
+import { findEmployee, workforceCapOf, type Company } from '../../sim/company/company';
+import { GEAR } from '../../sim/company/content';
+import { dismiss } from '../../sim/company/discipline';
+import { salaryOf, type Employee } from '../../sim/company/employee';
+import { emergencyOptions, forecast, inEmergency } from '../../sim/company/finance';
+import { equip, previewEquip, sell, unequip, upgrade } from '../../sim/company/gear';
+import { buySkill } from '../../sim/company/management';
+import { promote, resolveLevelOffer, resolveMastery, startMastery } from '../../sim/company/progression';
+import { agencyHireCost, buy, hireFromAgency, reroll, rerollCost } from '../../sim/company/shop';
+import { MANAGEMENT_SPECS, commitStart, startConfig, startingTeamOptions } from '../../sim/company/start';
+import { hireCost } from '../../sim/company/employee';
+import { EVENTS, choiceAvailable, choiceCost } from '../../sim/run/events';
+import * as R from '../../sim/run/run';
+import type { RunState } from '../../sim/run/run';
+import { deserializeRun, serializeRun } from '../../sim/run/save';
+import { BattleRenderer, type RenderOptions } from '../battle/renderer';
+import {
+  FLOOR_ICON, FLOOR_LABEL, archetypeName, assetName, bossBlurb, bossName, deptName, envName, esc, gearName, money, pct, persName, planBlurb, planName, policyName, rankName, specBlurb, specName, traitName, traitPolarity,
+} from './fmt';
+import { corporate, dashboard, inventory, personnel } from './panels';
+import { saves } from './store';
+import eventSeeds from '../../../content/seeds/events.json';
+
+type Tab = 'floor' | 'personnel' | 'inventory' | 'corporate' | 'log';
+type Setup = { spec: string; seed: number; name: string; options: Employee[][]; company: Company; pick: number };
+
+const MANAGE_PHASES: R.Phase[] = ['elevator', 'shop', 'agency', 'maintenance', 'policyVendor', 'eventResult', 'encounter', 'report', 'eliteOffer'];
+const EVENT_TEXT = new Map((eventSeeds as Array<{ id: string; direction: string }>).map((e) => [e.id, e.direction]));
+
+export class Game {
+  private run: RunState | null = null;
+  private setup: Setup | null = null;
+  private tab: Tab = 'floor';
+  private toast = '';
+  private battle: Battle | null = null;
+  private renderer: BattleRenderer | null = null;
+  private speed = 1;
+  private acc = 0;
+  private last = 0;
+  private raf = 0;
+  private hasSave = false;
+  private readonly opts: RenderOptions = { showAllNumbers: false, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches };
+
+  constructor(private readonly root: HTMLElement, private readonly openLab: () => void) {
+    root.addEventListener('click', (e) => this.onClick(e));
+    root.addEventListener('change', (e) => this.onChange(e));
+    window.addEventListener('keydown', (e) => this.onKey(e));
+  }
+
+  async start(): Promise<void> {
+    this.hasSave = !!(await saves.load());
+    this.render();
+  }
+
+  // ------------------------------------------------------------------ state changes
+
+  private apply(next: RunState, msg = ''): void {
+    if (next === this.run) {
+      if (msg) this.flash(msg);
+      return;
+    }
+    this.run = next;
+    this.toast = msg;
+    void saves.save(serializeRun(next)).then((ok) => {
+      if (!ok) this.flash('Warning: the game could not be saved on this device.');
+    });
+    this.render();
+  }
+
+  private company(op: (c: Company) => { ok: boolean; company: Company; reason?: string }, okMsg = ''): void {
+    if (!this.run) return;
+    const r = op(this.run.company);
+    if (!r.ok) return this.flash(humanReason(r.reason));
+    this.apply(R.withCompany(this.run, () => r.company), okMsg);
+  }
+
+  private flash(msg: string): void {
+    this.toast = msg;
+    const el = this.root.querySelector('#toast');
+    if (el) el.textContent = msg;
+  }
+
+  // ------------------------------------------------------------------ input
+
+  private onKey(e: KeyboardEvent): void {
+    if (!this.battle || (e.target as HTMLElement).tagName === 'INPUT') return;
+    if (e.key === ' ') {
+      e.preventDefault();
+      this.setSpeed(this.speed === 0 ? 1 : 0);
+    } else if (e.key === '1' || e.key === '2' || e.key === '4') this.setSpeed(Number(e.key));
+    else if (e.key.toLowerCase() === 'i') this.instant();
+  }
+
+  private onChange(e: Event): void {
+    const t = e.target as HTMLSelectElement;
+    if (t.dataset.equip && t.value && this.run) {
+      const inst = t.dataset.equip;
+      const pv = previewEquip(this.run.company, inst, t.value);
+      if (!pv.ok) return this.flash(humanReason(pv.reason));
+      this.company((c) => equip(c, inst, t.value), `Equipped (${money(pv.fee)} fee).`);
+    }
+    if (t.id === 'setup-spec' && this.setup) this.newSetup(t.value, this.setup.seed, this.setup.name);
+  }
+
+  private onClick(e: Event): void {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
+    if (!btn || (btn as HTMLButtonElement).disabled) return;
+    const act = btn.dataset.act!;
+    const arg = btn.dataset.arg ?? '';
+    const run = this.run;
+    switch (act) {
+      // menu & setup
+      case 'menu': return this.toMenu();
+      case 'continue': return void this.continueRun();
+      case 'new':
+        if (this.hasSave && !confirm('Start a new run? Your saved run will be replaced once the new company is incorporated.')) return;
+        return this.newSetup(MANAGEMENT_SPECS.includes('SPEC-ENTREPRENEUR') ? 'SPEC-ENTREPRENEUR' : MANAGEMENT_SPECS[0]!, (Date.now() % 1_000_000) + 1, 'Silly Goose Inc.');
+      case 'lab': this.stopBattle(); return this.openLab();
+      case 'reroll-seed': return this.setup ? this.newSetup(this.setup.spec, this.setup.seed + 1, this.readName()) : undefined;
+      case 'pick-team': if (this.setup) { this.setup.pick = Number(arg); this.render(); } return;
+      case 'begin': return this.beginRun();
+      case 'tab': this.tab = arg as Tab; return this.render();
+    }
+    if (!run) return;
+    switch (act) {
+      case 'ride': return this.apply(R.enterFloor(run));
+      case 'ack-incident': return this.apply(R.acknowledgeIncident(run));
+      case 'start-battle': return this.startBattle();
+      case 'speed': return this.setSpeed(Number(arg));
+      case 'instant': return this.instant();
+      case 'commit-battle': return this.commitBattle();
+      case 'continue-report': return this.apply(R.continueFromReport(run));
+      case 'claim': return this.apply(R.claimReward(run, arg));
+      case 'choose-event': return this.apply(R.chooseEvent(run, arg));
+      case 'hire-event': return this.apply(R.hireEventCandidate(run));
+      case 'leave': this.tab = 'floor'; return this.apply(R.leaveActivity(run));
+      case 'buy': return this.company((c) => buy(c, Number(arg)), 'Purchased.');
+      case 'reroll-shop': return this.company((c) => reroll(c), 'Shelves restocked.');
+      case 'hire-agency': return this.company((c) => hireFromAgency(c, arg), 'Hired!');
+      case 'elite-yes': return this.apply(R.answerEliteOffer(run, true));
+      case 'elite-no': return this.apply(R.answerEliteOffer(run, false));
+      case 'payday': return this.apply(R.settlePayday(run));
+      case 'em-sell': return this.apply(R.emergencySellItem(run, arg));
+      case 'em-giveup': if (confirm('Declare bankruptcy? The run ends.')) this.apply(R.tryResolveEmergency(run, true)); return;
+      case 'em-retry': return this.apply(R.tryResolveEmergency(run));
+      // management
+      case 'unequip': return this.company((c) => unequip(c, arg), 'Unequipped.');
+      case 'sell': return this.company((c) => sell(c, arg), 'Sold.');
+      case 'upgrade': return this.company((c) => upgrade(c, arg, 'maintenance'), 'Upgraded!');
+      case 'level': { const [id, offer, i] = arg.split('|'); return this.company((c) => resolveLevelOffer(c, id!, offer!, Number(i))); }
+      case 'promote': return this.company((c) => promote(c, arg), 'Promoted! Their salary went up.');
+      case 'startMastery': return this.company((c) => startMastery(c, arg));
+      case 'mastery': { const [id, ch] = arg.split('|'); return this.company((c) => resolveMastery(c, id!, ch!)); }
+      case 'dismiss': {
+        const emp = findEmployee(run.company, arg);
+        if (emp && confirm(`Dismiss ${emp.name}? Severance is paid and their gear returns to inventory.`)) this.company((c) => dismiss(c, arg), `${emp.name} was let go.`);
+        return;
+      }
+      case 'skill': return this.company((c) => buySkill(c, arg), 'Skill acquired.');
+    }
+  }
+
+  // ------------------------------------------------------------------ menu / setup
+
+  private toMenu(): void {
+    this.stopBattle();
+    this.run = null;
+    this.setup = null;
+    void saves.load().then((s) => {
+      this.hasSave = !!s;
+      this.render();
+    });
+  }
+
+  private async continueRun(): Promise<void> {
+    const text = await saves.load();
+    if (!text) return this.flash('No saved run.');
+    const r = deserializeRun(text);
+    if (!r.ok) {
+      const backup = await saves.loadBackup();
+      const b = backup ? deserializeRun(backup) : null;
+      if (b?.ok) {
+        this.run = b.run;
+        this.toast = 'The latest save was damaged; restored the previous save.';
+        return this.render();
+      }
+      return this.flash(`Save could not be loaded: ${r.errors.join('; ')}`);
+    }
+    this.run = r.run;
+    this.tab = 'floor';
+    this.render();
+  }
+
+  private readName(): string {
+    return (this.root.querySelector<HTMLInputElement>('#setup-name')?.value ?? 'Silly Goose Inc.').slice(0, 28) || 'Silly Goose Inc.';
+  }
+
+  private newSetup(spec: string, seed: number, name: string): void {
+    const s = startingTeamOptions(spec, seed);
+    this.setup = { spec, seed, name, options: s.options, company: s.company, pick: 0 };
+    this.render();
+  }
+
+  private beginRun(): void {
+    if (!this.setup) return;
+    const s = this.setup;
+    const company = { ...commitStart(s.company, s.options[s.pick]!), name: this.readName() };
+    this.setup = null;
+    this.tab = 'floor';
+    this.apply(R.newRun(company, s.seed), 'Welcome aboard. Your first stop: the Staffing Agency.');
+  }
+
+  // ------------------------------------------------------------------ battle presentation
+
+  private startBattle(): void {
+    if (!this.run) return;
+    this.battle = new Battle(R.battleSetup(this.run));
+    this.render();
+    const canvas = this.root.querySelector<HTMLCanvasElement>('#arena')!;
+    this.renderer = new BattleRenderer(canvas);
+    this.renderer.reset();
+    this.acc = 0;
+    this.last = performance.now();
+    this.setSpeed(1);
+    const frame = (now: number) => {
+      if (!this.battle || !this.renderer) return;
+      const dt = Math.min(100, now - this.last);
+      this.last = now;
+      if (!this.battle.done && this.speed > 0) {
+        this.acc += dt * this.speed;
+        while (this.acc >= 10 && this.battle.step()) {
+          this.acc -= 10;
+          this.renderer.ingest(this.battle, this.battle.drainEvents(), now, this.opts);
+        }
+        if (this.battle.done) this.renderer.ingest(this.battle, this.battle.drainEvents(), now, this.opts);
+      }
+      this.renderer.draw(this.battle, this.opts);
+      const done = this.root.querySelector<HTMLButtonElement>('#battle-done');
+      if (done && this.battle.done && done.hidden) {
+        done.hidden = false;
+        done.textContent = this.battle.result().outcome === 'victory' ? 'Victory! See report ▸' : 'Defeat… ▸';
+        done.focus();
+      }
+      this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+
+  private setSpeed(s: number): void {
+    this.speed = s;
+    this.root.querySelectorAll<HTMLButtonElement>('[data-act="speed"]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.arg) === s)));
+  }
+
+  /** Instant resolution still runs every simulation step; nothing is skipped. */
+  private instant(): void {
+    if (!this.battle || !this.renderer) return;
+    while (this.battle.step()) this.battle.drainEvents();
+    this.renderer.ingest(this.battle, this.battle.drainEvents().filter((e) => e.type === 'end'), performance.now(), this.opts);
+  }
+
+  private commitBattle(): void {
+    if (!this.run || !this.battle?.done) return;
+    const replayed: BattleResult = this.battle.result();
+    this.stopBattle();
+    this.apply(R.fight(this.run, replayed));
+  }
+
+  private stopBattle(): void {
+    cancelAnimationFrame(this.raf);
+    this.battle = null;
+    this.renderer = null;
+  }
+
+  // ------------------------------------------------------------------ rendering
+
+  private render(): void {
+    if (this.battle) return this.renderBattle();
+    if (this.setup) return this.renderSetup();
+    if (!this.run) return this.renderMenu();
+    const run = this.run;
+    const manage = MANAGE_PHASES.includes(run.phase) && !inEmergency(run.company);
+    const tabs: Array<[Tab, string]> = [['floor', `${FLOOR_ICON[floorType(run)] ?? '🏢'} Floor`], ['personnel', `👥 Personnel${pendingCount(run.company) ? ` (${pendingCount(run.company)})` : ''}`], ['inventory', '📦 Inventory'], ['corporate', '🏛 Corporate'], ['log', '🗒 Log']];
+    const body =
+      this.tab === 'personnel' ? personnel(run, manage) : this.tab === 'inventory' ? inventory(run, manage) : this.tab === 'corporate' ? corporate(run, manage) : this.tab === 'log' ? logView(run) : this.floorScreen(run);
+    this.root.innerHTML = `
+    <div class="win game">
+      <div class="titlebar">Incorporated.exe — ${esc(run.company.name)} <span class="tag-dim">internal build M4 · placeholder art</span><button class="tb-btn" data-act="menu" type="button">☰ Menu</button></div>
+      <div class="game-body">
+        ${dashboard(run)}
+        <section class="main">
+          <nav class="tabs" role="tablist">${tabs.map(([id, label]) => `<button role="tab" aria-selected="${this.tab === id}" data-act="tab" data-arg="${id}">${label}</button>`).join('')}</nav>
+          <div class="pane">${body}</div>
+        </section>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite">${esc(this.toast)}</div>
+    </div>`;
+    this.toast = '';
+  }
+
+  private renderMenu(): void {
+    this.root.innerHTML = `
+    <div class="win menu">
+      <div class="titlebar">Incorporated.exe</div>
+      <div class="menu-body">
+        <h1>INCORPORATED</h1>
+        <p class="tagline">Fifty floors. One company. Zero work–life balance.</p>
+        <div class="menu-buttons">
+          ${this.hasSave ? '<button class="primary" data-act="continue">▶ Continue run</button>' : ''}
+          <button class="${this.hasSave ? '' : 'primary'}" data-act="new">＋ New run</button>
+          <button data-act="lab">⚙ Combat Lab (internal)</button>
+        </div>
+        <p class="dim small">Internal build (M4): placeholder stick figures and copy. Your run saves automatically on this device.</p>
+      </div>
+      <div id="toast" class="toast" role="status">${esc(this.toast)}</div>
+    </div>`;
+  }
+
+  private renderSetup(): void {
+    const s = this.setup!;
+    const cfg = startConfig(s.spec);
+    const emp = (e: Employee) => `<li><strong>${esc(e.name)}</strong>${e.uniqueId ? ' ★' : ''} — ${deptName(e.department)}, ${persName(e.personality)} <span class="dim">${money(salaryOf(e))}/act</span><div class="traits">${e.traits.map((t) => `<span class="trait ${traitPolarity(t)}">${esc(traitName(t))}</span>`).join('')}</div></li>`;
+    this.root.innerHTML = `
+    <div class="win setup">
+      <div class="titlebar">New Company Registration Form <button class="tb-btn" data-act="menu" type="button">✕</button></div>
+      <div class="setup-body">
+        <fieldset><legend>1. Company</legend>
+          <label>Name <input id="setup-name" maxlength="28" value="${esc(s.name)}"></label>
+          <label>Management style <select id="setup-spec">${MANAGEMENT_SPECS.map((id) => `<option value="${id}" ${id === s.spec ? 'selected' : ''}>${specName(id)}</option>`).join('')}</select></label>
+          <p class="note"><strong>${specName(s.spec)}:</strong> ${esc(specBlurb(s.spec))}. ${cfg.employees} employees, up to ${cfg.workforceCap}, ${money(cfg.funds * 100)} starting cash, ${money(cfg.payrollCapacity * 100)}/act payroll capacity, <strong>${planName(cfg.healthPlan)}</strong> (${esc(planBlurb(cfg.healthPlan))}).</p>
+        </fieldset>
+        <fieldset><legend>2. Founding team</legend>
+          <div class="team-options">${s.options
+            .map((team, i) => `<button class="team ${s.pick === i ? 'sel' : ''}" aria-pressed="${s.pick === i}" data-act="pick-team" data-arg="${i}"><div class="team-h">Option ${String.fromCharCode(65 + i)}</div><ul>${team.map(emp).join('')}</ul></button>`)
+            .join('')}</div>
+          <button data-act="reroll-seed">↻ Different candidates</button> <span class="dim small">seed ${s.seed}</span>
+        </fieldset>
+        <div class="setup-go"><button class="primary" data-act="begin">Incorporate! ▸</button></div>
+      </div>
+    </div>`;
+  }
+
+  private renderBattle(): void {
+    const run = this.run!;
+    const b = run.battle!;
+    this.root.innerHTML = `
+    <div class="win battle">
+      <div class="titlebar">${FLOOR_ICON[b.kind === 'standard' ? 'combat' : b.kind]} Floor ${b.floor} — ${b.kind === 'boss' ? esc(bossName(b.bossId!)) : esc(archetypeName(b.archetypeId))}${b.kind === 'elite' ? ' (Elite)' : ''}</div>
+      <div class="toolbar">
+        <button data-act="speed" data-arg="0" title="Pause (Space)">❚❚</button>
+        <button data-act="speed" data-arg="1" title="1× (1)">1×</button>
+        <button data-act="speed" data-arg="2" title="2× (2)">2×</button>
+        <button data-act="speed" data-arg="4" title="4× (4)">4×</button>
+        <button data-act="instant" title="Instant resolution (I)">Instant</button>
+        <span class="grow"></span>
+        <button id="battle-done" class="primary" data-act="commit-battle" hidden>Continue ▸</button>
+      </div>
+      <canvas id="arena" aria-label="Battle arena"></canvas>
+    </div>`;
+  }
+
+  // ------------------------------------------------------------------ floor screens
+
+  private floorScreen(run: RunState): string {
+    const c = run.company;
+    switch (run.phase) {
+      case 'elevator': {
+        const p = R.nextFloorPreview(run);
+        const t = p.plan?.type ?? 'combat';
+        const actStart = p.floor % 5 === 1;
+        return `<div class="floor elevator">
+          <h2>🛗 Elevator</h2>
+          ${actStart && p.plan ? `<div class="act-card"><div class="act-h">Act ${Math.ceil(p.floor / 5)} · ${esc(envName(p.environment ?? ''))}</div><div>This act's boss: <strong>${esc(p.bossName ?? '???')}</strong> <span class="dim">— ${esc(bossBlurb(p.bossId ?? ''))}</span></div></div>` : ''}
+          <div class="next">
+            <div class="next-icon">${FLOOR_ICON[t]}</div>
+            <div><div class="next-h">Next: Floor ${p.floor} — ${FLOOR_LABEL[t]}</div>
+            ${p.plan?.archetypeId && t !== 'boss' ? `<div>Opponents: <strong>${esc(archetypeName(p.plan.archetypeId))}</strong></div>` : ''}
+            ${t === 'boss' ? `<div class="warn-t">Boss fight. Losing ends the run. Payday follows a win.</div>` : ''}
+            ${p.plan?.optionalElite ? `<div class="dim">An optional elite challenge will be offered on this floor.</div>` : ''}
+            <div class="dim small">Incident risk this floor: ${pct(p.incidentRiskBp)}. Payroll for this floor accrues when you arrive.</div></div>
+          </div>
+          ${pendingCount(c) ? `<p class="note">You have ${pendingCount(c)} pending level-up/mastery choice(s) in <button class="linkish" data-act="tab" data-arg="personnel">Personnel</button>.</p>` : ''}
+          <button class="primary big" data-act="ride">Ride to floor ${p.floor} ▸</button>
+        </div>`;
+      }
+      case 'incident':
+        return `<div class="floor"><h2>⚠ Workplace Incident</h2><p class="incident">${esc(run.incidentText ?? '')}</p><button class="primary" data-act="ack-incident">Noted ▸</button></div>`;
+      case 'encounter':
+      case 'eliteOffer': {
+        const b = run.phase === 'encounter' ? run.battle! : R.eliteOfferBattle(run)!;
+        const arch = b.archetypeId;
+        const kind = b.kind;
+        const enemy: UnitSpec[] = R.enemyFor(run, b);
+        const title = kind === 'boss' ? `♛ Boss: ${bossName(b!.bossId!)}` : kind === 'elite' ? `☠ Elite: ${archetypeName(arch)}` : `⚔ ${archetypeName(arch)}`;
+        return `<div class="floor encounter">
+          <h2>${esc(title)}</h2>
+          ${kind === 'boss' ? `<p class="dim">${esc(bossBlurb(b!.bossId!))}</p>` : ''}
+          ${kind !== 'standard' ? '<p class="warn-t">Losing this fight ends the run.</p>' : ''}
+          <div class="versus">
+            <div><h3>Your team</h3>${rosterList(c.employees.map((e) => ({ name: e.name, dept: e.department, level: e.level, rank: e.rank, hp: e.hpBp, weapon: e.slots.weapon ? gearName(c.gear.find((g) => g.instanceId === e.slots.weapon)!.defId) : 'Unarmed' })))}</div>
+            <div class="vs">VS</div>
+            <div><h3>Opponents</h3>${rosterList(enemy.map((u) => ({ name: u.name, dept: u.department, level: u.level, rank: u.rank, hp: 10000, weapon: u.weaponId ? gearName(u.weaponId) : 'Unarmed' })))}</div>
+          </div>
+          <p class="dim small">Formation is automatic. Combat is fully automatic and deterministic; speed and instant resolution never change the result.</p>
+          ${run.phase === 'encounter' ? '<button class="primary big" data-act="start-battle">Start meeting ▸</button>' : `<p>Win for a premium reward choice. You can decline safely.</p><button class="primary" data-act="elite-yes">Accept the challenge</button> <button data-act="elite-no">Decline</button>`}
+        </div>`;
+      }
+      case 'report':
+        return reportView(run);
+      case 'rewards':
+        return `<div class="floor"><h2>🏆 Choose a reward</h2><div class="choices">${run.rewardChoices
+          .map((ch) => `<button class="choice" data-act="claim" data-arg="${ch.awardId}"><div class="choice-h">${ch.kind === 'gear' ? `<span class="rarity ${GEAR.get(ch.id!)?.rarity}">${GEAR.get(ch.id!)?.rarity}</span> ${esc(gearName(ch.id!))}` : ch.kind === 'asset' ? 'Random company asset' : 'Random company policy'}</div><div class="dim small">${ch.kind === 'gear' ? GEAR.get(ch.id!)?.slot : 'Corporate upgrade'}</div></button>`)
+          .join('')}</div></div>`;
+      case 'event': {
+        const def = EVENTS.get(run.eventId!)!;
+        return `<div class="floor event"><h2>❓ ${esc(def.name)}</h2><p class="dim">${esc(EVENT_TEXT.get(def.id) ?? '')}</p>
+          <div class="choices">${def.choices
+            .map((ch) => {
+              const av = choiceAvailable(c, ch);
+              const cost = choiceCost(c, ch);
+              return `<button class="choice" data-act="choose-event" data-arg="${ch.id}" ${av.ok ? '' : 'disabled'}><div class="choice-h">${esc(ch.label)}${cost ? ` <span class="price">${money(cost)}</span>` : ''}</div>
+              <ul class="odds">${ch.outcomes.map((o) => `<li><strong>${pct(o.chanceBp)}</strong> ${esc(o.text)}</li>`).join('')}</ul>${av.ok ? '' : `<div class="bad-t small">${esc(av.reason ?? '')}</div>`}</button>`;
+            })
+            .join('')}</div></div>`;
+      }
+      case 'eventResult': {
+        const cand = run.eventCandidate;
+        return `<div class="floor"><h2>Outcome</h2><p class="outcome">${esc(run.eventOutcome?.text ?? '')}</p>${(run.eventOutcome?.log ?? []).map((l) => `<p class="dim">${esc(l)}</p>`).join('')}
+          ${cand ? `<div class="cand">${candidateCard(cand)}<button data-act="hire-event" ${c.employees.length >= workforceCapOf(c) ? 'disabled' : ''}>Hire for ${money(hireCost(cand))}</button></div>` : ''}
+          <button class="primary" data-act="leave">Continue ▸</button></div>`;
+      }
+      case 'shop':
+      case 'policyVendor': {
+        const shop = c.shop!;
+        return `<div class="floor shop"><h2>${run.phase === 'shop' ? '🛒 Office Supply Store' : '📜 Policy Consultant'}</h2>
+          <div class="offers">${shop.offers
+            .map((o) => {
+              if (o.kind === 'none' || !o.id) return `<div class="offer-card empty">Sold out</div>`;
+              const name = o.kind === 'gear' ? gearName(o.id) : o.kind === 'asset' ? assetName(o.id) : policyName(o.id);
+              const r = o.kind === 'gear' ? GEAR.get(o.id)?.rarity : '';
+              return `<div class="offer-card ${o.sold ? 'sold' : ''}"><div class="offer-kind">${o.kind}${o.kind === 'gear' ? ` · ${GEAR.get(o.id)?.slot}` : ''}</div><div class="offer-name">${r ? `<span class="rarity ${r}">${r}</span> ` : ''}${esc(name)}</div>
+                <button data-act="buy" data-arg="${o.slot}" ${o.sold || o.price > c.ledger.balance ? 'disabled' : ''}>${o.sold ? 'Sold' : money(o.price)}</button></div>`;
+            })
+            .join('')}</div>
+          <div class="row">${run.phase === 'shop' ? `<button data-act="reroll-shop" ${rerollCost(c) > c.ledger.balance ? 'disabled' : ''}>↻ Restock (${money(rerollCost(c))})</button>` : ''}
+          <span class="dim small">Payroll still owed this act: ${money(forecast(c).accrued + forecast(c).projected)}</span>
+          <span class="grow"></span><button class="primary" data-act="leave">Leave ▸</button></div></div>`;
+      }
+      case 'agency': {
+        const ag = c.agency!;
+        return `<div class="floor agency"><h2>📋 Staffing Agency</h2><p class="dim">Staff ${c.employees.length}/${workforceCapOf(c)}. New hires add to payroll from the next floor.</p>
+          <div class="cands">${ag.candidates
+            .map((cand) => `<div class="cand">${candidateCard(cand)}${ag.hired.includes(cand.id) ? '<span class="ok-t">Hired</span>' : `<button data-act="hire-agency" data-arg="${cand.id}" ${c.employees.length >= workforceCapOf(c) || agencyHireCost(c, cand) > c.ledger.balance ? 'disabled' : ''}>Hire for ${money(agencyHireCost(c, cand))}</button>`}</div>`)
+            .join('')}</div>
+          <div class="row"><span class="grow"></span><button class="primary" data-act="leave">Leave ▸</button></div></div>`;
+      }
+      case 'maintenance':
+        return `<div class="floor"><h2>🔧 Maintenance Closet</h2><p>Upgrade equipment here (also available from the Inventory tab while on this floor).</p>${inventory(run, true)}<div class="row"><span class="grow"></span><button class="primary" data-act="leave">Leave ▸</button></div></div>`;
+      case 'payday': {
+        const f = forecast(c);
+        return `<div class="floor payday"><h2>💰 Payday</h2><p>The act's payroll is due: <strong>${money(f.accrued)}</strong>. Cash on hand: ${money(c.ledger.balance)}.</p>
+          ${c.debts.some((d) => d.status === 'active' && d.dueFloor <= c.floor) ? '<p class="warn-t">A loan repayment is also due now.</p>' : ''}
+          <button class="primary big" data-act="payday">Run payroll ▸</button></div>`;
+      }
+      case 'emergency': {
+        const opts = emergencyOptions(c);
+        const owed = c.liabilities.reduce((s, l) => s + l.amount, 0);
+        return `<div class="floor emergency"><h2 class="bad-t">🚨 Financial Emergency</h2><p>Mandatory obligations of <strong>${money(owed)}</strong> can't be covered (cash ${money(c.ledger.balance)}). Only liquidation is allowed until this is resolved.</p>
+          <div class="scroll"><table class="grid"><thead><tr><th>Item</th><th>Sale value</th><th></th></tr></thead><tbody>${opts.map((o) => `<tr><td>${esc(gearName(o.defId))}</td><td>${money(o.net)}</td><td><button data-act="em-sell" data-arg="${o.instanceId}">Sell</button></td></tr>`).join('') || '<tr><td colspan="3" class="dim">Nothing left to sell.</td></tr>'}</tbody></table></div>
+          <div class="row"><button data-act="em-retry">Try to pay</button><span class="grow"></span><button class="danger" data-act="em-giveup">Declare bankruptcy</button></div></div>`;
+      }
+      case 'gameOver':
+      case 'victory':
+        return endView(run);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- helpers
+
+function floorType(run: RunState): string {
+  if (run.phase === 'encounter') return run.battle?.kind === 'standard' ? 'combat' : (run.battle?.kind ?? 'combat');
+  return run.plan?.floors.find((f) => f.floor === run.company.floor)?.type ?? 'combat';
+}
+function pendingCount(c: Company): number {
+  return c.employees.reduce((s, e) => s + e.pendingLevelOffers.length + (e.mastery.pendingOffer ? 1 : 0), 0);
+}
+function rosterList(units: Array<{ name: string; dept: string; level: number; rank: string; hp: number; weapon: string }>): string {
+  return `<ul class="roster">${units.map((u) => `<li><strong>${esc(u.name)}</strong> <span class="dim">${deptName(u.dept)} · Lv ${u.level} ${rankName(u.rank)}</span><br><span class="small">${esc(u.weapon)} · HP ${pct(u.hp)}</span></li>`).join('')}</ul>`;
+}
+function candidateCard(e: Employee): string {
+  return `<div><strong>${esc(e.name)}</strong>${e.uniqueId ? ' ★' : ''} <span class="dim">${deptName(e.department)} · ${persName(e.personality)} · Lv ${e.level}</span></div>
+  <div class="small">${money(salaryOf(e))}/act salary</div><div class="traits">${e.traits.map((t) => `<span class="trait ${traitPolarity(t)}">${esc(traitName(t))}</span>`).join('')}</div>`;
+}
+function reportView(run: RunState): string {
+  const r = run.lastResult!;
+  const rows = r.units
+    .filter((u) => u.side === 'player')
+    .map((u) => `<tr><td>${esc(u.name)}</td><td>${u.endHp}/${u.maxHp}</td><td>${u.damageDealt}</td><td>${u.healingDone}</td><td>${u.prevented}</td><td>${u.kills}</td><td>${u.knockedOut ? (u.revived ? 'KO (rehired)' : '<span class="bad-t">KO — strike</span>') : '—'}</td></tr>`)
+    .join('');
+  const recent = run.log.filter((l) => l.floor === run.company.floor).slice(-6);
+  return `<div class="floor report"><h2>${r.outcome === 'victory' ? '✅ Meeting adjourned — victory' : '❌ Defeat'}</h2>
+    <p class="dim">${(r.timeMs / 1000).toFixed(1)}s · ${r.reason.replace(/_/g, ' ')}</p>
+    <div class="scroll"><table class="grid"><thead><tr><th>Employee</th><th>HP</th><th>Damage</th><th>Healing</th><th>Prevented</th><th>Kills</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${recent.length ? `<ul class="plain">${recent.map((l) => `<li>${esc(l.text)}</li>`).join('')}</ul>` : ''}
+    <p class="small dim">Rewards, healthcare and XP have been applied. Check Personnel for level-ups.</p>
+    <button class="primary" data-act="continue-report">Continue ▸</button></div>`;
+}
+function logView(run: RunState): string {
+  return `<div class="log">${[...run.log].reverse().map((l) => `<div><span class="dim">F${l.floor}</span> ${esc(l.text)}</div>`).join('') || '<p class="dim">Nothing yet.</p>'}</div>`;
+}
+function endView(run: RunState): string {
+  const s = run.stats;
+  const won = run.phase === 'victory';
+  const reason: Record<string, string> = {
+    combat_defeat: 'Your team was defeated in a hostile takeover.', elite_defeat: 'The elite rivals were too much.', boss_defeat: 'The boss meeting did not go your way.',
+    bankrupt: 'The company went bankrupt.', loan_default: 'You defaulted on a loan — immediate bankruptcy.', all_employees_removed: 'There is nobody left on the payroll.',
+  };
+  return `<div class="floor end"><h2>${won ? '🏆 Corporate domination achieved!' : '📉 Company dissolved'}</h2>
+    <p>${won ? 'You overruled the Board of Directors on floor 50.' : esc(reason[run.outcome?.reason ?? ''] ?? run.outcome?.reason ?? '')}</p>
+    <dl class="kv"><dt>Floor reached</dt><dd>${run.company.floor}</dd><dt>Fights won</dt><dd>${s.battlesWon} (${s.elitesWon} elite, ${s.bossesWon} boss)</dd><dt>Final cash</dt><dd>${money(run.company.ledger.balance)}</dd><dt>Staff</dt><dd>${run.company.employees.length} employed, ${run.company.alumni.length} former</dd></dl>
+    <button class="primary" data-act="menu">Back to menu</button></div>`;
+}
+function humanReason(r?: string): string {
+  const map: Record<string, string> = {
+    insufficient_funds: 'Not enough cash.', financial_emergency: 'Not allowed during a financial emergency.', workforce_cap: 'No open positions (workforce cap reached).',
+    already_owned: 'You already own that.', last_employee: "You can't dismiss your last employee.", no_offer: 'That offer is gone.',
+  };
+  return r ? (map[r] ?? r.replace(/_/g, ' ')) : 'That action is not available.';
+}
+
+export { emergencyOptions };

@@ -1,0 +1,164 @@
+{
+  "version": "run-1.0.0",
+  "status": "TUNABLE (M4). Acts 1\u20134 calibrated by tools/sim/tune-enemies.ts (8 seeds \u00d7 6 starts, reasonable bot); acts 5\u201310 extrapolated (survivor samples too small) \u2014 provisional until M5 boss mechanics and M8 balance.",
+  "layout": {
+    "flexWeights": {
+      "combat": 30,
+      "event": 35,
+      "agency": 20,
+      "maintenance": 10,
+      "policyVendor": 5
+    },
+    "mandatoryEliteChanceBp": 1500,
+    "mandatoryEliteFromAct": 2,
+    "optionalEliteChanceBp": 5000,
+    "optionalEliteFromAct": 1
+  },
+  "enemies": {
+    "sizeByAct": [
+      0,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6,
+      7
+    ],
+    "levelByAct": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "endlessExtraSizeEveryActs": 3,
+    "elite": {
+      "extraSize": 1,
+      "extraLevels": 1,
+      "dmgBp": 11000,
+      "gearRarityBonus": 1,
+      "hpBpByAct": [
+        0,
+        7000,
+        6500,
+        8500,
+        10000,
+        10500,
+        10000,
+        9000,
+        9000,
+        10000,
+        10000
+      ]
+    },
+    "boss": {
+      "hpBpByAct": [
+        0,
+        7000,
+        12000,
+        13000,
+        16000,
+        20000,
+        24000,
+        26000,
+        28000,
+        28000,
+        40000
+      ],
+      "dmgBp": 11000,
+      "powerBonus": 8,
+      "defenseBonus": 6,
+      "escortsByAct": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "gearRarityBonus": 1
+    },
+    "gearRarityByAct": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4
+    ],
+    "emptySlotChanceBp": 3500,
+    "archetypeSizeStatBp": 1500,
+    "hpBpByAct": [
+      0,
+      10250,
+      8600,
+      10250,
+      8000,
+      8000,
+      8500,
+      8500,
+      8000,
+      8500,
+      9000
+    ],
+    "dmgBpByAct": [
+      0,
+      5000,
+      3000,
+      3000,
+      2700,
+      2700,
+      2700,
+      2500,
+      2300,
+      2500,
+      2700
+    ],
+    "endlessHpStepBp": 800,
+    "endlessDmgStepBp": 500,
+    "floorRampBp": [
+      0,
+      8500,
+      9300,
+      10000,
+      10700,
+      10000
+    ],
+    "largeSquadsFromAct": 2
+  },
+  "rewards": {
+    "standardGearDropBp": 3500,
+    "eliteChoices": 3,
+    "bossPolicyChoices": 2,
+    "bossChoices": 3,
+    "mythicDropBp": 2500
+  },
+  "incidents": {
+    "baseChanceBp": 250,
+    "perSurchargeBandBp": 350,
+    "traitRiskFactorBp": 1500,
+    "maxChanceBp": 2500,
+    "fineMajorByAct": 15
+  },
+  "startFloorOptionsShown": 3
+}

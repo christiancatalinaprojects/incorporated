@@ -2,7 +2,7 @@
   {
     "id": "EVT-001",
     "name": "Coffee Emergency",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buy coffee for temporary speed benefit or decline without expense",
     "source": "CONTENT_REGISTER EVT-001",
     "reviewFlags": [],
@@ -13,7 +13,7 @@
   {
     "id": "EVT-002",
     "name": "Printer Jam",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Pay repair or accept office equipment penalty, IT option",
     "source": "CONTENT_REGISTER EVT-002",
     "reviewFlags": [],
@@ -24,7 +24,7 @@
   {
     "id": "EVT-003",
     "name": "Office Birthday",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Fund celebration for morale/support benefit or save funds",
     "source": "CONTENT_REGISTER EVT-003",
     "reviewFlags": [],
@@ -35,7 +35,7 @@
   {
     "id": "EVT-004",
     "name": "Sick Day Request",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Pay eligible treatment or risk disclosed incident consequence",
     "source": "CONTENT_REGISTER EVT-004",
     "reviewFlags": [],
@@ -46,7 +46,7 @@
   {
     "id": "EVT-005",
     "name": "Lost Lanyard",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Replace item/fee or accept minor incident risk",
     "source": "CONTENT_REGISTER EVT-005",
     "reviewFlags": [],
@@ -57,7 +57,7 @@
   {
     "id": "EVT-006",
     "name": "Team Lunch",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Spend funds for temporary benefit or decline",
     "source": "CONTENT_REGISTER EVT-006",
     "reviewFlags": [],
@@ -68,7 +68,7 @@
   {
     "id": "EVT-007",
     "name": "Training Seminar",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buy development/trait opportunity or conserve cash",
     "source": "CONTENT_REGISTER EVT-007",
     "reviewFlags": [],
@@ -79,7 +79,7 @@
   {
     "id": "EVT-008",
     "name": "Desk Move",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Choose temporary formation-related benefit or retain setup",
     "source": "CONTENT_REGISTER EVT-008",
     "reviewFlags": [],
@@ -90,7 +90,7 @@
   {
     "id": "EVT-009",
     "name": "Performance Complaint",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Investigate with risk shown or accept documented consequence",
     "source": "CONTENT_REGISTER EVT-009",
     "reviewFlags": [],
@@ -101,7 +101,7 @@
   {
     "id": "EVT-010",
     "name": "Unexpected Invoice",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Pay liability or use eligible disclosed dispute option",
     "source": "CONTENT_REGISTER EVT-010",
     "reviewFlags": [],
@@ -112,7 +112,7 @@
   {
     "id": "EVT-011",
     "name": "Garage Sale",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buy discounted gear or take cash alternative",
     "source": "CONTENT_REGISTER EVT-011",
     "reviewFlags": [],
@@ -123,7 +123,7 @@
   {
     "id": "EVT-012",
     "name": "Pitch Competition",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Enter for chance of reward with disclosed risk or decline",
     "source": "CONTENT_REGISTER EVT-012",
     "reviewFlags": [],
@@ -134,7 +134,7 @@
   {
     "id": "EVT-013",
     "name": "Founders’ Dispute",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mediate with HR/trait option or accept conflict risk",
     "source": "CONTENT_REGISTER EVT-013",
     "reviewFlags": [],
@@ -145,7 +145,7 @@
   {
     "id": "EVT-014",
     "name": "Free Trial",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Accept temporary software benefit with known later cost or decline",
     "source": "CONTENT_REGISTER EVT-014",
     "reviewFlags": [],
@@ -156,7 +156,7 @@
   {
     "id": "EVT-015",
     "name": "First Hire",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recruit candidate or preserve funds",
     "source": "CONTENT_REGISTER EVT-015",
     "reviewFlags": [],
@@ -167,7 +167,7 @@
   {
     "id": "EVT-016",
     "name": "Broken Desk",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Replace furniture asset or accept temporary stat penalty",
     "source": "CONTENT_REGISTER EVT-016",
     "reviewFlags": [],
@@ -178,7 +178,7 @@
   {
     "id": "EVT-017",
     "name": "Crowdfunding",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Accept bounded reward with disclosed delayed condition or decline",
     "source": "CONTENT_REGISTER EVT-017",
     "reviewFlags": [],
@@ -189,7 +189,7 @@
   {
     "id": "EVT-018",
     "name": "Investor Email",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Take funding under explicit terms or refuse",
     "source": "CONTENT_REGISTER EVT-018",
     "reviewFlags": [],
@@ -200,7 +200,7 @@
   {
     "id": "EVT-019",
     "name": "Intern Orientation",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recruit developed intern or buy training",
     "source": "CONTENT_REGISTER EVT-019",
     "reviewFlags": [],
@@ -211,7 +211,7 @@
   {
     "id": "EVT-020",
     "name": "Startup Expo",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Choose recruitment lead or equipment offer",
     "source": "CONTENT_REGISTER EVT-020",
     "reviewFlags": [],
@@ -233,7 +233,7 @@
   {
     "id": "EVT-022",
     "name": "Office Supply Sale",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Purchase discounted gear or decline",
     "source": "CONTENT_REGISTER EVT-022",
     "reviewFlags": [],
@@ -244,7 +244,7 @@
   {
     "id": "EVT-023",
     "name": "Security Incident",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Pay mitigation or accept disclosed strike chance",
     "source": "CONTENT_REGISTER EVT-023",
     "reviewFlags": [],
@@ -310,7 +310,7 @@
   {
     "id": "EVT-029",
     "name": "Recruitment Fair",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Hire candidate or pass",
     "source": "CONTENT_REGISTER EVT-029",
     "reviewFlags": [],
@@ -464,7 +464,7 @@
   {
     "id": "EVT-043",
     "name": "Emergency Loan",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Accept explicit principal/repayment/deadline/default or decline",
     "source": "CONTENT_REGISTER EVT-043",
     "reviewFlags": [],
@@ -992,7 +992,7 @@
   {
     "id": "EVT-091",
     "name": "VIP Invitation",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Choose risky elite bonus encounter or decline",
     "source": "CONTENT_REGISTER EVT-091",
     "reviewFlags": [],

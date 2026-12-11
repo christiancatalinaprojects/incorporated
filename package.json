@@ -2,7 +2,7 @@
   "name": "incorporated",
   "version": "0.1.0",
   "private": true,
-  "description": "Incorporated — corporate management auto-battler roguelite (offline-first browser game)",
+  "description": "Incorporated \u2014 corporate management auto-battler roguelite (offline-first browser game)",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -15,7 +15,10 @@
     "test:watch": "vitest",
     "content:build": "tsx tools/content/build-seeds.ts",
     "content:validate": "tsx tools/content/validate.ts",
-    "trace": "tsx tools/trace/report.ts"
+    "trace": "tsx tools/trace/report.ts",
+    "sim:run": "tsx tools/sim/run.ts",
+    "sim:tune": "tsx tools/sim/tune-enemies.ts",
+    "sim:economy": "tsx tools/sim/economy.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

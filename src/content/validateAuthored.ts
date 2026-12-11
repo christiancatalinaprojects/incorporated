@@ -3,6 +3,9 @@
  * weapon combat profiles). Fails on any unknown stat, status, trigger, action,
  * selector or family, any non-finite number, and any missing coverage.
  */
+import eventSeeds from '../../content/seeds/events.json';
+import eventData from '../../content/authored/events.v1.json';
+import { BOSSES } from '../sim/run/enemies';
 import { z } from 'zod';
 import { STAT_KEYS } from '../sim/combat/stats';
 import { WEAPONS, UNARMED } from '../sim/combat/weapons';
@@ -157,6 +160,54 @@ export function validateAuthored(): string[] {
   }
   if (counts.weapon !== 96 || counts.outfit !== 60 || counts.accessory !== 60 || counts.mythic !== 13) {
     errors.push(`gear counts ${JSON.stringify(counts)} must be 96/60/60/13`);
+  }
+  errors.push(...validateEvents());
+  for (const b of BOSSES) if (!GEAR.get(b.mythic) || GEAR.get(b.mythic)!.rarity !== 'mythic') errors.push(`${b.id}: mythic ${b.mythic} missing`);
+  return errors;
+}
+
+const EventEffectSchema: z.ZodType<unknown> = z.lazy(() =>
+  z.discriminatedUnion('type', [
+    z.object({ type: z.literal('cash'), major: z.number().int() }),
+    z.object({ type: z.literal('buffNextBattles'), stat: z.enum(['attackSpeedBp', 'damageBp', 'cooldownBp', 'damageTakenBp', 'critChanceBp', 'healingBp']), value: z.number().int().min(-3000).max(3000), battles: z.number().int().min(1).max(3) }),
+    z.object({ type: z.literal('hp'), bp: z.number().int().min(-5000).max(5000), target: z.string() }),
+    z.object({ type: z.literal('strike'), target: z.string() }),
+    z.object({ type: z.literal('removeStrike'), target: z.string() }),
+    z.object({ type: z.literal('xp'), amount: z.number().int().positive(), target: z.string() }),
+    z.object({ type: z.literal('trait'), traitId: z.string(), target: z.string() }),
+    z.object({ type: z.literal('replaceNegativeTrait'), target: z.string() }),
+    z.object({ type: z.literal('gear'), rarity: z.enum(['any', 'common', 'uncommon', 'rare', 'legendary']) }),
+    z.object({ type: z.literal('asset'), rarity: z.string() }),
+    z.object({ type: z.literal('policy') }),
+    z.object({ type: z.literal('candidate'), developed: z.number().int().min(0).max(1) }),
+    z.object({ type: z.literal('delayed'), inFloors: z.number().int().min(1).max(10), text: z.string().min(1), effects: z.array(EventEffectSchema).min(1) }),
+    z.object({ type: z.literal('loanOffer') }),
+    z.object({ type: z.literal('eliteOffer') }),
+  ]),
+);
+
+/** Authored events: known seed IDs, disclosed odds summing to 100%, valid effects and gates. */
+function validateEvents(): string[] {
+  const errors: string[] = [];
+  const seedIds = new Set((eventSeeds as Array<{ id: string }>).map((e) => e.id));
+  for (const [id, choices] of Object.entries(eventData.events as Record<string, Array<{ id: string; label: string; costMajor: number; outcomes: Array<{ chanceBp: number; text: string; effects: unknown[] }>; gate?: { department?: string } }>>)) {
+    if (!seedIds.has(id)) errors.push(`event ${id}: not in the content register`);
+    if (choices.length < 2) errors.push(`event ${id}: needs at least two choices`);
+    for (const ch of choices) {
+      const sum = ch.outcomes.reduce((t, o) => t + o.chanceBp, 0);
+      if (sum !== 10000) errors.push(`event ${id}/${ch.id}: outcome odds sum to ${sum}, not 10000`);
+      if (ch.costMajor < 0) errors.push(`event ${id}/${ch.id}: negative cost`);
+      if (ch.gate?.department && !['SALES', 'SECURITY', 'IT', 'HR', 'ACCOUNTING', 'MARKETING'].includes(ch.gate.department)) errors.push(`event ${id}/${ch.id}: bad gate`);
+      for (const o of ch.outcomes) {
+        if (!o.text) errors.push(`event ${id}/${ch.id}: outcome without disclosed text`);
+        for (const e of o.effects) {
+          const r = EventEffectSchema.safeParse(e);
+          if (!r.success) errors.push(`event ${id}/${ch.id}: ${r.error.issues.map((x) => `${x.path.join('.')} ${x.message}`).join('; ')}`);
+          const t = e as { type: string; traitId?: string };
+          if (t.type === 'trait' && !TRAITS.has(t.traitId!)) errors.push(`event ${id}/${ch.id}: unknown trait ${t.traitId}`);
+        }
+      }
+    }
   }
   return errors;
 }

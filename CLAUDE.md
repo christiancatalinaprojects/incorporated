@@ -40,4 +40,4 @@ Report implemented requirement IDs, files changed, tests run and results, unreso
 - Show timing for commands and run long test suites in the background so conversation can continue.
 - Long-running logs/tables (DECISIONS, CHANGELOG, milestone reports) keep one consistent column order; every new row matches.
 - `src/sim` must stay pure (enforced by `tests/architecture.test.ts`). Integers only in sim (D-011).
-- Commands: `npm test`, `npm run typecheck`, `npm run content:build`, `npm run content:validate [-- --production]`, `npm run trace`, `npm run dev`, `npm run build`.
+- Commands: `npm test`, `npm run typecheck`, `npm run content:build`, `npm run content:validate [-- --production]`, `npm run trace`, `npm run dev`, `npm run build`, `npm run sim:run [seeds]`, `npm run sim:tune [seeds]`, `npm run sim:economy [seeds]`.

@@ -3692,7 +3692,7 @@
      "n": 3
     },
     "stat": "damageBp",
-    "value": 2000
+    "value": 2500
    },
    {
     "kind": "snap",
@@ -3701,7 +3701,17 @@
      "n": 3
     },
     "stat": "abilityBp",
-    "value": 2000
+    "value": 2500
+   },
+   {
+    "kind": "snap",
+    "when": {
+     "type": "companySizeAtMost",
+     "n": 3
+    },
+    "stat": "maxHp",
+    "op": "pct",
+    "value": 2500
    }
   ],
   "SPEC-NEPOTIST": [
