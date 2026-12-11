@@ -1,0 +1,30 @@
+{
+  "version": "combat-weapons-1.0.0",
+  "status": "First-pass combat profiles for one weapon per family + department unarmed attacks (M1). TUNABLE. Remaining 80 weapons authored in M2.",
+  "weapons": [
+    { "id": "WPN-001", "family": "BLUNT", "behavior": "swing", "baseDamage": 44, "intervalMs": 1300, "range": 70, "scaling": "power", "cleave": 2, "knockback": 110, "staggerMs": 200 },
+    { "id": "WPN-010", "family": "BLADE", "behavior": "swing", "baseDamage": 30, "intervalMs": 850, "range": 65, "scaling": "power", "critMultBp": 5000 },
+    { "id": "WPN-013", "family": "UNARMED", "behavior": "combo", "baseDamage": 15, "intervalMs": 750, "range": 50, "scaling": "power", "hits": 2, "hitGapMs": 120 },
+    { "id": "WPN-019", "family": "OFFICE", "behavior": "projectile", "baseDamage": 24, "intervalMs": 900, "range": 280, "scaling": "power", "projectileSpeed": 900 },
+    { "id": "WPN-027", "family": "HEAVY", "behavior": "swing", "baseDamage": 82, "intervalMs": 2200, "range": 75, "scaling": "power", "knockback": 180, "staggerMs": 400 },
+    { "id": "WPN-032", "family": "BALLISTIC", "behavior": "projectile", "baseDamage": 34, "intervalMs": 1250, "range": 520, "scaling": "power", "projectileSpeed": 1400 },
+    { "id": "WPN-041", "family": "PRECISION", "behavior": "projectile", "baseDamage": 88, "intervalMs": 3000, "range": 900, "scaling": "power", "projectileSpeed": 2200, "critChanceBp": 1500 },
+    { "id": "WPN-046", "family": "EXPLOSIVE", "behavior": "projectile", "baseDamage": 42, "intervalMs": 2600, "range": 600, "scaling": "power", "projectileSpeed": 700, "splashRadius": 110, "knockback": 70 },
+    { "id": "WPN-051", "family": "MECHANICAL", "behavior": "burst", "baseDamage": 11, "intervalMs": 1000, "range": 320, "scaling": "power", "hits": 3, "hitGapMs": 90, "projectileSpeed": 1600 },
+    { "id": "WPN-057", "family": "ELECTRONIC", "behavior": "projectile", "baseDamage": 22, "intervalMs": 1400, "range": 260, "scaling": "intelligence", "projectileSpeed": 1200, "onHit": { "status": "shock", "chanceBp": 4000, "stacks": 1 } },
+    { "id": "WPN-063", "family": "ELEMENTAL", "behavior": "beam", "baseDamage": 7, "intervalMs": 250, "range": 200, "scaling": "intelligence", "onHit": { "status": "burn", "chanceBp": 1500, "stacks": 1, "magnitude": 10 } },
+    { "id": "WPN-068", "family": "MEDICAL", "behavior": "heal", "baseDamage": 34, "intervalMs": 1800, "range": 320, "scaling": "intelligence" },
+    { "id": "WPN-076", "family": "DEFENSIVE", "behavior": "swing", "baseDamage": 24, "intervalMs": 1400, "range": 60, "scaling": "power", "knockback": 130, "selfBarrierOfMaxHpBp": 300 },
+    { "id": "WPN-080", "family": "IMPROVISED", "behavior": "swing", "baseDamage": 34, "intervalMs": 1200, "range": 65, "scaling": "power", "knockback": 70, "staggerMs": 300 },
+    { "id": "WPN-085", "family": "MAGICAL", "behavior": "projectile", "baseDamage": 24, "intervalMs": 1200, "range": 450, "scaling": "intelligence", "projectileSpeed": 1000, "cooldownRefundMs": 300 },
+    { "id": "WPN-093", "family": "ALIEN", "behavior": "projectile", "baseDamage": 30, "intervalMs": 1400, "range": 480, "scaling": "power", "projectileSpeed": 1300, "penetrationBp": 4000 }
+  ],
+  "unarmed": {
+    "SALES":      { "id": "UNARMED-SALES", "family": "UNARMED", "behavior": "combo", "baseDamage": 10, "intervalMs": 700, "range": 50, "scaling": "power", "hits": 2, "hitGapMs": 110 },
+    "SECURITY":   { "id": "UNARMED-SECURITY", "family": "UNARMED", "behavior": "swing", "baseDamage": 18, "intervalMs": 1100, "range": 55, "scaling": "power", "knockback": 90 },
+    "IT":         { "id": "UNARMED-IT", "family": "UNARMED", "behavior": "swing", "baseDamage": 14, "intervalMs": 950, "range": 50, "scaling": "intelligence", "onHit": { "status": "chill", "chanceBp": 1500, "stacks": 1 } },
+    "HR":         { "id": "UNARMED-HR", "family": "UNARMED", "behavior": "swing", "baseDamage": 13, "intervalMs": 950, "range": 50, "scaling": "power" },
+    "ACCOUNTING": { "id": "UNARMED-ACCOUNTING", "family": "UNARMED", "behavior": "swing", "baseDamage": 15, "intervalMs": 1000, "range": 50, "scaling": "power", "staggerMs": 150 },
+    "MARKETING":  { "id": "UNARMED-MARKETING", "family": "UNARMED", "behavior": "swing", "baseDamage": 14, "intervalMs": 850, "range": 50, "scaling": "power", "onHit": { "status": "exposed", "chanceBp": 1000, "stacks": 1 } }
+  }
+}

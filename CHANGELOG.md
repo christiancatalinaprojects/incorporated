@@ -13,3 +13,7 @@ Rows are appended in the same column order. Versions are internal engineering bu
 | 0.1.0 | 2026-12-11 | M0 | Traceability generator, decision log, architecture doc, rename proposals batch 1 | CLAUDE.md §3 | — |
 | 0.1.0 | 2026-12-11 | M0 | Placeholder app shell with landscape-only rotate screen | D-004 | — |
 | 0.1.1 | 2026-12-11 | M0 | Applied approved rename batch 1 (18 names, IDs unchanged); tier 4 "Crunch Time"; 0 name collisions remain | D-019, D-020 | content/catalog.test.ts |
+| 0.2.0 | 2026-12-11 | M1 | Combat stat pipeline (layered modifiers, clamps) and battle-start synergy snapshot (department 2/4/6, family 2/4/6, 15 mixed pairs) | COM-002, COM-004, COM-06, COM-11, COM-12 | combat/combat.test.ts |
+| 0.2.0 | 2026-12-11 | M1 | Deterministic 10 ms battle engine: formation, 8 personalities, movement, 6 weapon behaviors, projectiles, knockback, 10 statuses, 4 reactions, 24 abilities, interception, KO prevention/revival, overtime, hard limit | COM-001, COM-003, TECH-004, COM-01–COM-10, COM-14 | combat/combat.test.ts |
+| 0.2.0 | 2026-12-11 | M1 | Headless combat bench (`npx tsx tools/sim/bench.ts`) | BALANCE §Simulation 1 | — |
+| 0.2.0 | 2026-12-11 | M1 | Combat Lab viewer: stick rigs, pause/1×/2×/4×/instant, big-moment numbers + toggle, status chips with shapes, landscape phone layout | COM-003, D-021, D-024, D-004 | manual screenshots |

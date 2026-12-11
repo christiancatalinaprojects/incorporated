@@ -1,0 +1,179 @@
+/**
+ * Combat domain types (TECH-004). Everything is integer: HP/damage in points,
+ * time in ms, percentages in basis points (10000 = 100%), positions in
+ * milli-arena-units (1 arena unit = 1000).
+ */
+
+export type Side = 'player' | 'enemy';
+export type Department = 'SALES' | 'SECURITY' | 'IT' | 'HR' | 'ACCOUNTING' | 'MARKETING';
+export type Personality =
+  | 'AGGRESSOR'
+  | 'OPPORTUNIST'
+  | 'CHALLENGER'
+  | 'ASSASSIN'
+  | 'GUARDIAN'
+  | 'STRATEGIST'
+  | 'COWARD'
+  | 'WILDCARD';
+export type Rank = 'intern' | 'associate' | 'manager' | 'director';
+export const RANK_ORDER: Rank[] = ['intern', 'associate', 'manager', 'director'];
+export type Row = 'front' | 'mid' | 'back';
+export type Family =
+  | 'BLUNT' | 'BLADE' | 'UNARMED' | 'OFFICE' | 'HEAVY' | 'BALLISTIC' | 'PRECISION' | 'EXPLOSIVE'
+  | 'MECHANICAL' | 'ELECTRONIC' | 'ELEMENTAL' | 'MEDICAL' | 'DEFENSIVE' | 'IMPROVISED' | 'MAGICAL' | 'ALIEN';
+
+/** Proficient families per department (CONTENT_BIBLE §2, LOCKED assignments). */
+export const PROFICIENCY: Record<Department, Family[]> = {
+  SALES: ['BALLISTIC', 'PRECISION', 'BLADE'],
+  SECURITY: ['BLUNT', 'HEAVY', 'DEFENSIVE', 'UNARMED'],
+  IT: ['ELECTRONIC', 'MECHANICAL', 'ALIEN'],
+  HR: ['MEDICAL', 'OFFICE'],
+  ACCOUNTING: ['OFFICE', 'PRECISION'],
+  MARKETING: ['IMPROVISED', 'MAGICAL', 'ELEMENTAL', 'EXPLOSIVE'],
+};
+
+/** Final combat stats; all integers. */
+export interface Stats {
+  maxHp: number;
+  power: number;
+  defense: number;
+  intelligence: number;
+  moveSpeed: number; // arena units / second
+  attackSpeedBp: number; // bonus; +10000 = twice as fast
+  critChanceBp: number;
+  critMultBp: number; // 20000 = 2x
+  penetrationBp: number;
+  damageBp: number; // outgoing damage bonus
+  damageTakenBp: number; // incoming modifier (negative = reduction)
+  healingBp: number;
+  abilityBp: number;
+  cooldownBp: number; // cooldown speed bonus
+  statusPowerBp: number;
+  statusResistBp: number;
+  knockbackBp: number;
+  knockbackResistBp: number;
+  areaBp: number;
+  revenueBp: number; // economic; snapshot only, not used in combat
+}
+export type StatKey = keyof Stats;
+
+export type ModOp = 'flat' | 'pct' | 'mult';
+export type ModLayer = 'base' | 'level' | 'gear' | 'trait' | 'corporate' | 'management' | 'synergy' | 'temporary';
+export const LAYER_ORDER: ModLayer[] = ['base', 'level', 'gear', 'trait', 'corporate', 'management', 'synergy', 'temporary'];
+
+export interface Modifier {
+  stat: StatKey;
+  op: ModOp;
+  /** flat: raw points/bp added; pct: bp added to the additive % layer; mult: factor in bp (10000 = x1). */
+  value: number;
+  layer: ModLayer;
+  source: string;
+}
+
+export type StatusId =
+  | 'burn' | 'bleed' | 'chill' | 'shock' | 'stun' | 'poison' | 'weakened' | 'exposed' | 'haste' | 'barrier';
+
+export interface OnHitStatus {
+  status: StatusId;
+  chanceBp: number;
+  stacks: number;
+  magnitude?: number; // DOT damage per second per stack, weakened bp, barrier points
+  durationMs?: number;
+}
+
+export type Behavior = 'swing' | 'combo' | 'projectile' | 'burst' | 'beam' | 'heal';
+
+export interface WeaponProfile {
+  id: string;
+  family: Family;
+  behavior: Behavior;
+  baseDamage: number;
+  intervalMs: number;
+  range: number;
+  scaling: 'power' | 'intelligence';
+  cleave?: number;
+  hits?: number;
+  hitGapMs?: number;
+  projectileSpeed?: number;
+  splashRadius?: number;
+  knockback?: number;
+  staggerMs?: number;
+  critChanceBp?: number;
+  critMultBp?: number;
+  penetrationBp?: number;
+  selfBarrierOfMaxHpBp?: number;
+  cooldownRefundMs?: number;
+  onHit?: OnHitStatus;
+}
+
+/** Everything the battle needs about one unit, prepared before battle start. */
+export interface UnitSpec {
+  id: string;
+  name: string;
+  department: Department;
+  personality: Personality;
+  rank: Rank;
+  level: number;
+  /** Base attributes before modifiers (procedural roll or authored). */
+  base: Partial<Stats>;
+  modifiers: Modifier[];
+  /** null = unarmed (department attack, counts as UNARMED family). */
+  weaponId: string | null;
+  /** Explicit rare effects (policies/gear) — bounded. */
+  koPreventionCharges?: number;
+  reviveOnce?: { hpBp: number } | null;
+  row?: Row; // manual formation override
+  /** Enemy-only exclusive mechanics hooks (elite/boss) land in M5. */
+  tags?: string[];
+}
+
+export interface BattleSetup {
+  seed: number;
+  player: UnitSpec[];
+  enemy: UnitSpec[];
+  /** Company cash snapshot for bounded cash-derived effects (Financial Leverage). */
+  playerCash?: number;
+  enemyCash?: number;
+  label?: string;
+  /** Test fixtures / future authored content: extra weapon profiles by id. */
+  extraWeapons?: WeaponProfile[];
+}
+
+export type BattleOutcome = 'victory' | 'defeat';
+export type EndReason = 'enemies_defeated' | 'player_defeated' | 'simultaneous_ko' | 'timeout';
+
+export interface UnitReport {
+  id: string;
+  name: string;
+  side: Side;
+  department: Department;
+  startHp: number;
+  endHp: number;
+  maxHp: number;
+  knockedOut: boolean;
+  koCount: number;
+  revived: boolean;
+  damageDealt: number;
+  damageTaken: number;
+  healingDone: number;
+  prevented: number;
+  disruptionMs: number;
+  statusesApplied: number;
+  abilityUses: number;
+  kills: number;
+  /** Bounded role contribution score used for XP weighting (M2). */
+  contribution: number;
+}
+
+export interface BattleResult {
+  outcome: BattleOutcome;
+  reason: EndReason;
+  timeMs: number;
+  ticks: number;
+  units: UnitReport[];
+  /** Economic entitlements flagged by abilities (Profit Margin) — settled by M3 economy. */
+  entitlements: Array<{ unitId: string; kind: string; amountBp: number }>;
+  traceHash: string;
+  rngDraws: number;
+  eventCount: number;
+}

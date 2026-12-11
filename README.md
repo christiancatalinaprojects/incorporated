@@ -4,7 +4,7 @@
 
 An offline-first browser corporate-management auto-battler roguelite: 50 floors, 10 acts, fully automatic deterministic combat. Your company is the build.
 
-**Status: M0 (Foundation) in progress.** This is an early internal engineering build, not the game. See `docs/project/milestones/` for what actually exists and what was tested.
+**Status: M1 (Combat kernel) complete.** Internal engineering build with a placeholder Combat Lab (`npm run dev`), not the game. See `docs/project/milestones/` for what actually exists and what was tested.
 
 ## Quick start
 

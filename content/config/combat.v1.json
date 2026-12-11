@@ -1,0 +1,95 @@
+{
+  "version": "combat-1.0.0",
+  "status": "TUNABLE first-pass values (M1). Not balanced. Change only with logged evidence.",
+  "units": {
+    "time": "ms",
+    "distance": "arena units (sim stores milli-units)",
+    "percent": "basis points, 10000 = 100%",
+    "stats": "integer points"
+  },
+  "tickMs": 10,
+  "arena": { "width": 1600, "depth": 240, "playerFrontX": 600, "rowGap": 130, "enemyFrontX": 1000 },
+  "formulas": {
+    "attributeScale": 100,
+    "defenseK": 100,
+    "maxDamageReductionBp": 9000,
+    "minAttackIntervalMs": 150,
+    "minCooldownMs": 250,
+    "baseCritChanceBp": 500,
+    "baseCritMultBp": 20000,
+    "proficiencyBonusBp": 1000,
+    "minDamagePerHit": 1
+  },
+  "targeting": { "retargetMs": 500, "rangeOverrideFactorBp": 25000, "wildcardRepickMs": 2000 },
+  "knockback": {
+    "flightMs": 320,
+    "landingProtectionMs": 1000,
+    "landingProtectionBp": 5000,
+    "maxStaggerMs": 500
+  },
+  "overtime": {
+    "startMs": 45000,
+    "markers": [
+      { "atMs": 45000, "damageBp": 12500, "healingBp": 7500 },
+      { "atMs": 60000, "damageBp": 15000, "healingBp": 5000 },
+      { "atMs": 90000, "damageBp": 20000, "healingBp": 0 }
+    ],
+    "rampAfterMs": 90000,
+    "rampEveryMs": 5000,
+    "rampDamageBp": 1000,
+    "hardLimitMs": 120000
+  },
+  "statuses": {
+    "burn": { "maxStacks": 3, "tickMs": 500, "durationMs": 3000 },
+    "bleed": { "maxStacks": 5, "tickMs": 500, "durationMs": 4000 },
+    "poison": { "maxStacks": 3, "tickMs": 500, "durationMs": 4000, "healReductionPerStackBp": 1500 },
+    "chill": { "maxStacks": 3, "slowPerStackBp": 1200, "durationMs": 3000 },
+    "shock": { "durationMs": 2500, "cooldownProgressBp": 5000 },
+    "stun": { "maxDurationMs": 2000, "immunityMs": 2500 },
+    "weakened": { "durationMs": 4000 },
+    "exposed": { "maxStacks": 3, "perStackBp": 800, "durationMs": 5000 },
+    "haste": { "maxStacks": 3, "perStackBp": 1200, "durationMs": 4000 },
+    "barrier": { "maxPoolOfMaxHpBp": 4000, "durationMs": 8000 }
+  },
+  "reactions": {
+    "thermalShock": { "damageOfMaxHpBp": 800, "cooldownMs": 3000 },
+    "electricalDisruption": { "abilityDelayMs": 1500, "staggerMs": 400, "cooldownMs": 3000 },
+    "toxicCombustion": { "damageOfMaxHpBp": 500, "radius": 120, "maxTargets": 4, "cooldownMs": 4000 },
+    "heavyImpact": { "bonusBp": 2500 }
+  },
+  "departmentBase": {
+    "SALES":      { "maxHp": 600, "power": 30, "defense": 12, "intelligence": 12, "moveSpeed": 125, "attackSpeedBp": 1000, "cooldownBp": 0 },
+    "SECURITY":   { "maxHp": 780, "power": 22, "defense": 26, "intelligence": 10, "moveSpeed": 105, "attackSpeedBp": 0, "cooldownBp": 0 },
+    "IT":         { "maxHp": 560, "power": 18, "defense": 12, "intelligence": 32, "moveSpeed": 115, "attackSpeedBp": 0, "cooldownBp": 1000 },
+    "HR":         { "maxHp": 620, "power": 16, "defense": 16, "intelligence": 28, "moveSpeed": 110, "attackSpeedBp": 0, "cooldownBp": 0 },
+    "ACCOUNTING": { "maxHp": 600, "power": 18, "defense": 20, "intelligence": 26, "moveSpeed": 110, "attackSpeedBp": 0, "cooldownBp": 0 },
+    "MARKETING":  { "maxHp": 580, "power": 22, "defense": 12, "intelligence": 22, "moveSpeed": 120, "attackSpeedBp": 800, "cooldownBp": 0 }
+  },
+  "departmentSynergy": {
+    "SALES":      { "stat": "damageBp", "tiers": [800, 1800, 3000] },
+    "SECURITY":   { "stat": "defense", "tiers": [5, 12, 20] },
+    "IT":         { "stat": "intelligence", "tiers": [8, 18, 30] },
+    "HR":         { "stat": "healingBp", "tiers": [1000, 2500, 4000] },
+    "ACCOUNTING": { "stat": "revenueBp", "tiers": [800, 1800, 3000], "economic": true },
+    "MARKETING":  { "stat": "attackSpeedBp", "tiers": [800, 1800, 3000] }
+  },
+  "familySynergy": {
+    "BLUNT":      { "recipient": "users", "mods": [{ "stat": "knockbackBp", "tiers": [1500, 3000, 5000] }] },
+    "BLADE":      { "recipient": "users", "mods": [{ "stat": "critMultBp", "tiers": [1500, 3000, 5000] }] },
+    "UNARMED":    { "recipient": "users", "mods": [{ "stat": "attackSpeedBp", "tiers": [800, 1600, 2500] }, { "stat": "moveSpeed", "tiers": [10, 20, 30] }] },
+    "OFFICE":     { "recipient": "company", "mods": [{ "stat": "power", "tiers": [2, 4, 7] }, { "stat": "defense", "tiers": [2, 4, 7] }] },
+    "HEAVY":      { "recipient": "users", "mods": [{ "stat": "damageBp", "tiers": [800, 1600, 2500] }, { "stat": "knockbackResistBp", "tiers": [1000, 2000, 3000] }] },
+    "BALLISTIC":  { "recipient": "users", "mods": [{ "stat": "damageBp", "tiers": [800, 1600, 2500] }] },
+    "PRECISION":  { "recipient": "users", "mods": [{ "stat": "critChanceBp", "tiers": [300, 600, 1000] }] },
+    "EXPLOSIVE":  { "recipient": "users", "mods": [{ "stat": "areaBp", "tiers": [1500, 3000, 5000] }] },
+    "MECHANICAL": { "recipient": "users", "mods": [{ "stat": "attackSpeedBp", "tiers": [800, 1600, 2500] }] },
+    "ELECTRONIC": { "recipient": "company", "mods": [{ "stat": "intelligence", "tiers": [5, 10, 16] }] },
+    "ELEMENTAL":  { "recipient": "users", "mods": [{ "stat": "statusPowerBp", "tiers": [1500, 3000, 5000] }] },
+    "MEDICAL":    { "recipient": "company", "mods": [{ "stat": "healingBp", "tiers": [800, 1600, 2500] }] },
+    "DEFENSIVE":  { "recipient": "company", "mods": [{ "stat": "damageTakenBp", "tiers": [-400, -800, -1200] }] },
+    "IMPROVISED": { "recipient": "company", "mods": [], "economic": true },
+    "MAGICAL":    { "recipient": "company", "mods": [{ "stat": "abilityBp", "tiers": [800, 1600, 2500] }] },
+    "ALIEN":      { "recipient": "users", "mods": [{ "stat": "penetrationBp", "tiers": [800, 1600, 2500] }] }
+  },
+  "pairSynergyBp": 500
+}

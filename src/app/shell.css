@@ -1,4 +1,4 @@
-/* Placeholder M0 shell. Retro corporate-software look; final UI arrives in M6. */
+/* Placeholder internal-build shell. Retro corporate-software look; final UI arrives in M6. */
 :root {
   --title: #1f3a6b;
   --title-2: #3a6ea5;
@@ -9,17 +9,47 @@
   color: var(--ink);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #3b6e8f; }
-#app { min-height: 100%; display: grid; place-items: center; padding: 16px; }
-.win { background: var(--panel); border: 2px outset #fff; max-width: 720px; width: 100%; box-shadow: 2px 2px 0 #000; }
+html, body { margin: 0; min-height: 100%; background: #3b6e8f; }
+#app { min-height: 100vh; display: grid; place-items: start center; padding: 10px; }
+.win { background: var(--panel); border: 2px outset #fff; width: 100%; max-width: 1300px; box-shadow: 2px 2px 0 #000; }
 .titlebar { background: linear-gradient(90deg, var(--title), var(--title-2)); color: #fff; font-weight: 700; padding: 4px 8px; }
-.win p, .win table { margin: 12px; }
-table { border-collapse: collapse; font-size: 14px; }
-td, th { border: 1px solid #999; padding: 2px 8px; text-align: left; background: #fff; }
-.tag { color: var(--accent); font-weight: 700; }
+.tag-dim { font-weight: 400; opacity: 0.8; font-size: 0.85em; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; border-bottom: 1px solid #999; }
+.toolbar label { display: inline-flex; gap: 4px; align-items: center; font-size: 14px; }
+.toolbar .sep { width: 1px; height: 24px; background: #999; margin: 0 4px; }
+button, select, input[type='number'] {
+  font: inherit; font-size: 14px; min-height: 36px; min-width: 44px; padding: 2px 10px;
+  background: #e8e6e1; border: 2px outset #fff; cursor: pointer;
+}
+input[type='number'] { width: 80px; background: #fff; border: 2px inset #fff; cursor: text; }
+button[aria-pressed='true'] { border-style: inset; background: #c8c4bc; font-weight: 700; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #f59f00; outline-offset: 1px; }
+.check input { width: 20px; height: 20px; }
+.desc { margin: 4px 10px; font-size: 13px; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 560; background: #d8dee6; border-top: 1px solid #999; border-bottom: 1px solid #999; }
+.report { padding: 4px 10px 10px; font-size: 13px; }
+.report p { margin: 6px 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13px; width: 100%; }
+td, th { border: 1px solid #999; padding: 2px 6px; text-align: left; background: #fff; white-space: nowrap; }
+tr.enemy td { background: #fff4f4; }
+
+/* Phone landscape: tighter chrome so the arena gets the space. */
+@media (max-height: 500px) {
+  #app { padding: 0; }
+  .win { border: 0; box-shadow: none; }
+  .titlebar { padding: 1px 6px; font-size: 12px; }
+  .tag-dim, .desc, .toolbar .lbl, .toolbar .sep { display: none; }
+  .toolbar { flex-wrap: nowrap; padding: 2px 4px; gap: 3px; overflow-x: auto; }
+  button, select, input[type='number'] { min-height: 32px; font-size: 13px; padding: 0 6px; }
+  select { max-width: 150px; }
+  input[type='number'] { width: 56px; }
+  canvas { max-height: calc(100vh - 56px); width: auto; max-width: 100%; margin: 0 auto; }
+}
 
 /* Landscape only (D-004): portrait shows the rotate prompt instead of the game. */
 #rotate { display: none; position: fixed; inset: 0; z-index: 10; background: #3b6e8f; place-items: center; padding: 16px; }
+#rotate .win p { margin: 12px; }
 @media (orientation: portrait) {
   #rotate { display: grid; }
   #app { display: none; }
