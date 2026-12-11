@@ -1,0 +1,344 @@
+{
+  "version": "1.0.1",
+  "status": "provisional starting hypotheses; not runnable complete production configuration",
+  "classification": {
+    "locked": "approved structural requirements; do not change without approval",
+    "tunable": "initial numeric examples Claude may change with evidence",
+    "unfilled": "parameters Claude must author before relevant production gate"
+  },
+  "locked": {
+    "standard_floors": 50,
+    "acts": 10,
+    "floors_per_act": 5,
+    "boss_interval": 5,
+    "payday_interval": 5,
+    "min_preboss_combat": 2,
+    "min_shops_per_act": 1,
+    "final_boss": "board_of_directors",
+    "endless_start_floor": 51,
+    "boss_concepts": 13,
+    "departments": 6,
+    "department_abilities": 24,
+    "personalities": 8,
+    "procedural_start_trait_min": 1,
+    "procedural_start_trait_max": 3,
+    "trait_cap": 5,
+    "regular_traits": {
+      "positive": 30,
+      "negative": 25,
+      "situational": 25
+    },
+    "signature_traits": 30,
+    "unique_employees": 30,
+    "discipline_termination_strikes": 4,
+    "max_knockout_strikes_per_battle": 1,
+    "level_cap": 10,
+    "level_up_choices": 3,
+    "promotion_levels": [
+      3,
+      6,
+      9
+    ],
+    "mastery_ranks": 5,
+    "mastery_paths_per_department": 3,
+    "mastery_base_upgrades_per_path": 5,
+    "mastery_choices": 3,
+    "weapon_families": 16,
+    "regular_weapons_per_family": 6,
+    "outfits": 60,
+    "accessories": 60,
+    "mythic_gear": 13,
+    "gear_slots": [
+      "weapon",
+      "outfit",
+      "accessory"
+    ],
+    "max_weapon_outfit_upgrade": 3,
+    "max_accessory_upgrade": 0,
+    "weapon_and_department_synergy_thresholds": [
+      2,
+      4,
+      6
+    ],
+    "mixed_pair_required_each": 2,
+    "corporate_assets": 200,
+    "asset_categories": 10,
+    "collectible_policies": 50,
+    "policy_categories": 10,
+    "starting_health_plans": 6,
+    "management_branches": 6,
+    "management_skills_per_branch": 8,
+    "mp_per_cleared_floor": 1,
+    "additional_mp_per_mandatory_boss": 2,
+    "initial_shop_offers": 6,
+    "workplace_events": 100,
+    "enemy_archetypes": 60,
+    "elite_concepts": 20,
+    "status_effects": 10,
+    "difficulty_tiers": 10,
+    "environment_count": 10,
+    "playback_speeds": [
+      1,
+      2,
+      4
+    ],
+    "instant_resolution": true,
+    "online_leaderboard_in_scope": false,
+    "offline_first": true,
+    "endless_extra_levels": false,
+    "endless_extra_gear_upgrades": false,
+    "loan_default_immediate_bankruptcy": true
+  },
+  "tunable": {
+    "run_duration_target_minutes": [
+      60,
+      90
+    ],
+    "standard_battle_target_sim_seconds": [
+      20,
+      40
+    ],
+    "starting_unlock_fraction_target": 0.4,
+    "starting_trait_count_weights": {
+      "1": 0.75,
+      "2": 0.2,
+      "3": 0.05
+    },
+    "proficiency_output_bonus": 0.1,
+    "rank_salary_multipliers": {
+      "intern": 1,
+      "associate": 1.25,
+      "manager": 1.6,
+      "director": 2.1
+    },
+    "knocked_out_xp_share": 0.75,
+    "recruitment_base_salary_factor": 2,
+    "voluntary_severance_salary_fraction": 0.5,
+    "resale_base_value_fraction": 0.5,
+    "transfer_fee_fraction_by_rarity": {
+      "common": 0.05,
+      "uncommon": 0.08,
+      "rare": 0.12,
+      "legendary": 0.16,
+      "mythic": 0.2
+    },
+    "duplicate_compensation_by_rarity_example": {
+      "common": 20,
+      "uncommon": 40,
+      "rare": 75,
+      "legendary": 150,
+      "mythic": 300
+    },
+    "upgrade_cost_fraction_base_value": [
+      0.3,
+      0.5,
+      0.8
+    ],
+    "payroll_surcharge_bands": [
+      {
+        "utilization_upper_inclusive": 1,
+        "rate": 0
+      },
+      {
+        "utilization_upper_inclusive": 1.2,
+        "rate": 0.1
+      },
+      {
+        "utilization_upper_inclusive": 1.5,
+        "rate": 0.25
+      },
+      {
+        "utilization_upper_inclusive": null,
+        "rate": 0.5
+      }
+    ],
+    "management_skill_costs_by_tier_candidate": [
+      2,
+      4,
+      6,
+      10
+    ],
+    "combat_formula_hypotheses": {
+      "attribute_scale": 100,
+      "defense_k": 100,
+      "min_hp": 1,
+      "min_damage": 0,
+      "min_defense": 0,
+      "max_crit_probability": 1,
+      "min_crit_multiplier": 1,
+      "min_attack_interval_seconds": 0.15,
+      "min_ability_cooldown_seconds": 0.25,
+      "max_ordinary_damage_reduction": 0.9,
+      "overtime_start_seconds": 45,
+      "overtime_escalation_markers": [
+        60,
+        90
+      ],
+      "hard_time_limit_seconds": 120
+    },
+    "starting_company_examples": {
+      "entrepreneur": {
+        "employees": 4,
+        "workforce_capacity": 5,
+        "funds": 200,
+        "health_plan": "startup",
+        "passive": "lower expansion cost"
+      },
+      "people_person": {
+        "employees": 3,
+        "workforce_capacity": 4,
+        "funds": 250,
+        "health_plan": "comprehensive",
+        "xp_bonus": 0.2
+      },
+      "capitalist": {
+        "employees": 2,
+        "workforce_capacity": 4,
+        "funds": 400,
+        "health_plan": "budget",
+        "revenue_bonus": 0.15
+      },
+      "micromanager": {
+        "employees": 2,
+        "workforce_capacity": 3,
+        "funds": 250,
+        "health_plan": "preventative",
+        "small_team_max": 3,
+        "small_team_output_bonus": 0.2
+      },
+      "nepotist": {
+        "employees": 3,
+        "workforce_capacity": 4,
+        "funds": 200,
+        "health_plan": "family",
+        "passive": "increased unique discovery"
+      },
+      "innovator": {
+        "employees": 3,
+        "workforce_capacity": 4,
+        "funds": 200,
+        "health_plan": "experimental",
+        "passive": "lower upgrade cost"
+      }
+    },
+    "health_plan_recovery_examples": {
+      "startup": {
+        "routine": 0.15,
+        "ko": 0.25,
+        "cost_direction": "free"
+      },
+      "comprehensive": {
+        "routine": 0.3,
+        "ko": 0.5,
+        "cost_direction": "moderate"
+      },
+      "budget": {
+        "routine": 0.1,
+        "ko": 0.2,
+        "cost_direction": "free"
+      },
+      "preventative": {
+        "routine": 0.2,
+        "ko": 0.4,
+        "cost_direction": "per injured employee"
+      },
+      "family": {
+        "routine": 0.15,
+        "ko": 0.6,
+        "cost_direction": "KO rehab"
+      },
+      "experimental": {
+        "routine_range": [
+          0.1,
+          0.3
+        ],
+        "ko": 0.4,
+        "cost_direction": "free"
+      }
+    },
+    "same_department_bonus_examples": {
+      "sales": {
+        "stat": "power_pct",
+        "tiers": [
+          0.08,
+          0.18,
+          0.3
+        ]
+      },
+      "security": {
+        "stat": "defense_flat",
+        "tiers": [
+          5,
+          12,
+          20
+        ]
+      },
+      "it": {
+        "stat": "intelligence_flat",
+        "tiers": [
+          8,
+          18,
+          30
+        ]
+      },
+      "hr": {
+        "stat": "healing_pct",
+        "tiers": [
+          0.1,
+          0.25,
+          0.4
+        ]
+      },
+      "accounting": {
+        "stat": "revenue_pct",
+        "tiers": [
+          0.08,
+          0.18,
+          0.3
+        ]
+      },
+      "marketing": {
+        "stat": "attack_speed_pct",
+        "tiers": [
+          0.08,
+          0.18,
+          0.3
+        ]
+      }
+    },
+    "reputation_examples": {
+      "cleared_floor": 1,
+      "boss": 5,
+      "elite": 2,
+      "standard_victory": 20
+    }
+  },
+  "unfilled": {
+    "base_employee_stat_ranges_by_department": null,
+    "base_salary_ranges": null,
+    "mastery_salary_increment_and_xp_curve": null,
+    "level_xp_curve": null,
+    "level_upgrade_rarity_weights_and_values": null,
+    "role_performance_xp_bounds": null,
+    "starting_payroll_capacity_by_management": null,
+    "ten_act_payroll_capacity_growth": null,
+    "ten_act_standard_elite_boss_cash_rewards": null,
+    "enemy_stat_and_equipment_scaling": null,
+    "boss_rematch_and_phase_parameters": null,
+    "status_effect_duration_stack_and_reaction_parameters": null,
+    "all_weapon_damage_interval_and_behavior_parameters": null,
+    "weapon_and_mixed_synergy_magnitudes": null,
+    "shop_rarity_price_and_reroll_curves": null,
+    "recruitment_frequency_unique_odds_and_late_level_curve": null,
+    "healthcare_fees_and_incident_probability": null,
+    "rare_loan_terms_and_eligibility": null,
+    "event_outcome_probabilities": null,
+    "passive_economic_diminishing_returns": null,
+    "difficulty_modifier_values": null,
+    "endless_enemy_escalation": null,
+    "research_unlock_costs_and_prerequisites": null,
+    "daily_score_and_seed_convention": null,
+    "challenge_modifier_parameters": null,
+    "performance_budgets": null
+  }
+}

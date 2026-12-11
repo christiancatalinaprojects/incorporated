@@ -1,0 +1,92 @@
+[
+  {
+    "id": "HPLAN-STARTUP-HEALTH-PLAN",
+    "name": "Startup Health Plan",
+    "stage": "seed",
+    "direction": "Routine 15% / KO 25% of max HP (hypothesis)",
+    "source": "CONTENT_BIBLE §8",
+    "reviewFlags": [],
+    "management": "SPEC-ENTREPRENEUR",
+    "routineBp": [
+      1500,
+      1500
+    ],
+    "koBp": 2500,
+    "costDirection": "Free"
+  },
+  {
+    "id": "HPLAN-COMPREHENSIVE-HEALTHCARE",
+    "name": "Comprehensive Healthcare",
+    "stage": "seed",
+    "direction": "Routine 30% / KO 50% of max HP (hypothesis)",
+    "source": "CONTENT_BIBLE §8",
+    "reviewFlags": [],
+    "management": "SPEC-PEOPLE-PERSON",
+    "routineBp": [
+      3000,
+      3000
+    ],
+    "koBp": 5000,
+    "costDirection": "Moderate fees"
+  },
+  {
+    "id": "HPLAN-BUDGET-HEALTHCARE",
+    "name": "Budget Healthcare",
+    "stage": "seed",
+    "direction": "Routine 10% / KO 20% of max HP (hypothesis)",
+    "source": "CONTENT_BIBLE §8",
+    "reviewFlags": [],
+    "management": "SPEC-CAPITALIST",
+    "routineBp": [
+      1000,
+      1000
+    ],
+    "koBp": 2000,
+    "costDirection": "Free"
+  },
+  {
+    "id": "HPLAN-PREVENTATIVE-HEALTHCARE",
+    "name": "Preventative Healthcare",
+    "stage": "seed",
+    "direction": "Routine 20% / KO 40% of max HP (hypothesis)",
+    "source": "CONTENT_BIBLE §8",
+    "reviewFlags": [],
+    "management": "SPEC-MICROMANAGER",
+    "routineBp": [
+      2000,
+      2000
+    ],
+    "koBp": 4000,
+    "costDirection": "Fee per injured employee"
+  },
+  {
+    "id": "HPLAN-FAMILY-COVERAGE",
+    "name": "Family Coverage",
+    "stage": "seed",
+    "direction": "Routine 15% / KO 60% of max HP (hypothesis)",
+    "source": "CONTENT_BIBLE §8",
+    "reviewFlags": [],
+    "management": "SPEC-NEPOTIST",
+    "routineBp": [
+      1500,
+      1500
+    ],
+    "koBp": 6000,
+    "costDirection": "Fee for KO rehab"
+  },
+  {
+    "id": "HPLAN-EXPERIMENTAL-HEALTHCARE",
+    "name": "Experimental Healthcare",
+    "stage": "seed",
+    "direction": "Routine 10–30% / KO 40% of max HP (hypothesis)",
+    "source": "CONTENT_BIBLE §8",
+    "reviewFlags": [],
+    "management": "SPEC-INNOVATOR",
+    "routineBp": [
+      1000,
+      3000
+    ],
+    "koBp": 4000,
+    "costDirection": "Variable seeded routine, free"
+  }
+]

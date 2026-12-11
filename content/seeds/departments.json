@@ -1,0 +1,86 @@
+[
+  {
+    "id": "DEPT-SALES",
+    "key": "SALES",
+    "name": "Sales",
+    "stage": "seed",
+    "direction": "Offense, execution / Power, attack speed",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "proficientFamilies": [
+      "FAM-BALLISTIC",
+      "FAM-PRECISION",
+      "FAM-BLADE"
+    ]
+  },
+  {
+    "id": "DEPT-SECURITY",
+    "key": "SECURITY",
+    "name": "Security",
+    "stage": "seed",
+    "direction": "Protection, control / HP, defense",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "proficientFamilies": [
+      "FAM-BLUNT",
+      "FAM-HEAVY",
+      "FAM-DEFENSIVE",
+      "FAM-UNARMED"
+    ]
+  },
+  {
+    "id": "DEPT-IT",
+    "key": "IT",
+    "name": "IT",
+    "stage": "seed",
+    "direction": "Disruption, technology / Intelligence, cooldown",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "proficientFamilies": [
+      "FAM-ELECTRONIC",
+      "FAM-MECHANICAL",
+      "FAM-ALIEN"
+    ]
+  },
+  {
+    "id": "DEPT-HR",
+    "key": "HR",
+    "name": "HR",
+    "stage": "seed",
+    "direction": "Healing, protection / Intelligence, survivability",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "proficientFamilies": [
+      "FAM-MEDICAL",
+      "FAM-OFFICE"
+    ]
+  },
+  {
+    "id": "DEPT-ACCOUNTING",
+    "key": "ACCOUNTING",
+    "name": "Accounting",
+    "stage": "seed",
+    "direction": "Efficiency, economic utility / Intelligence, defense",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "proficientFamilies": [
+      "FAM-OFFICE",
+      "FAM-PRECISION"
+    ]
+  },
+  {
+    "id": "DEPT-MARKETING",
+    "key": "MARKETING",
+    "name": "Marketing",
+    "stage": "seed",
+    "direction": "Amplification, manipulation / Attack speed, Intelligence",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "proficientFamilies": [
+      "FAM-IMPROVISED",
+      "FAM-MAGICAL",
+      "FAM-ELEMENTAL",
+      "FAM-EXPLOSIVE"
+    ]
+  }
+]

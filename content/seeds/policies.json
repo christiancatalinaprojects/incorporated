@@ -1,0 +1,502 @@
+[
+  {
+    "id": "POL-001",
+    "name": "Basic Health Insurance",
+    "stage": "seed",
+    "direction": "Primary plan: routine and KO recovery",
+    "source": "CONTENT_REGISTER POL-001",
+    "reviewFlags": [],
+    "category": "Healthcare",
+    "primaryHealthPlan": true
+  },
+  {
+    "id": "POL-002",
+    "name": "Premium Healthcare",
+    "stage": "seed",
+    "direction": "Primary plan: stronger coverage with fees",
+    "source": "CONTENT_REGISTER POL-002",
+    "reviewFlags": [],
+    "category": "Healthcare",
+    "primaryHealthPlan": true
+  },
+  {
+    "id": "POL-003",
+    "name": "Emergency Medical Coverage",
+    "stage": "seed",
+    "direction": "Supplement: bounded emergency treatment aid",
+    "source": "CONTENT_REGISTER POL-003",
+    "reviewFlags": [],
+    "category": "Healthcare",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-004",
+    "name": "Paid Sick Leave",
+    "stage": "seed",
+    "direction": "Supplement: post-win injured employee recovery",
+    "source": "CONTENT_REGISTER POL-004",
+    "reviewFlags": [],
+    "category": "Healthcare",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-005",
+    "name": "Universal Healthcare",
+    "stage": "seed",
+    "direction": "Primary plan: broad treatment coverage with defined costs",
+    "source": "CONTENT_REGISTER POL-005",
+    "reviewFlags": [],
+    "category": "Healthcare",
+    "primaryHealthPlan": true
+  },
+  {
+    "id": "POL-006",
+    "name": "Progressive Discipline",
+    "stage": "seed",
+    "direction": "Bounded alteration to strike progression",
+    "source": "CONTENT_REGISTER POL-006",
+    "reviewFlags": [],
+    "category": "HR",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-007",
+    "name": "Open-Door Policy",
+    "stage": "seed",
+    "direction": "Eligible conflict incident prevention",
+    "source": "CONTENT_REGISTER POL-007",
+    "reviewFlags": [],
+    "category": "HR",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-008",
+    "name": "Second Chances",
+    "stage": "seed",
+    "direction": "Limited strike prevention",
+    "source": "CONTENT_REGISTER POL-008",
+    "reviewFlags": [],
+    "category": "HR",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-009",
+    "name": "Conflict Resolution",
+    "stage": "seed",
+    "direction": "Eligible event conflict mitigation",
+    "source": "CONTENT_REGISTER POL-009",
+    "reviewFlags": [],
+    "category": "HR",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-010",
+    "name": "Performance Amnesty",
+    "stage": "seed",
+    "direction": "Limited explicit strike reduction",
+    "source": "CONTENT_REGISTER POL-010",
+    "reviewFlags": [],
+    "category": "HR",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-011",
+    "name": "Overdraft Protection",
+    "stage": "seed",
+    "direction": "Limited explicit emergency funding with disclosed terms",
+    "source": "CONTENT_REGISTER POL-011",
+    "reviewFlags": [],
+    "category": "Finance",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-012",
+    "name": "Performance-Based Pay",
+    "stage": "seed",
+    "direction": "Conditional salary rule",
+    "source": "CONTENT_REGISTER POL-012",
+    "reviewFlags": [],
+    "category": "Finance",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-013",
+    "name": "Emergency Reserve",
+    "stage": "seed",
+    "direction": "Restricted mandatory expense assistance",
+    "source": "CONTENT_REGISTER POL-013",
+    "reviewFlags": [],
+    "category": "Finance",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-014",
+    "name": "Profit Sharing",
+    "stage": "seed",
+    "direction": "Conditional reward-to-payroll rule",
+    "source": "CONTENT_REGISTER POL-014",
+    "reviewFlags": [],
+    "category": "Finance",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-015",
+    "name": "Too Big to Fail",
+    "stage": "seed",
+    "direction": "Rare bounded bailout, not universal immunity",
+    "source": "CONTENT_REGISTER POL-015",
+    "reviewFlags": [],
+    "category": "Finance",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-016",
+    "name": "Employee Referral Program",
+    "stage": "seed",
+    "direction": "Extra candidate on eligible recruitment",
+    "source": "CONTENT_REGISTER POL-016",
+    "reviewFlags": [],
+    "category": "Recruitment",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-017",
+    "name": "Equal Opportunity Hiring",
+    "stage": "seed",
+    "direction": "Broader department offer pool",
+    "source": "CONTENT_REGISTER POL-017",
+    "reviewFlags": [],
+    "category": "Recruitment",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-018",
+    "name": "Head Hunting",
+    "stage": "seed",
+    "direction": "Rare developed candidate",
+    "source": "CONTENT_REGISTER POL-018",
+    "reviewFlags": [],
+    "category": "Recruitment",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-019",
+    "name": "Temp-to-Hire",
+    "stage": "seed",
+    "direction": "Eligible recruitment terms without bench",
+    "source": "CONTENT_REGISTER POL-019",
+    "reviewFlags": [],
+    "category": "Recruitment",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-020",
+    "name": "Executive Search",
+    "stage": "seed",
+    "direction": "Rare high-quality recruitment opportunity",
+    "source": "CONTENT_REGISTER POL-020",
+    "reviewFlags": [],
+    "category": "Recruitment",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-021",
+    "name": "Continuing Education",
+    "stage": "seed",
+    "direction": "Eligible extra development reward",
+    "source": "CONTENT_REGISTER POL-021",
+    "reviewFlags": [],
+    "category": "Professional Development",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-022",
+    "name": "Fast-Track Promotion",
+    "stage": "seed",
+    "direction": "Promotion-related opportunity without skipping ranks",
+    "source": "CONTENT_REGISTER POL-022",
+    "reviewFlags": [],
+    "category": "Professional Development",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-023",
+    "name": "Cross-Training",
+    "stage": "seed",
+    "direction": "Eligible proficiency-related improvement",
+    "source": "CONTENT_REGISTER POL-023",
+    "reviewFlags": [],
+    "category": "Professional Development",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-024",
+    "name": "Mentorship Program",
+    "stage": "seed",
+    "direction": "Role-adjusted XP support",
+    "source": "CONTENT_REGISTER POL-024",
+    "reviewFlags": [],
+    "category": "Professional Development",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-025",
+    "name": "Leadership Development",
+    "stage": "seed",
+    "direction": "Additional eligible mastery/level choice quality",
+    "source": "CONTENT_REGISTER POL-025",
+    "reviewFlags": [],
+    "category": "Professional Development",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-026",
+    "name": "Corporate Membership",
+    "stage": "seed",
+    "direction": "Eligible shop discount rules",
+    "source": "CONTENT_REGISTER POL-026",
+    "reviewFlags": [],
+    "category": "Procurement",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-027",
+    "name": "Extended Warranty",
+    "stage": "seed",
+    "direction": "Bounded upgrade expense protection",
+    "source": "CONTENT_REGISTER POL-027",
+    "reviewFlags": [],
+    "category": "Procurement",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-028",
+    "name": "Trade-In Program",
+    "stage": "seed",
+    "direction": "Eligible trade-in without arbitrage",
+    "source": "CONTENT_REGISTER POL-028",
+    "reviewFlags": [],
+    "category": "Procurement",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-029",
+    "name": "Flexible Requisitions",
+    "stage": "seed",
+    "direction": "Conditional transfer fee relief",
+    "source": "CONTENT_REGISTER POL-029",
+    "reviewFlags": [],
+    "category": "Procurement",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-030",
+    "name": "Preferred Supplier",
+    "stage": "seed",
+    "direction": "Eligible additional merchandise offer",
+    "source": "CONTENT_REGISTER POL-030",
+    "reviewFlags": [],
+    "category": "Procurement",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-031",
+    "name": "Emergency Protocol",
+    "stage": "seed",
+    "direction": "Bounded low-health prevention",
+    "source": "CONTENT_REGISTER POL-031",
+    "reviewFlags": [],
+    "category": "Operations",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-032",
+    "name": "Rapid Deployment",
+    "stage": "seed",
+    "direction": "Initial formation readiness effect",
+    "source": "CONTENT_REGISTER POL-032",
+    "reviewFlags": [],
+    "category": "Operations",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-033",
+    "name": "Overtime Authorization",
+    "stage": "seed",
+    "direction": "Explicit overtime modifier",
+    "source": "CONTENT_REGISTER POL-033",
+    "reviewFlags": [],
+    "category": "Operations",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-034",
+    "name": "Tactical Coordination",
+    "stage": "seed",
+    "direction": "Eligible automatic ally support trigger",
+    "source": "CONTENT_REGISTER POL-034",
+    "reviewFlags": [],
+    "category": "Operations",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-035",
+    "name": "Chain of Command",
+    "stage": "seed",
+    "direction": "Rank-dependent automatic support",
+    "source": "CONTENT_REGISTER POL-035",
+    "reviewFlags": [],
+    "category": "Operations",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-036",
+    "name": "Mandatory Safety Training",
+    "stage": "seed",
+    "direction": "Bounded accident prevention",
+    "source": "CONTENT_REGISTER POL-036",
+    "reviewFlags": [],
+    "category": "Workplace Safety",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-037",
+    "name": "Personal Protective Equipment",
+    "stage": "seed",
+    "direction": "Eligible status protection",
+    "source": "CONTENT_REGISTER POL-037",
+    "reviewFlags": [],
+    "category": "Workplace Safety",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-038",
+    "name": "Emergency Evacuation",
+    "stage": "seed",
+    "direction": "Rare explicit KO prevention or revival",
+    "source": "CONTENT_REGISTER POL-038",
+    "reviewFlags": [],
+    "category": "Workplace Safety",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-039",
+    "name": "Incident Reporting",
+    "stage": "seed",
+    "direction": "Eligible incident mitigation",
+    "source": "CONTENT_REGISTER POL-039",
+    "reviewFlags": [],
+    "category": "Workplace Safety",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-040",
+    "name": "Workers’ Compensation",
+    "stage": "seed",
+    "direction": "Conditional mandatory treatment support",
+    "source": "CONTENT_REGISTER POL-040",
+    "reviewFlags": [],
+    "category": "Workplace Safety",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-041",
+    "name": "Team Building",
+    "stage": "seed",
+    "direction": "Eligible mixed-team effect",
+    "source": "CONTENT_REGISTER POL-041",
+    "reviewFlags": [],
+    "category": "Corporate Culture",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-042",
+    "name": "Lean Management",
+    "stage": "seed",
+    "direction": "Small-team passive rule",
+    "source": "CONTENT_REGISTER POL-042",
+    "reviewFlags": [],
+    "category": "Corporate Culture",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-043",
+    "name": "Departmental Autonomy",
+    "stage": "seed",
+    "direction": "Eligible department ability condition",
+    "source": "CONTENT_REGISTER POL-043",
+    "reviewFlags": [],
+    "category": "Corporate Culture",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-044",
+    "name": "Friendly Competition",
+    "stage": "seed",
+    "direction": "Bounded role performance bonus",
+    "source": "CONTENT_REGISTER POL-044",
+    "reviewFlags": [],
+    "category": "Corporate Culture",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-045",
+    "name": "Company Loyalty",
+    "stage": "seed",
+    "direction": "Eligible resignation prevention",
+    "source": "CONTENT_REGISTER POL-045",
+    "reviewFlags": [],
+    "category": "Corporate Culture",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-046",
+    "name": "Golden Parachute",
+    "stage": "seed",
+    "direction": "Conditional severance relief without wage erasure",
+    "source": "CONTENT_REGISTER POL-046",
+    "reviewFlags": [],
+    "category": "Executive Privileges",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-047",
+    "name": "Legal Immunity",
+    "stage": "seed",
+    "direction": "Bounded eligible disciplinary prevention",
+    "source": "CONTENT_REGISTER POL-047",
+    "reviewFlags": [],
+    "category": "Executive Privileges",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-048",
+    "name": "Hostile Acquisition",
+    "stage": "seed",
+    "direction": "Conditional post-victory recruitment opportunity",
+    "source": "CONTENT_REGISTER POL-048",
+    "reviewFlags": [],
+    "category": "Executive Privileges",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-049",
+    "name": "Creative Accounting",
+    "stage": "seed",
+    "direction": "Limited explicit liability modification",
+    "source": "CONTENT_REGISTER POL-049",
+    "reviewFlags": [],
+    "category": "Executive Privileges",
+    "primaryHealthPlan": false
+  },
+  {
+    "id": "POL-050",
+    "name": "Executive Override",
+    "stage": "seed",
+    "direction": "Automatic priority prevention, not active player control",
+    "source": "CONTENT_REGISTER POL-050",
+    "reviewFlags": [],
+    "category": "Executive Privileges",
+    "primaryHealthPlan": false
+  }
+]

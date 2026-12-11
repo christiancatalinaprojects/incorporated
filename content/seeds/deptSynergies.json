@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SYN-DEPT-SALES",
+    "name": "Sales Department",
+    "stage": "seed",
+    "direction": "Power +8/18/30% (hypothesis)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "department": "DEPT-SALES"
+  },
+  {
+    "id": "SYN-DEPT-SECURITY",
+    "name": "Security Department",
+    "stage": "seed",
+    "direction": "Defense +5/12/20 flat (hypothesis)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "department": "DEPT-SECURITY"
+  },
+  {
+    "id": "SYN-DEPT-IT",
+    "name": "IT Department",
+    "stage": "seed",
+    "direction": "Intelligence +8/18/30 flat (hypothesis)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "department": "DEPT-IT"
+  },
+  {
+    "id": "SYN-DEPT-HR",
+    "name": "HR Department",
+    "stage": "seed",
+    "direction": "Healing output +10/25/40% (hypothesis)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "department": "DEPT-HR"
+  },
+  {
+    "id": "SYN-DEPT-ACCOUNTING",
+    "name": "Accounting Department",
+    "stage": "seed",
+    "direction": "Company revenue +8/18/30% (hypothesis)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "department": "DEPT-ACCOUNTING"
+  },
+  {
+    "id": "SYN-DEPT-MARKETING",
+    "name": "Marketing Department",
+    "stage": "seed",
+    "direction": "Attack speed +8/18/30% (hypothesis)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "department": "DEPT-MARKETING"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SPEC-ENTREPRENEUR",
+    "name": "Entrepreneur",
+    "stage": "seed",
+    "direction": "Reduced expansion cost",
+    "source": "GDD MGT-001 / CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-ENTREPRENEUR"
+  },
+  {
+    "id": "SPEC-PEOPLE-PERSON",
+    "name": "People Person",
+    "stage": "seed",
+    "direction": "XP bonus",
+    "source": "GDD MGT-001 / CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-PEOPLE-PERSON"
+  },
+  {
+    "id": "SPEC-CAPITALIST",
+    "name": "Capitalist",
+    "stage": "seed",
+    "direction": "Revenue bonus",
+    "source": "GDD MGT-001 / CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-CAPITALIST"
+  },
+  {
+    "id": "SPEC-MICROMANAGER",
+    "name": "Micromanager",
+    "stage": "seed",
+    "direction": "Small-team weapon/ability effectiveness",
+    "source": "GDD MGT-001 / CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-MICROMANAGER"
+  },
+  {
+    "id": "SPEC-NEPOTIST",
+    "name": "Nepotist",
+    "stage": "seed",
+    "direction": "Unique discovery",
+    "source": "GDD MGT-001 / CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-NEPOTIST"
+  },
+  {
+    "id": "SPEC-INNOVATOR",
+    "name": "Innovator",
+    "stage": "seed",
+    "direction": "Upgrade cost reduction",
+    "source": "GDD MGT-001 / CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-INNOVATOR"
+  }
+]

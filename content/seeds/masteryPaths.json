@@ -1,0 +1,164 @@
+[
+  {
+    "id": "MPATH-SALES-CLOSER",
+    "name": "Closer",
+    "stage": "seed",
+    "direction": "Sales mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-SALES"
+  },
+  {
+    "id": "MPATH-SALES-HUSTLER",
+    "name": "Hustler",
+    "stage": "seed",
+    "direction": "Sales mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-SALES"
+  },
+  {
+    "id": "MPATH-SALES-RAINMAKER",
+    "name": "Rainmaker",
+    "stage": "seed",
+    "direction": "Sales mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-SALES"
+  },
+  {
+    "id": "MPATH-SECURITY-GUARDIAN",
+    "name": "Guardian",
+    "stage": "seed",
+    "direction": "Security mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-SECURITY"
+  },
+  {
+    "id": "MPATH-SECURITY-ENFORCER",
+    "name": "Enforcer",
+    "stage": "seed",
+    "direction": "Security mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-SECURITY"
+  },
+  {
+    "id": "MPATH-SECURITY-SURVIVOR",
+    "name": "Survivor",
+    "stage": "seed",
+    "direction": "Security mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-SECURITY"
+  },
+  {
+    "id": "MPATH-IT-HACKER",
+    "name": "Hacker",
+    "stage": "seed",
+    "direction": "IT mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-IT"
+  },
+  {
+    "id": "MPATH-IT-ENGINEER",
+    "name": "Engineer",
+    "stage": "seed",
+    "direction": "IT mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-IT"
+  },
+  {
+    "id": "MPATH-IT-SYSTEMS-ADMINISTRATOR",
+    "name": "Systems Administrator",
+    "stage": "seed",
+    "direction": "IT mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-IT"
+  },
+  {
+    "id": "MPATH-HR-MEDIC",
+    "name": "Medic",
+    "stage": "seed",
+    "direction": "HR mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-HR"
+  },
+  {
+    "id": "MPATH-HR-COUNSELOR",
+    "name": "Counselor",
+    "stage": "seed",
+    "direction": "HR mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-HR"
+  },
+  {
+    "id": "MPATH-HR-MOTIVATOR",
+    "name": "Motivator",
+    "stage": "seed",
+    "direction": "HR mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-HR"
+  },
+  {
+    "id": "MPATH-ACCOUNTING-INVESTOR",
+    "name": "Investor",
+    "stage": "seed",
+    "direction": "Accounting mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-ACCOUNTING"
+  },
+  {
+    "id": "MPATH-ACCOUNTING-AUDITOR",
+    "name": "Auditor",
+    "stage": "seed",
+    "direction": "Accounting mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-ACCOUNTING"
+  },
+  {
+    "id": "MPATH-ACCOUNTING-FINANCIAL-ANALYST",
+    "name": "Financial Analyst",
+    "stage": "seed",
+    "direction": "Accounting mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-ACCOUNTING"
+  },
+  {
+    "id": "MPATH-MARKETING-INFLUENCER",
+    "name": "Influencer",
+    "stage": "seed",
+    "direction": "Marketing mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-MARKETING"
+  },
+  {
+    "id": "MPATH-MARKETING-PUBLICIST",
+    "name": "Publicist",
+    "stage": "seed",
+    "direction": "Marketing mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-MARKETING"
+  },
+  {
+    "id": "MPATH-MARKETING-CREATIVE-DIRECTOR",
+    "name": "Creative Director",
+    "stage": "seed",
+    "direction": "Marketing mastery path",
+    "source": "CONTENT_BIBLE §6",
+    "reviewFlags": [],
+    "department": "DEPT-MARKETING"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "FAM-BLUNT",
+    "name": "Blunt",
+    "stage": "seed",
+    "direction": "Impact/knockback",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  },
+  {
+    "id": "FAM-BLADE",
+    "name": "Blade",
+    "stage": "seed",
+    "direction": "Critical damage",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  },
+  {
+    "id": "FAM-UNARMED",
+    "name": "Unarmed",
+    "stage": "seed",
+    "direction": "Attack/movement speed",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  },
+  {
+    "id": "FAM-OFFICE",
+    "name": "Office",
+    "stage": "seed",
+    "direction": "Balanced combat",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "company"
+  },
+  {
+    "id": "FAM-HEAVY",
+    "name": "Heavy",
+    "stage": "seed",
+    "direction": "Raw damage/stagger resistance",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  },
+  {
+    "id": "FAM-BALLISTIC",
+    "name": "Ballistic",
+    "stage": "seed",
+    "direction": "Ranged damage",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  },
+  {
+    "id": "FAM-PRECISION",
+    "name": "Precision",
+    "stage": "seed",
+    "direction": "Critical chance",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  },
+  {
+    "id": "FAM-EXPLOSIVE",
+    "name": "Explosive",
+    "stage": "seed",
+    "direction": "Area/blast radius",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  },
+  {
+    "id": "FAM-MECHANICAL",
+    "name": "Mechanical",
+    "stage": "seed",
+    "direction": "Attack frequency",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  },
+  {
+    "id": "FAM-ELECTRONIC",
+    "name": "Electronic",
+    "stage": "seed",
+    "direction": "Intelligence/disruption",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "company"
+  },
+  {
+    "id": "FAM-ELEMENTAL",
+    "name": "Elemental",
+    "stage": "seed",
+    "direction": "Status effectiveness",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  },
+  {
+    "id": "FAM-MEDICAL",
+    "name": "Medical",
+    "stage": "seed",
+    "direction": "Healing",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "company"
+  },
+  {
+    "id": "FAM-DEFENSIVE",
+    "name": "Defensive",
+    "stage": "seed",
+    "direction": "Mitigation",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "company"
+  },
+  {
+    "id": "FAM-IMPROVISED",
+    "name": "Improvised",
+    "stage": "seed",
+    "direction": "Equipment efficiency/affordability",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "company"
+  },
+  {
+    "id": "FAM-MAGICAL",
+    "name": "Magical",
+    "stage": "seed",
+    "direction": "Department ability effectiveness",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "company"
+  },
+  {
+    "id": "FAM-ALIEN",
+    "name": "Alien",
+    "stage": "seed",
+    "direction": "Defense penetration",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "recipient": "users"
+  }
+]

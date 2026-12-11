@@ -1,0 +1,50 @@
+[
+  {
+    "id": "BRANCH-ENTREPRENEUR",
+    "name": "Entrepreneur",
+    "stage": "seed",
+    "direction": "Entrepreneur skill branch",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": []
+  },
+  {
+    "id": "BRANCH-PEOPLE-PERSON",
+    "name": "People Person",
+    "stage": "seed",
+    "direction": "People Person skill branch",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": []
+  },
+  {
+    "id": "BRANCH-CAPITALIST",
+    "name": "Capitalist",
+    "stage": "seed",
+    "direction": "Capitalist skill branch",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": []
+  },
+  {
+    "id": "BRANCH-MICROMANAGER",
+    "name": "Micromanager",
+    "stage": "seed",
+    "direction": "Micromanager skill branch",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": []
+  },
+  {
+    "id": "BRANCH-NEPOTIST",
+    "name": "Nepotist",
+    "stage": "seed",
+    "direction": "Nepotist skill branch",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": []
+  },
+  {
+    "id": "BRANCH-INNOVATOR",
+    "name": "Innovator",
+    "stage": "seed",
+    "direction": "Innovator skill branch",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": []
+  }
+]

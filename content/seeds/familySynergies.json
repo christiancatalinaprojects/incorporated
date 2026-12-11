@@ -1,0 +1,146 @@
+[
+  {
+    "id": "SYN-FAM-BLUNT",
+    "name": "Blunt Family",
+    "stage": "seed",
+    "direction": "Impact/knockback (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-BLUNT"
+  },
+  {
+    "id": "SYN-FAM-BLADE",
+    "name": "Blade Family",
+    "stage": "seed",
+    "direction": "Critical damage (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-BLADE"
+  },
+  {
+    "id": "SYN-FAM-UNARMED",
+    "name": "Unarmed Family",
+    "stage": "seed",
+    "direction": "Attack/movement speed (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-UNARMED"
+  },
+  {
+    "id": "SYN-FAM-OFFICE",
+    "name": "Office Family",
+    "stage": "seed",
+    "direction": "Balanced combat (company)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-OFFICE"
+  },
+  {
+    "id": "SYN-FAM-HEAVY",
+    "name": "Heavy Family",
+    "stage": "seed",
+    "direction": "Raw damage/stagger resistance (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-HEAVY"
+  },
+  {
+    "id": "SYN-FAM-BALLISTIC",
+    "name": "Ballistic Family",
+    "stage": "seed",
+    "direction": "Ranged damage (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-BALLISTIC"
+  },
+  {
+    "id": "SYN-FAM-PRECISION",
+    "name": "Precision Family",
+    "stage": "seed",
+    "direction": "Critical chance (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-PRECISION"
+  },
+  {
+    "id": "SYN-FAM-EXPLOSIVE",
+    "name": "Explosive Family",
+    "stage": "seed",
+    "direction": "Area/blast radius (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-EXPLOSIVE"
+  },
+  {
+    "id": "SYN-FAM-MECHANICAL",
+    "name": "Mechanical Family",
+    "stage": "seed",
+    "direction": "Attack frequency (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-MECHANICAL"
+  },
+  {
+    "id": "SYN-FAM-ELECTRONIC",
+    "name": "Electronic Family",
+    "stage": "seed",
+    "direction": "Intelligence/disruption (company)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-ELECTRONIC"
+  },
+  {
+    "id": "SYN-FAM-ELEMENTAL",
+    "name": "Elemental Family",
+    "stage": "seed",
+    "direction": "Status effectiveness (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-ELEMENTAL"
+  },
+  {
+    "id": "SYN-FAM-MEDICAL",
+    "name": "Medical Family",
+    "stage": "seed",
+    "direction": "Healing (company)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-MEDICAL"
+  },
+  {
+    "id": "SYN-FAM-DEFENSIVE",
+    "name": "Defensive Family",
+    "stage": "seed",
+    "direction": "Mitigation (company)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-DEFENSIVE"
+  },
+  {
+    "id": "SYN-FAM-IMPROVISED",
+    "name": "Improvised Family",
+    "stage": "seed",
+    "direction": "Equipment efficiency/affordability (company)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-IMPROVISED"
+  },
+  {
+    "id": "SYN-FAM-MAGICAL",
+    "name": "Magical Family",
+    "stage": "seed",
+    "direction": "Department ability effectiveness (company)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-MAGICAL"
+  },
+  {
+    "id": "SYN-FAM-ALIEN",
+    "name": "Alien Family",
+    "stage": "seed",
+    "direction": "Defense penetration (users)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "family": "FAM-ALIEN"
+  }
+]

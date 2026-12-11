@@ -1,0 +1,92 @@
+[
+  {
+    "id": "STS-BURN",
+    "name": "Burn",
+    "stage": "seed",
+    "direction": "Damage over time",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Limited intensity"
+  },
+  {
+    "id": "STS-BLEED",
+    "name": "Bleed",
+    "stage": "seed",
+    "direction": "Physical damage over time",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Limited intensity"
+  },
+  {
+    "id": "STS-CHILL",
+    "name": "Chill",
+    "stage": "seed",
+    "direction": "Slow attack and movement",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Capped intensity"
+  },
+  {
+    "id": "STS-SHOCK",
+    "name": "Shock",
+    "stage": "seed",
+    "direction": "Ability interference",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Duration refresh"
+  },
+  {
+    "id": "STS-STUN",
+    "name": "Stun",
+    "stage": "seed",
+    "direction": "Temporary inability to act",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Nonstacking, temporary resistance"
+  },
+  {
+    "id": "STS-POISON",
+    "name": "Poison",
+    "stage": "seed",
+    "direction": "DOT and healing reduction",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Limited intensity"
+  },
+  {
+    "id": "STS-WEAKENED",
+    "name": "Weakened",
+    "stage": "seed",
+    "direction": "Reduced offense",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Strongest applies"
+  },
+  {
+    "id": "STS-EXPOSED",
+    "name": "Exposed",
+    "stage": "seed",
+    "direction": "Increased incoming damage",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Limited intensity"
+  },
+  {
+    "id": "STS-HASTE",
+    "name": "Haste",
+    "stage": "seed",
+    "direction": "Attack/movement speed",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Capped intensity"
+  },
+  {
+    "id": "STS-BARRIER",
+    "name": "Barrier",
+    "stage": "seed",
+    "direction": "Absorbs damage before HP",
+    "source": "CONTENT_BIBLE §5",
+    "reviewFlags": [],
+    "stacking": "Capped absorption pool"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "PERS-AGGRESSOR",
+    "name": "Aggressor",
+    "stage": "seed",
+    "direction": "Nearest valid enemy, proactive approach",
+    "source": "CONTENT_BIBLE §3",
+    "reviewFlags": []
+  },
+  {
+    "id": "PERS-OPPORTUNIST",
+    "name": "Opportunist",
+    "stage": "seed",
+    "direction": "Low current HP enemy",
+    "source": "CONTENT_BIBLE §3",
+    "reviewFlags": []
+  },
+  {
+    "id": "PERS-CHALLENGER",
+    "name": "Challenger",
+    "stage": "seed",
+    "direction": "High maximum HP enemy",
+    "source": "CONTENT_BIBLE §3",
+    "reviewFlags": []
+  },
+  {
+    "id": "PERS-ASSASSIN",
+    "name": "Assassin",
+    "stage": "seed",
+    "direction": "Vulnerable backline targets",
+    "source": "CONTENT_BIBLE §3",
+    "reviewFlags": []
+  },
+  {
+    "id": "PERS-GUARDIAN",
+    "name": "Guardian",
+    "stage": "seed",
+    "direction": "Protect/endangered ally, prioritize threats nearby",
+    "source": "CONTENT_BIBLE §3",
+    "reviewFlags": []
+  },
+  {
+    "id": "PERS-STRATEGIST",
+    "name": "Strategist",
+    "stage": "seed",
+    "direction": "High-impact threat based on visible battlefield",
+    "source": "CONTENT_BIBLE §3",
+    "reviewFlags": []
+  },
+  {
+    "id": "PERS-COWARD",
+    "name": "Coward",
+    "stage": "seed",
+    "direction": "Keep distance while using valid attack/ability",
+    "source": "CONTENT_BIBLE §3",
+    "reviewFlags": []
+  },
+  {
+    "id": "PERS-WILDCARD",
+    "name": "Wildcard",
+    "stage": "seed",
+    "direction": "Seeded randomized valid target",
+    "source": "CONTENT_BIBLE §3",
+    "reviewFlags": []
+  }
+]

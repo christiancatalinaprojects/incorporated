@@ -1,0 +1,680 @@
+[
+  {
+    "id": "SKL-ENTREPRENEUR-1",
+    "name": "Growth Mindset",
+    "stage": "seed",
+    "direction": "capacity",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-ENTREPRENEUR",
+    "index": 1,
+    "tier": "foundation",
+    "prerequisites": []
+  },
+  {
+    "id": "SKL-ENTREPRENEUR-2",
+    "name": "Expansion Plan",
+    "stage": "seed",
+    "direction": "payroll cap",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-ENTREPRENEUR",
+    "index": 2,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-ENTREPRENEUR-1"
+    ]
+  },
+  {
+    "id": "SKL-ENTREPRENEUR-3",
+    "name": "Economies of Scale",
+    "stage": "seed",
+    "direction": "hiring cost",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-ENTREPRENEUR",
+    "index": 3,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-ENTREPRENEUR-1"
+    ]
+  },
+  {
+    "id": "SKL-ENTREPRENEUR-4",
+    "name": "New Department",
+    "stage": "seed",
+    "direction": "capacity",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-ENTREPRENEUR",
+    "index": 4,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-ENTREPRENEUR-2"
+    ]
+  },
+  {
+    "id": "SKL-ENTREPRENEUR-5",
+    "name": "Rapid Expansion",
+    "stage": "seed",
+    "direction": "extra candidate",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-ENTREPRENEUR",
+    "index": 5,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-ENTREPRENEUR-2"
+    ]
+  },
+  {
+    "id": "SKL-ENTREPRENEUR-6",
+    "name": "Regional Office",
+    "stage": "seed",
+    "direction": "payroll cap",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-ENTREPRENEUR",
+    "index": 6,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-ENTREPRENEUR-3"
+    ]
+  },
+  {
+    "id": "SKL-ENTREPRENEUR-7",
+    "name": "Corporate Infrastructure",
+    "stage": "seed",
+    "direction": "capacity",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-ENTREPRENEUR",
+    "index": 7,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-ENTREPRENEUR-3"
+    ]
+  },
+  {
+    "id": "SKL-ENTREPRENEUR-8",
+    "name": "Business Empire",
+    "stage": "seed",
+    "direction": "capped large-team output",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-ENTREPRENEUR",
+    "index": 8,
+    "tier": "mastery",
+    "prerequisites": [
+      "SKL-ENTREPRENEUR-4",
+      "SKL-ENTREPRENEUR-5",
+      "SKL-ENTREPRENEUR-6",
+      "SKL-ENTREPRENEUR-7"
+    ]
+  },
+  {
+    "id": "SKL-PEOPLE-PERSON-1",
+    "name": "Employee First",
+    "stage": "seed",
+    "direction": "XP",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-PEOPLE-PERSON",
+    "index": 1,
+    "tier": "foundation",
+    "prerequisites": []
+  },
+  {
+    "id": "SKL-PEOPLE-PERSON-2",
+    "name": "Positive Reinforcement",
+    "stage": "seed",
+    "direction": "recovery",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-PEOPLE-PERSON",
+    "index": 2,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-PEOPLE-PERSON-1"
+    ]
+  },
+  {
+    "id": "SKL-PEOPLE-PERSON-3",
+    "name": "Talent Development",
+    "stage": "seed",
+    "direction": "upgrade quality",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-PEOPLE-PERSON",
+    "index": 3,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-PEOPLE-PERSON-1"
+    ]
+  },
+  {
+    "id": "SKL-PEOPLE-PERSON-4",
+    "name": "Conflict Management",
+    "stage": "seed",
+    "direction": "incident risk",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-PEOPLE-PERSON",
+    "index": 4,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-PEOPLE-PERSON-2"
+    ]
+  },
+  {
+    "id": "SKL-PEOPLE-PERSON-5",
+    "name": "Career Coaching",
+    "stage": "seed",
+    "direction": "trait events",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-PEOPLE-PERSON",
+    "index": 5,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-PEOPLE-PERSON-2"
+    ]
+  },
+  {
+    "id": "SKL-PEOPLE-PERSON-6",
+    "name": "Employee Advocacy",
+    "stage": "seed",
+    "direction": "incident discipline mitigation",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-PEOPLE-PERSON",
+    "index": 6,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-PEOPLE-PERSON-3"
+    ]
+  },
+  {
+    "id": "SKL-PEOPLE-PERSON-7",
+    "name": "Retention Strategy",
+    "stage": "seed",
+    "direction": "resignation reduction",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-PEOPLE-PERSON",
+    "index": 7,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-PEOPLE-PERSON-3"
+    ]
+  },
+  {
+    "id": "SKL-PEOPLE-PERSON-8",
+    "name": "Great Place to Work",
+    "stage": "seed",
+    "direction": "veteran output",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-PEOPLE-PERSON",
+    "index": 8,
+    "tier": "mastery",
+    "prerequisites": [
+      "SKL-PEOPLE-PERSON-4",
+      "SKL-PEOPLE-PERSON-5",
+      "SKL-PEOPLE-PERSON-6",
+      "SKL-PEOPLE-PERSON-7"
+    ]
+  },
+  {
+    "id": "SKL-CAPITALIST-1",
+    "name": "Profit Motive",
+    "stage": "seed",
+    "direction": "revenue",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-CAPITALIST",
+    "index": 1,
+    "tier": "foundation",
+    "prerequisites": []
+  },
+  {
+    "id": "SKL-CAPITALIST-2",
+    "name": "Expense Control",
+    "stage": "seed",
+    "direction": "shop price",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-CAPITALIST",
+    "index": 2,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-CAPITALIST-1"
+    ]
+  },
+  {
+    "id": "SKL-CAPITALIST-3",
+    "name": "Financial Planning",
+    "stage": "seed",
+    "direction": "payroll cap",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-CAPITALIST",
+    "index": 3,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-CAPITALIST-1"
+    ]
+  },
+  {
+    "id": "SKL-CAPITALIST-4",
+    "name": "Negotiated Rates",
+    "stage": "seed",
+    "direction": "transfer cost",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-CAPITALIST",
+    "index": 4,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-CAPITALIST-2"
+    ]
+  },
+  {
+    "id": "SKL-CAPITALIST-5",
+    "name": "Investment Portfolio",
+    "stage": "seed",
+    "direction": "bounded cash returns",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-CAPITALIST",
+    "index": 5,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-CAPITALIST-2"
+    ]
+  },
+  {
+    "id": "SKL-CAPITALIST-6",
+    "name": "Tax Optimization",
+    "stage": "seed",
+    "direction": "net revenue",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-CAPITALIST",
+    "index": 6,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-CAPITALIST-3"
+    ]
+  },
+  {
+    "id": "SKL-CAPITALIST-7",
+    "name": "Purchasing Power",
+    "stage": "seed",
+    "direction": "reroll/upgrade cost",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-CAPITALIST",
+    "index": 7,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-CAPITALIST-3"
+    ]
+  },
+  {
+    "id": "SKL-CAPITALIST-8",
+    "name": "Market Monopoly",
+    "stage": "seed",
+    "direction": "bounded asset-linked economy",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-CAPITALIST",
+    "index": 8,
+    "tier": "mastery",
+    "prerequisites": [
+      "SKL-CAPITALIST-4",
+      "SKL-CAPITALIST-5",
+      "SKL-CAPITALIST-6",
+      "SKL-CAPITALIST-7"
+    ]
+  },
+  {
+    "id": "SKL-MICROMANAGER-1",
+    "name": "Attention to Detail",
+    "stage": "seed",
+    "direction": "weapon output",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-MICROMANAGER",
+    "index": 1,
+    "tier": "foundation",
+    "prerequisites": []
+  },
+  {
+    "id": "SKL-MICROMANAGER-2",
+    "name": "Hands-On Management",
+    "stage": "seed",
+    "direction": "ability output",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-MICROMANAGER",
+    "index": 2,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-MICROMANAGER-1"
+    ]
+  },
+  {
+    "id": "SKL-MICROMANAGER-3",
+    "name": "Lean Operations",
+    "stage": "seed",
+    "direction": "small teams",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-MICROMANAGER",
+    "index": 3,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-MICROMANAGER-1"
+    ]
+  },
+  {
+    "id": "SKL-MICROMANAGER-4",
+    "name": "Quality Control",
+    "stage": "seed",
+    "direction": "crit",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-MICROMANAGER",
+    "index": 4,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-MICROMANAGER-2"
+    ]
+  },
+  {
+    "id": "SKL-MICROMANAGER-5",
+    "name": "Performance Standards",
+    "stage": "seed",
+    "direction": "strongest employee",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-MICROMANAGER",
+    "index": 5,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-MICROMANAGER-2"
+    ]
+  },
+  {
+    "id": "SKL-MICROMANAGER-6",
+    "name": "Direct Oversight",
+    "stage": "seed",
+    "direction": "cooldowns",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-MICROMANAGER",
+    "index": 6,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-MICROMANAGER-3"
+    ]
+  },
+  {
+    "id": "SKL-MICROMANAGER-7",
+    "name": "Precision Management",
+    "stage": "seed",
+    "direction": "equipment bonus",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-MICROMANAGER",
+    "index": 7,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-MICROMANAGER-3"
+    ]
+  },
+  {
+    "id": "SKL-MICROMANAGER-8",
+    "name": "Skeleton Crew",
+    "stage": "seed",
+    "direction": "small-team output",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-MICROMANAGER",
+    "index": 8,
+    "tier": "mastery",
+    "prerequisites": [
+      "SKL-MICROMANAGER-4",
+      "SKL-MICROMANAGER-5",
+      "SKL-MICROMANAGER-6",
+      "SKL-MICROMANAGER-7"
+    ]
+  },
+  {
+    "id": "SKL-NEPOTIST-1",
+    "name": "Personal Connections",
+    "stage": "seed",
+    "direction": "recruit rarity",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-NEPOTIST",
+    "index": 1,
+    "tier": "foundation",
+    "prerequisites": []
+  },
+  {
+    "id": "SKL-NEPOTIST-2",
+    "name": "Friends and Family",
+    "stage": "seed",
+    "direction": "hire costs",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-NEPOTIST",
+    "index": 2,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-NEPOTIST-1"
+    ]
+  },
+  {
+    "id": "SKL-NEPOTIST-3",
+    "name": "Insider Network",
+    "stage": "seed",
+    "direction": "unique chance",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-NEPOTIST",
+    "index": 3,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-NEPOTIST-1"
+    ]
+  },
+  {
+    "id": "SKL-NEPOTIST-4",
+    "name": "Professional Favors",
+    "stage": "seed",
+    "direction": "recruitment events",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-NEPOTIST",
+    "index": 4,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-NEPOTIST-2"
+    ]
+  },
+  {
+    "id": "SKL-NEPOTIST-5",
+    "name": "Preferred Candidates",
+    "stage": "seed",
+    "direction": "more offers",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-NEPOTIST",
+    "index": 5,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-NEPOTIST-2"
+    ]
+  },
+  {
+    "id": "SKL-NEPOTIST-6",
+    "name": "Executive Connections",
+    "stage": "seed",
+    "direction": "developed recruits",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-NEPOTIST",
+    "index": 6,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-NEPOTIST-3"
+    ]
+  },
+  {
+    "id": "SKL-NEPOTIST-7",
+    "name": "Family Benefits",
+    "stage": "seed",
+    "direction": "eligible unique salaries",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-NEPOTIST",
+    "index": 7,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-NEPOTIST-3"
+    ]
+  },
+  {
+    "id": "SKL-NEPOTIST-8",
+    "name": "It's Who You Know",
+    "stage": "seed",
+    "direction": "unique opportunities",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-NEPOTIST",
+    "index": 8,
+    "tier": "mastery",
+    "prerequisites": [
+      "SKL-NEPOTIST-4",
+      "SKL-NEPOTIST-5",
+      "SKL-NEPOTIST-6",
+      "SKL-NEPOTIST-7"
+    ]
+  },
+  {
+    "id": "SKL-INNOVATOR-1",
+    "name": "Innovation Mindset",
+    "stage": "seed",
+    "direction": "equipment output",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-INNOVATOR",
+    "index": 1,
+    "tier": "foundation",
+    "prerequisites": []
+  },
+  {
+    "id": "SKL-INNOVATOR-2",
+    "name": "Research and Development",
+    "stage": "seed",
+    "direction": "upgrade cost",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-INNOVATOR",
+    "index": 2,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-INNOVATOR-1"
+    ]
+  },
+  {
+    "id": "SKL-INNOVATOR-3",
+    "name": "Modern Infrastructure",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-INNOVATOR",
+    "index": 3,
+    "tier": "specialization",
+    "prerequisites": [
+      "SKL-INNOVATOR-1"
+    ]
+  },
+  {
+    "id": "SKL-INNOVATOR-4",
+    "name": "Prototype Testing",
+    "stage": "seed",
+    "direction": "rare gear discovery",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-INNOVATOR",
+    "index": 4,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-INNOVATOR-2"
+    ]
+  },
+  {
+    "id": "SKL-INNOVATOR-5",
+    "name": "Advanced Engineering",
+    "stage": "seed",
+    "direction": "upgraded gear",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-INNOVATOR",
+    "index": 5,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-INNOVATOR-2"
+    ]
+  },
+  {
+    "id": "SKL-INNOVATOR-6",
+    "name": "Experimental Technology",
+    "stage": "seed",
+    "direction": "Electronic/Mechanical/Alien",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-INNOVATOR",
+    "index": 6,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-INNOVATOR-3"
+    ]
+  },
+  {
+    "id": "SKL-INNOVATOR-7",
+    "name": "Efficient Procurement",
+    "stage": "seed",
+    "direction": "high-rarity shop availability",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-INNOVATOR",
+    "index": 7,
+    "tier": "advanced",
+    "prerequisites": [
+      "SKL-INNOVATOR-3"
+    ]
+  },
+  {
+    "id": "SKL-INNOVATOR-8",
+    "name": "Technological Revolution",
+    "stage": "seed",
+    "direction": "upgraded weapon/outfit bonus",
+    "source": "CONTENT_BIBLE §9",
+    "reviewFlags": [],
+    "branch": "BRANCH-INNOVATOR",
+    "index": 8,
+    "tier": "mastery",
+    "prerequisites": [
+      "SKL-INNOVATOR-4",
+      "SKL-INNOVATOR-5",
+      "SKL-INNOVATOR-6",
+      "SKL-INNOVATOR-7"
+    ]
+  }
+]

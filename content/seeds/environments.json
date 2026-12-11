@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ENV-STARTUP-INCUBATOR",
+    "name": "Startup Incubator",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 1
+  },
+  {
+    "id": "ENV-COMMERCIAL-OFFICES",
+    "name": "Commercial Offices",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 2
+  },
+  {
+    "id": "ENV-CUSTOMER-SERVICE-CENTER",
+    "name": "Customer Service Center",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 3
+  },
+  {
+    "id": "ENV-FINANCIAL-DISTRICT",
+    "name": "Financial District",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 4
+  },
+  {
+    "id": "ENV-CORPORATE-HEADQUARTERS",
+    "name": "Corporate Headquarters",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 5
+  },
+  {
+    "id": "ENV-RESEARCH-AND-DEVELOPMENT",
+    "name": "Research & Development",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 6
+  },
+  {
+    "id": "ENV-LEGAL-DEPARTMENT",
+    "name": "Legal Department",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 7
+  },
+  {
+    "id": "ENV-EXECUTIVE-SUITES",
+    "name": "Executive Suites",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 8
+  },
+  {
+    "id": "ENV-PENTHOUSE",
+    "name": "Penthouse",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 9
+  },
+  {
+    "id": "ENV-BOARDROOM",
+    "name": "Boardroom",
+    "stage": "seed",
+    "direction": "Suggested act mapping (DELEGATED)",
+    "source": "GDD RUN-002 / ART_DIRECTION",
+    "reviewFlags": [],
+    "act": 10
+  }
+]

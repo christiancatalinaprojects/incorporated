@@ -1,0 +1,50 @@
+[
+  {
+    "id": "RES-TALENT-ACQUISITION",
+    "name": "Talent Acquisition",
+    "stage": "seed",
+    "direction": "Uniques and recruit content",
+    "source": "CONTENT_BIBLE §10",
+    "reviewFlags": []
+  },
+  {
+    "id": "RES-RANDD",
+    "name": "R&D",
+    "stage": "seed",
+    "direction": "Weapons",
+    "source": "CONTENT_BIBLE §10",
+    "reviewFlags": []
+  },
+  {
+    "id": "RES-PROCUREMENT",
+    "name": "Procurement",
+    "stage": "seed",
+    "direction": "Outfits, accessories, assets",
+    "source": "CONTENT_BIBLE §10",
+    "reviewFlags": []
+  },
+  {
+    "id": "RES-CORPORATE-GOVERNANCE",
+    "name": "Corporate Governance",
+    "stage": "seed",
+    "direction": "Policies",
+    "source": "CONTENT_BIBLE §10",
+    "reviewFlags": []
+  },
+  {
+    "id": "RES-BUSINESS-EXPANSION",
+    "name": "Business Expansion",
+    "stage": "seed",
+    "direction": "Alternate skyscrapers and challenges",
+    "source": "CONTENT_BIBLE §10",
+    "reviewFlags": []
+  },
+  {
+    "id": "RES-BRAND-MANAGEMENT",
+    "name": "Brand Management",
+    "stage": "seed",
+    "direction": "Cosmetics",
+    "source": "CONTENT_BIBLE §10",
+    "reviewFlags": []
+  }
+]

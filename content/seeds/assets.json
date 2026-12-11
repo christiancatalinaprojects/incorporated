@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "AST-001",
+    "name": "Bulk Pens",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-001",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-002",
+    "name": "Premium Pencils",
+    "stage": "seed",
+    "direction": "Critical chance",
+    "source": "CONTENT_REGISTER AST-002",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-003",
+    "name": "Sticky Notes",
+    "stage": "seed",
+    "direction": "Cooldown reduction",
+    "source": "CONTENT_REGISTER AST-003",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-004",
+    "name": "Index Cards",
+    "stage": "seed",
+    "direction": "XP",
+    "source": "CONTENT_REGISTER AST-004",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-005",
+    "name": "Binder Clips",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-005",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-006",
+    "name": "Heavy Stapler Stock",
+    "stage": "seed",
+    "direction": "Office output",
+    "source": "CONTENT_REGISTER AST-006",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-007",
+    "name": "Paper Reams",
+    "stage": "seed",
+    "direction": "Office efficiency",
+    "source": "CONTENT_REGISTER AST-007",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-008",
+    "name": "Desk Calendar",
+    "stage": "seed",
+    "direction": "Reroll cost",
+    "source": "CONTENT_REGISTER AST-008",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-009",
+    "name": "Whiteboard Markers",
+    "stage": "seed",
+    "direction": "Support output",
+    "source": "CONTENT_REGISTER AST-009",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-010",
+    "name": "File Folders",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-010",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-011",
+    "name": "Highlighters",
+    "stage": "seed",
+    "direction": "Critical damage",
+    "source": "CONTENT_REGISTER AST-011",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-012",
+    "name": "Correction Tape",
+    "stage": "seed",
+    "direction": "Disruption resistance",
+    "source": "CONTENT_REGISTER AST-012",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-013",
+    "name": "Laminator",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-013",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-014",
+    "name": "Rubber Bands",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER AST-014",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-015",
+    "name": "Envelopes",
+    "stage": "seed",
+    "direction": "Revenue",
+    "source": "CONTENT_REGISTER AST-015",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-016",
+    "name": "Shipping Labels",
+    "stage": "seed",
+    "direction": "Purchase cost",
+    "source": "CONTENT_REGISTER AST-016",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-017",
+    "name": "Desk Organizer",
+    "stage": "seed",
+    "direction": "Cooldown",
+    "source": "CONTENT_REGISTER AST-017",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-018",
+    "name": "Printer Ink",
+    "stage": "seed",
+    "direction": "Office damage",
+    "source": "CONTENT_REGISTER AST-018",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-019",
+    "name": "Label Maker",
+    "stage": "seed",
+    "direction": "Recruitment cost",
+    "source": "CONTENT_REGISTER AST-019",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-020",
+    "name": "Gold-Plated Stationery",
+    "stage": "seed",
+    "direction": "Power up, purchase cost up",
+    "source": "CONTENT_REGISTER AST-020",
+    "reviewFlags": [],
+    "category": "Office Supplies",
+    "rarity": null
+  },
+  {
+    "id": "AST-021",
+    "name": "Folding Chairs",
+    "stage": "seed",
+    "direction": "Low hire cost modifier",
+    "source": "CONTENT_REGISTER AST-021",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-022",
+    "name": "Standing Desks",
+    "stage": "seed",
+    "direction": "Movement",
+    "source": "CONTENT_REGISTER AST-022",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-023",
+    "name": "Ergonomic Chairs",
+    "stage": "seed",
+    "direction": "HP",
+    "source": "CONTENT_REGISTER AST-023",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-024",
+    "name": "Cubicle Walls",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-024",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-025",
+    "name": "Conference Table",
+    "stage": "seed",
+    "direction": "Support output",
+    "source": "CONTENT_REGISTER AST-025",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-026",
+    "name": "Reception Sofa",
+    "stage": "seed",
+    "direction": "Recovery",
+    "source": "CONTENT_REGISTER AST-026",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-027",
+    "name": "Filing Cabinets",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-027",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-028",
+    "name": "Lockers",
+    "stage": "seed",
+    "direction": "Transfer cost",
+    "source": "CONTENT_REGISTER AST-028",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-029",
+    "name": "Footrests",
+    "stage": "seed",
+    "direction": "Movement",
+    "source": "CONTENT_REGISTER AST-029",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-030",
+    "name": "Desk Lamps",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-030",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-031",
+    "name": "Bookshelves",
+    "stage": "seed",
+    "direction": "XP",
+    "source": "CONTENT_REGISTER AST-031",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-032",
+    "name": "Whiteboard",
+    "stage": "seed",
+    "direction": "Ability output",
+    "source": "CONTENT_REGISTER AST-032",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-033",
+    "name": "Adjustable Desks",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER AST-033",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-034",
+    "name": "Rolling Chairs",
+    "stage": "seed",
+    "direction": "Movement, defense down",
+    "source": "CONTENT_REGISTER AST-034",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-035",
+    "name": "Beanbags",
+    "stage": "seed",
+    "direction": "Healing received, power down",
+    "source": "CONTENT_REGISTER AST-035",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-036",
+    "name": "Breakroom Bench",
+    "stage": "seed",
+    "direction": "Recovery",
+    "source": "CONTENT_REGISTER AST-036",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-037",
+    "name": "Executive Desk",
+    "stage": "seed",
+    "direction": "Power",
+    "source": "CONTENT_REGISTER AST-037",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-038",
+    "name": "Marble Reception",
+    "stage": "seed",
+    "direction": "Revenue",
+    "source": "CONTENT_REGISTER AST-038",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-039",
+    "name": "Acoustic Panels",
+    "stage": "seed",
+    "direction": "Disruption resistance",
+    "source": "CONTENT_REGISTER AST-039",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-040",
+    "name": "Luxury Recliners",
+    "stage": "seed",
+    "direction": "HP, payroll cost up",
+    "source": "CONTENT_REGISTER AST-040",
+    "reviewFlags": [],
+    "category": "Furniture",
+    "rarity": null
+  },
+  {
+    "id": "AST-041",
+    "name": "Budget Laptops",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-041",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-042",
+    "name": "Dual Monitors",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER AST-042",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-043",
+    "name": "Mechanical Keyboards",
+    "stage": "seed",
+    "direction": "Electronic output",
+    "source": "CONTENT_REGISTER AST-043",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-044",
+    "name": "Wi-Fi Router",
+    "stage": "seed",
+    "direction": "Cooldown",
+    "source": "CONTENT_REGISTER AST-044",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-045",
+    "name": "Server Rack",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-045",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-046",
+    "name": "Backup Drives",
+    "stage": "seed",
+    "direction": "Disruption resistance",
+    "source": "CONTENT_REGISTER AST-046",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-047",
+    "name": "Charging Station",
+    "stage": "seed",
+    "direction": "Ability output",
+    "source": "CONTENT_REGISTER AST-047",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-048",
+    "name": "Webcams",
+    "stage": "seed",
+    "direction": "Critical chance",
+    "source": "CONTENT_REGISTER AST-048",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-049",
+    "name": "Smartboards",
+    "stage": "seed",
+    "direction": "Support",
+    "source": "CONTENT_REGISTER AST-049",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-050",
+    "name": "Fiber Network",
+    "stage": "seed",
+    "direction": "Cooldown",
+    "source": "CONTENT_REGISTER AST-050",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-051",
+    "name": "Old Mainframe",
+    "stage": "seed",
+    "direction": "Intelligence up, speed down",
+    "source": "CONTENT_REGISTER AST-051",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-052",
+    "name": "Data Center",
+    "stage": "seed",
+    "direction": "Electronic output",
+    "source": "CONTENT_REGISTER AST-052",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-053",
+    "name": "3D Printer",
+    "stage": "seed",
+    "direction": "Upgrade cost",
+    "source": "CONTENT_REGISTER AST-053",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-054",
+    "name": "Robot Vacuum",
+    "stage": "seed",
+    "direction": "Movement",
+    "source": "CONTENT_REGISTER AST-054",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-055",
+    "name": "Cloud Terminal",
+    "stage": "seed",
+    "direction": "Support output",
+    "source": "CONTENT_REGISTER AST-055",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-056",
+    "name": "Cooling Rack",
+    "stage": "seed",
+    "direction": "Attack interval",
+    "source": "CONTENT_REGISTER AST-056",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-057",
+    "name": "Signal Repeater",
+    "stage": "seed",
+    "direction": "Shock output",
+    "source": "CONTENT_REGISTER AST-057",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-058",
+    "name": "Quantum Processor",
+    "stage": "seed",
+    "direction": "Alien output",
+    "source": "CONTENT_REGISTER AST-058",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-059",
+    "name": "Prototype Chip",
+    "stage": "seed",
+    "direction": "Ability output, HP down",
+    "source": "CONTENT_REGISTER AST-059",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-060",
+    "name": "Obsolete Software",
+    "stage": "seed",
+    "direction": "Purchase cost down, cooldown penalty",
+    "source": "CONTENT_REGISTER AST-060",
+    "reviewFlags": [],
+    "category": "Technology",
+    "rarity": null
+  },
+  {
+    "id": "AST-061",
+    "name": "Coffee Beans",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER AST-061",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-062",
+    "name": "Tea Bags",
+    "stage": "seed",
+    "direction": "Recovery",
+    "source": "CONTENT_REGISTER AST-062",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-063",
+    "name": "Bottled Water",
+    "stage": "seed",
+    "direction": "HP",
+    "source": "CONTENT_REGISTER AST-063",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-064",
+    "name": "Bagels",
+    "stage": "seed",
+    "direction": "Healing received",
+    "source": "CONTENT_REGISTER AST-064",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-065",
+    "name": "Donuts",
+    "stage": "seed",
+    "direction": "HP, movement down",
+    "source": "CONTENT_REGISTER AST-065",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-066",
+    "name": "Energy Drinks",
+    "stage": "seed",
+    "direction": "Speed, defense down",
+    "source": "CONTENT_REGISTER AST-066",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-067",
+    "name": "Fruit Basket",
+    "stage": "seed",
+    "direction": "Recovery",
+    "source": "CONTENT_REGISTER AST-067",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-068",
+    "name": "Protein Bars",
+    "stage": "seed",
+    "direction": "Power",
+    "source": "CONTENT_REGISTER AST-068",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-069",
+    "name": "Trail Mix",
+    "stage": "seed",
+    "direction": "HP",
+    "source": "CONTENT_REGISTER AST-069",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-070",
+    "name": "Instant Noodles",
+    "stage": "seed",
+    "direction": "Payroll efficiency",
+    "source": "CONTENT_REGISTER AST-070",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-071",
+    "name": "Pizza Party Supplies",
+    "stage": "seed",
+    "direction": "Support",
+    "source": "CONTENT_REGISTER AST-071",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-072",
+    "name": "Soda Machine",
+    "stage": "seed",
+    "direction": "Critical chance",
+    "source": "CONTENT_REGISTER AST-072",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-073",
+    "name": "Espresso Machine",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER AST-073",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-074",
+    "name": "Lunch Buffet",
+    "stage": "seed",
+    "direction": "Healing output",
+    "source": "CONTENT_REGISTER AST-074",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-075",
+    "name": "Soup Kettle",
+    "stage": "seed",
+    "direction": "Recovery",
+    "source": "CONTENT_REGISTER AST-075",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-076",
+    "name": "Hot Sauce Stock",
+    "stage": "seed",
+    "direction": "Burn effect",
+    "source": "CONTENT_REGISTER AST-076",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-077",
+    "name": "Fancy Chocolates",
+    "stage": "seed",
+    "direction": "XP",
+    "source": "CONTENT_REGISTER AST-077",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-078",
+    "name": "Office Snacks",
+    "stage": "seed",
+    "direction": "Movement",
+    "source": "CONTENT_REGISTER AST-078",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-079",
+    "name": "Unlimited Coffee",
+    "stage": "seed",
+    "direction": "Speed with mitigation drawback",
+    "source": "CONTENT_REGISTER AST-079",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-080",
+    "name": "Executive Catering",
+    "stage": "seed",
+    "direction": "Healing up, treatment cost up",
+    "source": "CONTENT_REGISTER AST-080",
+    "reviewFlags": [],
+    "category": "Food & Beverages",
+    "rarity": null
+  },
+  {
+    "id": "AST-081",
+    "name": "Petty Cash Box",
+    "stage": "seed",
+    "direction": "Battle revenue",
+    "source": "CONTENT_REGISTER AST-081",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-082",
+    "name": "Expense Ledger",
+    "stage": "seed",
+    "direction": "Shop cost",
+    "source": "CONTENT_REGISTER AST-082",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-083",
+    "name": "Budget Spreadsheet",
+    "stage": "seed",
+    "direction": "Payroll capacity",
+    "source": "CONTENT_REGISTER AST-083",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-084",
+    "name": "Savings Certificate",
+    "stage": "seed",
+    "direction": "Bounded return rate",
+    "source": "CONTENT_REGISTER AST-084",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-085",
+    "name": "Invoice System",
+    "stage": "seed",
+    "direction": "Revenue",
+    "source": "CONTENT_REGISTER AST-085",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-086",
+    "name": "Discount Contract",
+    "stage": "seed",
+    "direction": "Gear price",
+    "source": "CONTENT_REGISTER AST-086",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-087",
+    "name": "Purchase Ledger",
+    "stage": "seed",
+    "direction": "Transfer fee",
+    "source": "CONTENT_REGISTER AST-087",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-088",
+    "name": "Treasury Notes",
+    "stage": "seed",
+    "direction": "Reserve modifier",
+    "source": "CONTENT_REGISTER AST-088",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-089",
+    "name": "Credit Rating File",
+    "stage": "seed",
+    "direction": "Eligible loan costs",
+    "source": "CONTENT_REGISTER AST-089",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-090",
+    "name": "Insurance Reserve",
+    "stage": "seed",
+    "direction": "Healthcare costs",
+    "source": "CONTENT_REGISTER AST-090",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-091",
+    "name": "Tax Software",
+    "stage": "seed",
+    "direction": "Net revenue",
+    "source": "CONTENT_REGISTER AST-091",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-092",
+    "name": "Investment Account",
+    "stage": "seed",
+    "direction": "Bounded cash return",
+    "source": "CONTENT_REGISTER AST-092",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-093",
+    "name": "Budget Forecast",
+    "stage": "seed",
+    "direction": "Payroll capacity",
+    "source": "CONTENT_REGISTER AST-093",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-094",
+    "name": "Expense Card",
+    "stage": "seed",
+    "direction": "Reroll price",
+    "source": "CONTENT_REGISTER AST-094",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-095",
+    "name": "Vendor Contract",
+    "stage": "seed",
+    "direction": "Upgrade price",
+    "source": "CONTENT_REGISTER AST-095",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-096",
+    "name": "Capital Reserve",
+    "stage": "seed",
+    "direction": "Cash-based stat modifier",
+    "source": "CONTENT_REGISTER AST-096",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-097",
+    "name": "Audit Report",
+    "stage": "seed",
+    "direction": "Surcharge reduction",
+    "source": "CONTENT_REGISTER AST-097",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-098",
+    "name": "Preferred Shares",
+    "stage": "seed",
+    "direction": "Revenue, salary cost up",
+    "source": "CONTENT_REGISTER AST-098",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-099",
+    "name": "Risk Portfolio",
+    "stage": "seed",
+    "direction": "Return rate, incident risk up",
+    "source": "CONTENT_REGISTER AST-099",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-100",
+    "name": "Golden Ledger",
+    "stage": "seed",
+    "direction": "Revenue modifier with diminishing return",
+    "source": "CONTENT_REGISTER AST-100",
+    "reviewFlags": [],
+    "category": "Financial Assets",
+    "rarity": null
+  },
+  {
+    "id": "AST-101",
+    "name": "Wellness Stipend",
+    "stage": "seed",
+    "direction": "Recovery",
+    "source": "CONTENT_REGISTER AST-101",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-102",
+    "name": "Gym Membership",
+    "stage": "seed",
+    "direction": "Power",
+    "source": "CONTENT_REGISTER AST-102",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-103",
+    "name": "Training Budget",
+    "stage": "seed",
+    "direction": "XP",
+    "source": "CONTENT_REGISTER AST-103",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-104",
+    "name": "Commuter Pass",
+    "stage": "seed",
+    "direction": "Movement",
+    "source": "CONTENT_REGISTER AST-104",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-105",
+    "name": "Dental Package",
+    "stage": "seed",
+    "direction": "HP",
+    "source": "CONTENT_REGISTER AST-105",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-106",
+    "name": "Vision Package",
+    "stage": "seed",
+    "direction": "Crit chance",
+    "source": "CONTENT_REGISTER AST-106",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-107",
+    "name": "Standing Breaks",
+    "stage": "seed",
+    "direction": "Recovery",
+    "source": "CONTENT_REGISTER AST-107",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-108",
+    "name": "Vacation Fund",
+    "stage": "seed",
+    "direction": "Incident risk",
+    "source": "CONTENT_REGISTER AST-108",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-109",
+    "name": "Mentorship Materials",
+    "stage": "seed",
+    "direction": "XP",
+    "source": "CONTENT_REGISTER AST-109",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-110",
+    "name": "Breakroom Supplies",
+    "stage": "seed",
+    "direction": "Healing received",
+    "source": "CONTENT_REGISTER AST-110",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-111",
+    "name": "Ergonomics Budget",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-111",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-112",
+    "name": "Team Lunch",
+    "stage": "seed",
+    "direction": "Support",
+    "source": "CONTENT_REGISTER AST-112",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-113",
+    "name": "Safety Allowance",
+    "stage": "seed",
+    "direction": "Control resistance",
+    "source": "CONTENT_REGISTER AST-113",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-114",
+    "name": "Recognition Budget",
+    "stage": "seed",
+    "direction": "Power",
+    "source": "CONTENT_REGISTER AST-114",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-115",
+    "name": "Learning Subscription",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-115",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-116",
+    "name": "Childcare Credit",
+    "stage": "seed",
+    "direction": "Payroll expense modifier",
+    "source": "CONTENT_REGISTER AST-116",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-117",
+    "name": "Career Workshop",
+    "stage": "seed",
+    "direction": "Upgrade quality",
+    "source": "CONTENT_REGISTER AST-117",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-118",
+    "name": "Fitness Tracker",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER AST-118",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-119",
+    "name": "Executive Benefits",
+    "stage": "seed",
+    "direction": "HP up, salary cost up",
+    "source": "CONTENT_REGISTER AST-119",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-120",
+    "name": "Comprehensive Perks",
+    "stage": "seed",
+    "direction": "Recovery up, expense up",
+    "source": "CONTENT_REGISTER AST-120",
+    "reviewFlags": [],
+    "category": "Employee Benefits",
+    "rarity": null
+  },
+  {
+    "id": "AST-121",
+    "name": "Security Cameras",
+    "stage": "seed",
+    "direction": "Incident risk down",
+    "source": "CONTENT_REGISTER AST-121",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-122",
+    "name": "ID Badges",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-122",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-123",
+    "name": "Access Card Readers",
+    "stage": "seed",
+    "direction": "Disruption resistance",
+    "source": "CONTENT_REGISTER AST-123",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-124",
+    "name": "Door Locks",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-124",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-125",
+    "name": "Safety Signs",
+    "stage": "seed",
+    "direction": "Stagger resistance",
+    "source": "CONTENT_REGISTER AST-125",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-126",
+    "name": "Protective Mats",
+    "stage": "seed",
+    "direction": "Knockback resistance",
+    "source": "CONTENT_REGISTER AST-126",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-127",
+    "name": "First Aid Cabinet",
+    "stage": "seed",
+    "direction": "Healing received",
+    "source": "CONTENT_REGISTER AST-127",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-128",
+    "name": "Alarm System",
+    "stage": "seed",
+    "direction": "Reaction speed",
+    "source": "CONTENT_REGISTER AST-128",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-129",
+    "name": "Emergency Lights",
+    "stage": "seed",
+    "direction": "Movement",
+    "source": "CONTENT_REGISTER AST-129",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-130",
+    "name": "Metal Detectors",
+    "stage": "seed",
+    "direction": "Mitigation",
+    "source": "CONTENT_REGISTER AST-130",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-131",
+    "name": "Guard Booth",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-131",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-132",
+    "name": "Security Radios",
+    "stage": "seed",
+    "direction": "Support",
+    "source": "CONTENT_REGISTER AST-132",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-133",
+    "name": "Reinforced Doors",
+    "stage": "seed",
+    "direction": "HP",
+    "source": "CONTENT_REGISTER AST-133",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-134",
+    "name": "Safety Barriers",
+    "stage": "seed",
+    "direction": "Barrier strength",
+    "source": "CONTENT_REGISTER AST-134",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-135",
+    "name": "Surveillance Monitor",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-135",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-136",
+    "name": "Fire Blankets",
+    "stage": "seed",
+    "direction": "Burn resistance",
+    "source": "CONTENT_REGISTER AST-136",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-137",
+    "name": "Secure Cabinets",
+    "stage": "seed",
+    "direction": "Transfer cost",
+    "source": "CONTENT_REGISTER AST-137",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-138",
+    "name": "Training Dummies",
+    "stage": "seed",
+    "direction": "Power",
+    "source": "CONTENT_REGISTER AST-138",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-139",
+    "name": "Heavy Gates",
+    "stage": "seed",
+    "direction": "Defense up, movement down",
+    "source": "CONTENT_REGISTER AST-139",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-140",
+    "name": "Corporate Bunker",
+    "stage": "seed",
+    "direction": "HP up, purchase expense up",
+    "source": "CONTENT_REGISTER AST-140",
+    "reviewFlags": [],
+    "category": "Security",
+    "rarity": null
+  },
+  {
+    "id": "AST-141",
+    "name": "Business Cards",
+    "stage": "seed",
+    "direction": "Revenue",
+    "source": "CONTENT_REGISTER AST-141",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-142",
+    "name": "Brochure Stack",
+    "stage": "seed",
+    "direction": "Critical chance",
+    "source": "CONTENT_REGISTER AST-142",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-143",
+    "name": "Poster Campaign",
+    "stage": "seed",
+    "direction": "Support",
+    "source": "CONTENT_REGISTER AST-143",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-144",
+    "name": "Company Stickers",
+    "stage": "seed",
+    "direction": "Low shop cost",
+    "source": "CONTENT_REGISTER AST-144",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-145",
+    "name": "Brand Guidelines",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-145",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-146",
+    "name": "Social Media Kit",
+    "stage": "seed",
+    "direction": "Buff output",
+    "source": "CONTENT_REGISTER AST-146",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-147",
+    "name": "Promotional Pens",
+    "stage": "seed",
+    "direction": "Office output",
+    "source": "CONTENT_REGISTER AST-147",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-148",
+    "name": "Billboard Lease",
+    "stage": "seed",
+    "direction": "Revenue, expense up",
+    "source": "CONTENT_REGISTER AST-148",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-149",
+    "name": "Focus Group Reports",
+    "stage": "seed",
+    "direction": "XP",
+    "source": "CONTENT_REGISTER AST-149",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-150",
+    "name": "Ring Light",
+    "stage": "seed",
+    "direction": "Support",
+    "source": "CONTENT_REGISTER AST-150",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-151",
+    "name": "Camera Kit",
+    "stage": "seed",
+    "direction": "Crit damage",
+    "source": "CONTENT_REGISTER AST-151",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-152",
+    "name": "Email Templates",
+    "stage": "seed",
+    "direction": "Cooldown",
+    "source": "CONTENT_REGISTER AST-152",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-153",
+    "name": "Logo Refresh",
+    "stage": "seed",
+    "direction": "Power",
+    "source": "CONTENT_REGISTER AST-153",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-154",
+    "name": "Press Kit",
+    "stage": "seed",
+    "direction": "Debuff output",
+    "source": "CONTENT_REGISTER AST-154",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-155",
+    "name": "Ad Campaign",
+    "stage": "seed",
+    "direction": "Revenue",
+    "source": "CONTENT_REGISTER AST-155",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-156",
+    "name": "Survey Results",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-156",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-157",
+    "name": "Influencer Budget",
+    "stage": "seed",
+    "direction": "Buff strength, purchase cost up",
+    "source": "CONTENT_REGISTER AST-157",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-158",
+    "name": "Event Booth",
+    "stage": "seed",
+    "direction": "Recruitment cost",
+    "source": "CONTENT_REGISTER AST-158",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-159",
+    "name": "Viral Content Studio",
+    "stage": "seed",
+    "direction": "Support and speed",
+    "source": "CONTENT_REGISTER AST-159",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-160",
+    "name": "Luxury Branding",
+    "stage": "seed",
+    "direction": "Revenue up, payroll pressure up",
+    "source": "CONTENT_REGISTER AST-160",
+    "reviewFlags": [],
+    "category": "Marketing",
+    "rarity": null
+  },
+  {
+    "id": "AST-161",
+    "name": "Toolbox",
+    "stage": "seed",
+    "direction": "Upgrade cost",
+    "source": "CONTENT_REGISTER AST-161",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-162",
+    "name": "Wrenches",
+    "stage": "seed",
+    "direction": "Mechanical output",
+    "source": "CONTENT_REGISTER AST-162",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-163",
+    "name": "Steel Shelving",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-163",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-164",
+    "name": "Hydraulic Lift",
+    "stage": "seed",
+    "direction": "Heavy output",
+    "source": "CONTENT_REGISTER AST-164",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-165",
+    "name": "Pallet Jack",
+    "stage": "seed",
+    "direction": "Movement",
+    "source": "CONTENT_REGISTER AST-165",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-166",
+    "name": "Power Tools",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER AST-166",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-167",
+    "name": "Workbench",
+    "stage": "seed",
+    "direction": "Upgrade efficiency",
+    "source": "CONTENT_REGISTER AST-167",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-168",
+    "name": "Welding Station",
+    "stage": "seed",
+    "direction": "Burn resistance",
+    "source": "CONTENT_REGISTER AST-168",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-169",
+    "name": "Safety Cones",
+    "stage": "seed",
+    "direction": "Control resistance",
+    "source": "CONTENT_REGISTER AST-169",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-170",
+    "name": "Air Compressor",
+    "stage": "seed",
+    "direction": "Mechanical output",
+    "source": "CONTENT_REGISTER AST-170",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-171",
+    "name": "Assembly Line",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER AST-171",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-172",
+    "name": "Spare Parts",
+    "stage": "seed",
+    "direction": "Transfer cost",
+    "source": "CONTENT_REGISTER AST-172",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-173",
+    "name": "Steel Plates",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER AST-173",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-174",
+    "name": "Industrial Fan",
+    "stage": "seed",
+    "direction": "Movement",
+    "source": "CONTENT_REGISTER AST-174",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-175",
+    "name": "Conveyor Belt",
+    "stage": "seed",
+    "direction": "Attack interval",
+    "source": "CONTENT_REGISTER AST-175",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-176",
+    "name": "Forklift Rental",
+    "stage": "seed",
+    "direction": "Heavy output",
+    "source": "CONTENT_REGISTER AST-176",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-177",
+    "name": "Pressure Gauge",
+    "stage": "seed",
+    "direction": "Critical chance",
+    "source": "CONTENT_REGISTER AST-177",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-178",
+    "name": "Machining Station",
+    "stage": "seed",
+    "direction": "Power",
+    "source": "CONTENT_REGISTER AST-178",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-179",
+    "name": "Reinforced Workshop",
+    "stage": "seed",
+    "direction": "Defense up, speed down",
+    "source": "CONTENT_REGISTER AST-179",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-180",
+    "name": "Automation Rig",
+    "stage": "seed",
+    "direction": "Output up, maintenance cost up",
+    "source": "CONTENT_REGISTER AST-180",
+    "reviewFlags": [],
+    "category": "Industrial",
+    "rarity": null
+  },
+  {
+    "id": "AST-181",
+    "name": "Mystery Box",
+    "stage": "seed",
+    "direction": "Mixed stats",
+    "source": "CONTENT_REGISTER AST-181",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-182",
+    "name": "Motivational Rock",
+    "stage": "seed",
+    "direction": "HP",
+    "source": "CONTENT_REGISTER AST-182",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-183",
+    "name": "Office Aquarium",
+    "stage": "seed",
+    "direction": "Recovery",
+    "source": "CONTENT_REGISTER AST-183",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-184",
+    "name": "Lucky Stapler",
+    "stage": "seed",
+    "direction": "Critical chance",
+    "source": "CONTENT_REGISTER AST-184",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-185",
+    "name": "Fake Award",
+    "stage": "seed",
+    "direction": "Power",
+    "source": "CONTENT_REGISTER AST-185",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-186",
+    "name": "Executive Hammock",
+    "stage": "seed",
+    "direction": "Recovery up, speed down",
+    "source": "CONTENT_REGISTER AST-186",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-187",
+    "name": "UFO Poster",
+    "stage": "seed",
+    "direction": "Alien output",
+    "source": "CONTENT_REGISTER AST-187",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-188",
+    "name": "Fortune Cookie Jar",
+    "stage": "seed",
+    "direction": "Crit damage",
+    "source": "CONTENT_REGISTER AST-188",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-189",
+    "name": "Haunted Printer",
+    "stage": "seed",
+    "direction": "Office output up, incident risk up",
+    "source": "CONTENT_REGISTER AST-189",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-190",
+    "name": "Corporate Crystal",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER AST-190",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-191",
+    "name": "Suspicious Antenna",
+    "stage": "seed",
+    "direction": "Shock effectiveness",
+    "source": "CONTENT_REGISTER AST-191",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-192",
+    "name": "Plastic Sword Collection",
+    "stage": "seed",
+    "direction": "Blade output",
+    "source": "CONTENT_REGISTER AST-192",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-193",
+    "name": "Rubber Duck Shrine",
+    "stage": "seed",
+    "direction": "Support",
+    "source": "CONTENT_REGISTER AST-193",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-194",
+    "name": "Desk Volcano",
+    "stage": "seed",
+    "direction": "Burn effect",
+    "source": "CONTENT_REGISTER AST-194",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-195",
+    "name": "Do-It-Yourself Robot",
+    "stage": "seed",
+    "direction": "Mechanical output",
+    "source": "CONTENT_REGISTER AST-195",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-196",
+    "name": "Very Expensive Plant",
+    "stage": "seed",
+    "direction": "Healing received",
+    "source": "CONTENT_REGISTER AST-196",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-197",
+    "name": "Time Management Cube",
+    "stage": "seed",
+    "direction": "Cooldown",
+    "source": "CONTENT_REGISTER AST-197",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-198",
+    "name": "Unlicensed-Looking Gadget",
+    "stage": "seed",
+    "direction": "Electronic output up, defense down",
+    "source": "CONTENT_REGISTER AST-198",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-199",
+    "name": "Questionable Potion Cabinet",
+    "stage": "seed",
+    "direction": "Status output up, healing down",
+    "source": "CONTENT_REGISTER AST-199",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  },
+  {
+    "id": "AST-200",
+    "name": "Definitely Legal Machine",
+    "stage": "seed",
+    "direction": "Revenue up, incident risk up",
+    "source": "CONTENT_REGISTER AST-200",
+    "reviewFlags": [],
+    "category": "Questionable Purchases",
+    "rarity": null
+  }
+]

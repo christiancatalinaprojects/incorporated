@@ -1,0 +1,31 @@
+{
+  "name": "incorporated",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Incorporated — corporate management auto-battler roguelite (offline-first browser game)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run content:validate && tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "content:build": "tsx tools/content/build-seeds.ts",
+    "content:validate": "tsx tools/content/validate.ts",
+    "trace": "tsx tools/trace/report.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "fast-check": "^3.23.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

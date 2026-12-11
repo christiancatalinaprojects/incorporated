@@ -1,0 +1,92 @@
+[
+  {
+    "id": "DIFF-01",
+    "name": "Orientation",
+    "stage": "seed",
+    "direction": "Base rules",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 1
+  },
+  {
+    "id": "DIFF-02",
+    "name": "Probation",
+    "stage": "seed",
+    "direction": "Stronger enemies",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 2
+  },
+  {
+    "id": "DIFF-03",
+    "name": "Performance Review",
+    "stage": "seed",
+    "direction": "Economic pressure",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 3
+  },
+  {
+    "id": "DIFF-04",
+    "name": "Overtime",
+    "stage": "seed",
+    "direction": "Stricter combat",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 4
+  },
+  {
+    "id": "DIFF-05",
+    "name": "Corporate Restructuring",
+    "stage": "seed",
+    "direction": "More incidents",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 5
+  },
+  {
+    "id": "DIFF-06",
+    "name": "Budget Cuts",
+    "stage": "seed",
+    "direction": "Reduced financial flexibility",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 6
+  },
+  {
+    "id": "DIFF-07",
+    "name": "Hostile Environment",
+    "stage": "seed",
+    "direction": "Stronger elites",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 7
+  },
+  {
+    "id": "DIFF-08",
+    "name": "Hostile Takeover",
+    "stage": "seed",
+    "direction": "More sophisticated enemy compositions",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 8
+  },
+  {
+    "id": "DIFF-09",
+    "name": "Corporate Crisis",
+    "stage": "seed",
+    "direction": "Enhanced bosses",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 9
+  },
+  {
+    "id": "DIFF-10",
+    "name": "Maximum Liability",
+    "stage": "seed",
+    "direction": "Cumulative culmination",
+    "source": "GDD META-002 / CONTENT_BIBLE §10",
+    "reviewFlags": [],
+    "tier": 10
+  }
+]

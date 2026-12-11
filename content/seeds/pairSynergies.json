@@ -1,0 +1,182 @@
+[
+  {
+    "id": "SYN-PAIR-SALES-SECURITY",
+    "name": "Aggressive Expansion",
+    "stage": "seed",
+    "direction": "Sales offensive benefit while Security active (explicit dynamic condition)",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-SALES",
+      "DEPT-SECURITY"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-SALES-IT",
+    "name": "Sales Automation",
+    "stage": "seed",
+    "direction": "Sales department cooldown reduction",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-SALES",
+      "DEPT-IT"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-SALES-HR",
+    "name": "Employee Incentives",
+    "stage": "seed",
+    "direction": "Sales healing received",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-SALES",
+      "DEPT-HR"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-SALES-ACCOUNTING",
+    "name": "Revenue Optimization",
+    "stage": "seed",
+    "direction": "Company battle revenue",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-SALES",
+      "DEPT-ACCOUNTING"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-SALES-MARKETING",
+    "name": "Market Penetration",
+    "stage": "seed",
+    "direction": "Both critical effectiveness",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-SALES",
+      "DEPT-MARKETING"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-SECURITY-IT",
+    "name": "Cybersecurity",
+    "stage": "seed",
+    "direction": "Ability disruption resistance",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-SECURITY",
+      "DEPT-IT"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-SECURITY-HR",
+    "name": "Workplace Safety",
+    "stage": "seed",
+    "direction": "Security durability and HR healing",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-SECURITY",
+      "DEPT-HR"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-SECURITY-ACCOUNTING",
+    "name": "Risk Management",
+    "stage": "seed",
+    "direction": "Company mitigation",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-SECURITY",
+      "DEPT-ACCOUNTING"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-SECURITY-MARKETING",
+    "name": "Damage Control",
+    "stage": "seed",
+    "direction": "Security vs marked enemies",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-SECURITY",
+      "DEPT-MARKETING"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-IT-HR",
+    "name": "Digital Healthcare",
+    "stage": "seed",
+    "direction": "HR cooldowns and IT support",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-IT",
+      "DEPT-HR"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-IT-ACCOUNTING",
+    "name": "Financial Technology",
+    "stage": "seed",
+    "direction": "Both Intelligence",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-IT",
+      "DEPT-ACCOUNTING"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-IT-MARKETING",
+    "name": "Digital Marketing",
+    "stage": "seed",
+    "direction": "Temporary buff effectiveness",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-IT",
+      "DEPT-MARKETING"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-HR-ACCOUNTING",
+    "name": "Employee Benefits",
+    "stage": "seed",
+    "direction": "Eligible treatment costs reduced",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-HR",
+      "DEPT-ACCOUNTING"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-HR-MARKETING",
+    "name": "Company Culture",
+    "stage": "seed",
+    "direction": "Allied support effectiveness",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-HR",
+      "DEPT-MARKETING"
+    ]
+  },
+  {
+    "id": "SYN-PAIR-ACCOUNTING-MARKETING",
+    "name": "Brand Value",
+    "stage": "seed",
+    "direction": "Equipment resale, subject anti-arbitrage",
+    "source": "CONTENT_BIBLE §4",
+    "reviewFlags": [],
+    "departments": [
+      "DEPT-ACCOUNTING",
+      "DEPT-MARKETING"
+    ]
+  }
+]

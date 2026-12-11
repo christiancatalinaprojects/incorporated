@@ -1,0 +1,542 @@
+[
+  {
+    "id": "ENM-001",
+    "name": "Garage Startup",
+    "stage": "seed",
+    "direction": "IT/Marketing, improvised office gear",
+    "source": "CONTENT_REGISTER ENM-001",
+    "reviewFlags": [],
+    "environment": "ENV-STARTUP-INCUBATOR"
+  },
+  {
+    "id": "ENM-002",
+    "name": "Side Hustlers",
+    "stage": "seed",
+    "direction": "Sales, quick low-cost attacks",
+    "source": "CONTENT_REGISTER ENM-002",
+    "reviewFlags": [],
+    "environment": "ENV-STARTUP-INCUBATOR"
+  },
+  {
+    "id": "ENM-003",
+    "name": "Coworking Crew",
+    "stage": "seed",
+    "direction": "Mixed, office gear",
+    "source": "CONTENT_REGISTER ENM-003",
+    "reviewFlags": [],
+    "environment": "ENV-STARTUP-INCUBATOR"
+  },
+  {
+    "id": "ENM-004",
+    "name": "Intern Army",
+    "stage": "seed",
+    "direction": "Large low-rank mixed roster",
+    "source": "CONTENT_REGISTER ENM-004",
+    "reviewFlags": [],
+    "environment": "ENV-STARTUP-INCUBATOR"
+  },
+  {
+    "id": "ENM-005",
+    "name": "Pitch Team",
+    "stage": "seed",
+    "direction": "Sales/Marketing support",
+    "source": "CONTENT_REGISTER ENM-005",
+    "reviewFlags": [],
+    "environment": "ENV-STARTUP-INCUBATOR"
+  },
+  {
+    "id": "ENM-006",
+    "name": "Budget Security",
+    "stage": "seed",
+    "direction": "Security with basic blunt gear",
+    "source": "CONTENT_REGISTER ENM-006",
+    "reviewFlags": [],
+    "environment": "ENV-STARTUP-INCUBATOR"
+  },
+  {
+    "id": "ENM-007",
+    "name": "Cubicle Collective",
+    "stage": "seed",
+    "direction": "Mixed office gear",
+    "source": "CONTENT_REGISTER ENM-007",
+    "reviewFlags": [],
+    "environment": "ENV-COMMERCIAL-OFFICES"
+  },
+  {
+    "id": "ENM-008",
+    "name": "Middle Management",
+    "stage": "seed",
+    "direction": "Sales/Accounting developed ranks",
+    "source": "CONTENT_REGISTER ENM-008",
+    "reviewFlags": [],
+    "environment": "ENV-COMMERCIAL-OFFICES"
+  },
+  {
+    "id": "ENM-009",
+    "name": "Rent-a-Cops",
+    "stage": "seed",
+    "direction": "Security defensive gear",
+    "source": "CONTENT_REGISTER ENM-009",
+    "reviewFlags": [],
+    "environment": "ENV-COMMERCIAL-OFFICES"
+  },
+  {
+    "id": "ENM-010",
+    "name": "Help Desk",
+    "stage": "seed",
+    "direction": "IT electronic gear",
+    "source": "CONTENT_REGISTER ENM-010",
+    "reviewFlags": [],
+    "environment": "ENV-COMMERCIAL-OFFICES"
+  },
+  {
+    "id": "ENM-011",
+    "name": "HR Compliance Team",
+    "stage": "seed",
+    "direction": "HR/Security sustain",
+    "source": "CONTENT_REGISTER ENM-011",
+    "reviewFlags": [],
+    "environment": "ENV-COMMERCIAL-OFFICES"
+  },
+  {
+    "id": "ENM-012",
+    "name": "Office Supply Syndicate",
+    "stage": "seed",
+    "direction": "Mixed Office family focus",
+    "source": "CONTENT_REGISTER ENM-012",
+    "reviewFlags": [],
+    "environment": "ENV-COMMERCIAL-OFFICES"
+  },
+  {
+    "id": "ENM-013",
+    "name": "Call Center",
+    "stage": "seed",
+    "direction": "Sales rapid attacks",
+    "source": "CONTENT_REGISTER ENM-013",
+    "reviewFlags": [],
+    "environment": "ENV-CUSTOMER-SERVICE-CENTER"
+  },
+  {
+    "id": "ENM-014",
+    "name": "Complaint Desk",
+    "stage": "seed",
+    "direction": "HR/Security mitigation",
+    "source": "CONTENT_REGISTER ENM-014",
+    "reviewFlags": [],
+    "environment": "ENV-CUSTOMER-SERVICE-CENTER"
+  },
+  {
+    "id": "ENM-015",
+    "name": "Escalation Team",
+    "stage": "seed",
+    "direction": "Sales/IT disruption",
+    "source": "CONTENT_REGISTER ENM-015",
+    "reviewFlags": [],
+    "environment": "ENV-CUSTOMER-SERVICE-CENTER"
+  },
+  {
+    "id": "ENM-016",
+    "name": "Retention Specialists",
+    "stage": "seed",
+    "direction": "Sales/HR support",
+    "source": "CONTENT_REGISTER ENM-016",
+    "reviewFlags": [],
+    "environment": "ENV-CUSTOMER-SERVICE-CENTER"
+  },
+  {
+    "id": "ENM-017",
+    "name": "Ticket Queue",
+    "stage": "seed",
+    "direction": "IT cooldown focus",
+    "source": "CONTENT_REGISTER ENM-017",
+    "reviewFlags": [],
+    "environment": "ENV-CUSTOMER-SERVICE-CENTER"
+  },
+  {
+    "id": "ENM-018",
+    "name": "Social Response Team",
+    "stage": "seed",
+    "direction": "Marketing/Sales buffs",
+    "source": "CONTENT_REGISTER ENM-018",
+    "reviewFlags": [],
+    "environment": "ENV-CUSTOMER-SERVICE-CENTER"
+  },
+  {
+    "id": "ENM-019",
+    "name": "Day Traders",
+    "stage": "seed",
+    "direction": "Accounting/Sales precision",
+    "source": "CONTENT_REGISTER ENM-019",
+    "reviewFlags": [],
+    "environment": "ENV-FINANCIAL-DISTRICT"
+  },
+  {
+    "id": "ENM-020",
+    "name": "Budget Committee",
+    "stage": "seed",
+    "direction": "Accounting/HR efficient support",
+    "source": "CONTENT_REGISTER ENM-020",
+    "reviewFlags": [],
+    "environment": "ENV-FINANCIAL-DISTRICT"
+  },
+  {
+    "id": "ENM-021",
+    "name": "Collection Agency",
+    "stage": "seed",
+    "direction": "Sales/Security heavy pressure",
+    "source": "CONTENT_REGISTER ENM-021",
+    "reviewFlags": [],
+    "environment": "ENV-FINANCIAL-DISTRICT"
+  },
+  {
+    "id": "ENM-022",
+    "name": "Tax Office",
+    "stage": "seed",
+    "direction": "Accounting/IT intelligence",
+    "source": "CONTENT_REGISTER ENM-022",
+    "reviewFlags": [],
+    "environment": "ENV-FINANCIAL-DISTRICT"
+  },
+  {
+    "id": "ENM-023",
+    "name": "Investment Bankers",
+    "stage": "seed",
+    "direction": "Accounting/Marketing buffs",
+    "source": "CONTENT_REGISTER ENM-023",
+    "reviewFlags": [],
+    "environment": "ENV-FINANCIAL-DISTRICT"
+  },
+  {
+    "id": "ENM-024",
+    "name": "Insurance Adjusters",
+    "stage": "seed",
+    "direction": "Accounting/Security mitigation",
+    "source": "CONTENT_REGISTER ENM-024",
+    "reviewFlags": [],
+    "environment": "ENV-FINANCIAL-DISTRICT"
+  },
+  {
+    "id": "ENM-025",
+    "name": "Regional Managers",
+    "stage": "seed",
+    "direction": "Mixed promoted ranks",
+    "source": "CONTENT_REGISTER ENM-025",
+    "reviewFlags": [],
+    "environment": "ENV-CORPORATE-HEADQUARTERS"
+  },
+  {
+    "id": "ENM-026",
+    "name": "Corporate Security",
+    "stage": "seed",
+    "direction": "Security heavy/defensive gear",
+    "source": "CONTENT_REGISTER ENM-026",
+    "reviewFlags": [],
+    "environment": "ENV-CORPORATE-HEADQUARTERS"
+  },
+  {
+    "id": "ENM-027",
+    "name": "Enterprise IT",
+    "stage": "seed",
+    "direction": "IT mechanical/electronic",
+    "source": "CONTENT_REGISTER ENM-027",
+    "reviewFlags": [],
+    "environment": "ENV-CORPORATE-HEADQUARTERS"
+  },
+  {
+    "id": "ENM-028",
+    "name": "Benefits Department",
+    "stage": "seed",
+    "direction": "HR/Accounting sustain",
+    "source": "CONTENT_REGISTER ENM-028",
+    "reviewFlags": [],
+    "environment": "ENV-CORPORATE-HEADQUARTERS"
+  },
+  {
+    "id": "ENM-029",
+    "name": "Brand Division",
+    "stage": "seed",
+    "direction": "Marketing/IT support",
+    "source": "CONTENT_REGISTER ENM-029",
+    "reviewFlags": [],
+    "environment": "ENV-CORPORATE-HEADQUARTERS"
+  },
+  {
+    "id": "ENM-030",
+    "name": "National Sales Team",
+    "stage": "seed",
+    "direction": "Sales precision/ballistic",
+    "source": "CONTENT_REGISTER ENM-030",
+    "reviewFlags": [],
+    "environment": "ENV-CORPORATE-HEADQUARTERS"
+  },
+  {
+    "id": "ENM-031",
+    "name": "Prototype Team",
+    "stage": "seed",
+    "direction": "IT/Marketing mechanical",
+    "source": "CONTENT_REGISTER ENM-031",
+    "reviewFlags": [],
+    "environment": "ENV-RESEARCH-AND-DEVELOPMENT"
+  },
+  {
+    "id": "ENM-032",
+    "name": "Lab Assistants",
+    "stage": "seed",
+    "direction": "IT/HR medical/electronic",
+    "source": "CONTENT_REGISTER ENM-032",
+    "reviewFlags": [],
+    "environment": "ENV-RESEARCH-AND-DEVELOPMENT"
+  },
+  {
+    "id": "ENM-033",
+    "name": "Test Subjects",
+    "stage": "seed",
+    "direction": "Security/Sales unusual gear",
+    "source": "CONTENT_REGISTER ENM-033",
+    "reviewFlags": [],
+    "environment": "ENV-RESEARCH-AND-DEVELOPMENT"
+  },
+  {
+    "id": "ENM-034",
+    "name": "Automation Division",
+    "stage": "seed",
+    "direction": "IT mechanical frequency",
+    "source": "CONTENT_REGISTER ENM-034",
+    "reviewFlags": [],
+    "environment": "ENV-RESEARCH-AND-DEVELOPMENT"
+  },
+  {
+    "id": "ENM-035",
+    "name": "Alien Research",
+    "stage": "seed",
+    "direction": "IT alien gear",
+    "source": "CONTENT_REGISTER ENM-035",
+    "reviewFlags": [],
+    "environment": "ENV-RESEARCH-AND-DEVELOPMENT"
+  },
+  {
+    "id": "ENM-036",
+    "name": "Product Designers",
+    "stage": "seed",
+    "direction": "Marketing improvised/magical",
+    "source": "CONTENT_REGISTER ENM-036",
+    "reviewFlags": [],
+    "environment": "ENV-RESEARCH-AND-DEVELOPMENT"
+  },
+  {
+    "id": "ENM-037",
+    "name": "Contract Review",
+    "stage": "seed",
+    "direction": "Accounting/IT disruption",
+    "source": "CONTENT_REGISTER ENM-037",
+    "reviewFlags": [],
+    "environment": "ENV-LEGAL-DEPARTMENT"
+  },
+  {
+    "id": "ENM-038",
+    "name": "Litigation Team",
+    "stage": "seed",
+    "direction": "Sales precision",
+    "source": "CONTENT_REGISTER ENM-038",
+    "reviewFlags": [],
+    "environment": "ENV-LEGAL-DEPARTMENT"
+  },
+  {
+    "id": "ENM-039",
+    "name": "Compliance Officers",
+    "stage": "seed",
+    "direction": "HR/Security",
+    "source": "CONTENT_REGISTER ENM-039",
+    "reviewFlags": [],
+    "environment": "ENV-LEGAL-DEPARTMENT"
+  },
+  {
+    "id": "ENM-040",
+    "name": "Risk Counsel",
+    "stage": "seed",
+    "direction": "Accounting/Security mitigation",
+    "source": "CONTENT_REGISTER ENM-040",
+    "reviewFlags": [],
+    "environment": "ENV-LEGAL-DEPARTMENT"
+  },
+  {
+    "id": "ENM-041",
+    "name": "Public Relations Counsel",
+    "stage": "seed",
+    "direction": "Marketing/HR support",
+    "source": "CONTENT_REGISTER ENM-041",
+    "reviewFlags": [],
+    "environment": "ENV-LEGAL-DEPARTMENT"
+  },
+  {
+    "id": "ENM-042",
+    "name": "Senior Partners",
+    "stage": "seed",
+    "direction": "Mixed high-rank efficient units",
+    "source": "CONTENT_REGISTER ENM-042",
+    "reviewFlags": [],
+    "environment": "ENV-LEGAL-DEPARTMENT"
+  },
+  {
+    "id": "ENM-043",
+    "name": "Executive Assistants",
+    "stage": "seed",
+    "direction": "HR/Marketing buffs",
+    "source": "CONTENT_REGISTER ENM-043",
+    "reviewFlags": [],
+    "environment": "ENV-EXECUTIVE-SUITES"
+  },
+  {
+    "id": "ENM-044",
+    "name": "Private Security",
+    "stage": "seed",
+    "direction": "Security defensive/heavy",
+    "source": "CONTENT_REGISTER ENM-044",
+    "reviewFlags": [],
+    "environment": "ENV-EXECUTIVE-SUITES"
+  },
+  {
+    "id": "ENM-045",
+    "name": "Senior Sales Directors",
+    "stage": "seed",
+    "direction": "Sales high rank",
+    "source": "CONTENT_REGISTER ENM-045",
+    "reviewFlags": [],
+    "environment": "ENV-EXECUTIVE-SUITES"
+  },
+  {
+    "id": "ENM-046",
+    "name": "Chief Technology Office",
+    "stage": "seed",
+    "direction": "IT advanced gear",
+    "source": "CONTENT_REGISTER ENM-046",
+    "reviewFlags": [],
+    "environment": "ENV-EXECUTIVE-SUITES"
+  },
+  {
+    "id": "ENM-047",
+    "name": "Finance Directors",
+    "stage": "seed",
+    "direction": "Accounting high rank",
+    "source": "CONTENT_REGISTER ENM-047",
+    "reviewFlags": [],
+    "environment": "ENV-EXECUTIVE-SUITES"
+  },
+  {
+    "id": "ENM-048",
+    "name": "Executive Coalition",
+    "stage": "seed",
+    "direction": "Mixed promoted roster",
+    "source": "CONTENT_REGISTER ENM-048",
+    "reviewFlags": [],
+    "environment": "ENV-EXECUTIVE-SUITES"
+  },
+  {
+    "id": "ENM-049",
+    "name": "Luxury Consultants",
+    "stage": "seed",
+    "direction": "Marketing/Accounting",
+    "source": "CONTENT_REGISTER ENM-049",
+    "reviewFlags": [],
+    "environment": "ENV-PENTHOUSE"
+  },
+  {
+    "id": "ENM-050",
+    "name": "VIP Protection",
+    "stage": "seed",
+    "direction": "Security/HR",
+    "source": "CONTENT_REGISTER ENM-050",
+    "reviewFlags": [],
+    "environment": "ENV-PENTHOUSE"
+  },
+  {
+    "id": "ENM-051",
+    "name": "High-Roller Sales",
+    "stage": "seed",
+    "direction": "Sales crit",
+    "source": "CONTENT_REGISTER ENM-051",
+    "reviewFlags": [],
+    "environment": "ENV-PENTHOUSE"
+  },
+  {
+    "id": "ENM-052",
+    "name": "Private Research Group",
+    "stage": "seed",
+    "direction": "IT alien/magical",
+    "source": "CONTENT_REGISTER ENM-052",
+    "reviewFlags": [],
+    "environment": "ENV-PENTHOUSE"
+  },
+  {
+    "id": "ENM-053",
+    "name": "Wealth Management",
+    "stage": "seed",
+    "direction": "Accounting/Sales",
+    "source": "CONTENT_REGISTER ENM-053",
+    "reviewFlags": [],
+    "environment": "ENV-PENTHOUSE"
+  },
+  {
+    "id": "ENM-054",
+    "name": "Luxury Brand House",
+    "stage": "seed",
+    "direction": "Marketing mixed high-quality gear",
+    "source": "CONTENT_REGISTER ENM-054",
+    "reviewFlags": [],
+    "environment": "ENV-PENTHOUSE"
+  },
+  {
+    "id": "ENM-055",
+    "name": "Board Candidates",
+    "stage": "seed",
+    "direction": "Mixed directors",
+    "source": "CONTENT_REGISTER ENM-055",
+    "reviewFlags": [],
+    "environment": "ENV-BOARDROOM"
+  },
+  {
+    "id": "ENM-056",
+    "name": "Executive Bodyguards",
+    "stage": "seed",
+    "direction": "Security/HR",
+    "source": "CONTENT_REGISTER ENM-056",
+    "reviewFlags": [],
+    "environment": "ENV-BOARDROOM"
+  },
+  {
+    "id": "ENM-057",
+    "name": "Acquisition Team",
+    "stage": "seed",
+    "direction": "Sales/Accounting",
+    "source": "CONTENT_REGISTER ENM-057",
+    "reviewFlags": [],
+    "environment": "ENV-BOARDROOM"
+  },
+  {
+    "id": "ENM-058",
+    "name": "Strategic Advisors",
+    "stage": "seed",
+    "direction": "IT/Marketing",
+    "source": "CONTENT_REGISTER ENM-058",
+    "reviewFlags": [],
+    "environment": "ENV-BOARDROOM"
+  },
+  {
+    "id": "ENM-059",
+    "name": "Corporate Governance",
+    "stage": "seed",
+    "direction": "HR/Accounting",
+    "source": "CONTENT_REGISTER ENM-059",
+    "reviewFlags": [],
+    "environment": "ENV-BOARDROOM"
+  },
+  {
+    "id": "ENM-060",
+    "name": "Chairman’s Staff",
+    "stage": "seed",
+    "direction": "Mixed high-rank advanced gear",
+    "source": "CONTENT_REGISTER ENM-060",
+    "reviewFlags": [],
+    "environment": "ENV-BOARDROOM"
+  }
+]

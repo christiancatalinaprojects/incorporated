@@ -1,0 +1,136 @@
+[
+  {
+    "id": "BOSS-HUSTLE-BRO",
+    "name": "Hustle Bro",
+    "stage": "seed",
+    "direction": "Ramping attack speed, low-HP frenzy",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-INFINITE-ESPRESSO",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-FRANCHISEE",
+    "name": "Franchisee",
+    "stage": "seed",
+    "direction": "Reinforcement and matching-unit strength",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-GOLDEN-SPATULA",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-INFLUENCER",
+    "name": "Influencer",
+    "stage": "seed",
+    "direction": "Buff followers and spread buffs",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-RING-LIGHT-OF-FAME",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-MICROMANAGER",
+    "name": "Micromanager",
+    "stage": "seed",
+    "direction": "Marks target, accelerates subordinates",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-CLIPBOARD-OF-AUTHORITY",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-KAREN",
+    "name": "Karen",
+    "stage": "seed",
+    "direction": "Interrupts and suppresses department abilities",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [
+      "meme name; keep per humor direction, confirm"
+    ],
+    "mythic": "MYTH-MANAGER-SUMMONER",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-OFFICE-BULLY",
+    "name": "Office Bully",
+    "stage": "seed",
+    "direction": "Low-HP target, offensive gain on KO",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-STEEL-TOED-BOOTS",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-NEPO-BABY",
+    "name": "Nepo Baby",
+    "stage": "seed",
+    "direction": "Legendary equipment, emergency shield",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [
+      "meme term; keep per humor direction, confirm"
+    ],
+    "mythic": "MYTH-DADDYS-CREDIT-CARD",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-AUDITOR",
+    "name": "Auditor",
+    "stage": "seed",
+    "direction": "Suppresses largest positive asset stat, high-salary targets",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-CALCULATOR-OF-DOOM",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-UNION-BUSTER",
+    "name": "Union Buster",
+    "stage": "seed",
+    "direction": "Temporarily weakens synergies, healing reduction",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-EXECUTIVE-BRIEFCASE",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-CORPORATE-SHARK",
+    "name": "Corporate Shark",
+    "stage": "seed",
+    "direction": "Payroll-overcapacity pressure, high-salary targets",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-SHARKSKIN-SUIT",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-CONSULTANT",
+    "name": "Consultant",
+    "stage": "seed",
+    "direction": "Adaptive resistance to frequent attack types, strategy changes",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-POWERPOINT-CLICKER",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-VENTURE-CAPITALIST",
+    "name": "Venture Capitalist",
+    "stage": "seed",
+    "direction": "Upgrades surviving allies, sacrifices to empower self",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-GOLDEN-INVESTMENT-PORTFOLIO",
+    "fixedFinale": false
+  },
+  {
+    "id": "BOSS-BOARD-OF-DIRECTORS",
+    "name": "Board of Directors",
+    "stage": "seed",
+    "direction": "Chairman plus five department directors; phased corporate coordination",
+    "source": "CONTENT_BIBLE §7",
+    "reviewFlags": [],
+    "mythic": "MYTH-GOLDEN-HANDSHAKE",
+    "fixedFinale": true
+  }
+]

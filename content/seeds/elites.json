@@ -1,0 +1,182 @@
+[
+  {
+    "id": "ELT-001",
+    "name": "Pitch Perfect",
+    "stage": "seed",
+    "direction": "periodically amplifies coordinated attacks",
+    "source": "CONTENT_REGISTER ELT-001",
+    "reviewFlags": [],
+    "environment": "ENV-STARTUP-INCUBATOR"
+  },
+  {
+    "id": "ELT-002",
+    "name": "The Internship Program",
+    "stage": "seed",
+    "direction": "limited scheduled reinforcements",
+    "source": "CONTENT_REGISTER ELT-002",
+    "reviewFlags": [],
+    "environment": "ENV-STARTUP-INCUBATOR"
+  },
+  {
+    "id": "ELT-003",
+    "name": "Cubicle Maze",
+    "stage": "seed",
+    "direction": "shifting safe/unsafe positioning",
+    "source": "CONTENT_REGISTER ELT-003",
+    "reviewFlags": [],
+    "environment": "ENV-COMMERCIAL-OFFICES"
+  },
+  {
+    "id": "ELT-004",
+    "name": "Security Audit",
+    "stage": "seed",
+    "direction": "temporary marked-target pressure",
+    "source": "CONTENT_REGISTER ELT-004",
+    "reviewFlags": [],
+    "environment": "ENV-COMMERCIAL-OFFICES"
+  },
+  {
+    "id": "ELT-005",
+    "name": "Escalation Queue",
+    "stage": "seed",
+    "direction": "successive bounded attack waves",
+    "source": "CONTENT_REGISTER ELT-005",
+    "reviewFlags": [],
+    "environment": "ENV-CUSTOMER-SERVICE-CENTER"
+  },
+  {
+    "id": "ELT-006",
+    "name": "Complaint Storm",
+    "stage": "seed",
+    "direction": "periodic weakening pulse",
+    "source": "CONTENT_REGISTER ELT-006",
+    "reviewFlags": [],
+    "environment": "ENV-CUSTOMER-SERVICE-CENTER"
+  },
+  {
+    "id": "ELT-007",
+    "name": "Margin Call",
+    "stage": "seed",
+    "direction": "temporary pressure based on payroll/cash snapshot",
+    "source": "CONTENT_REGISTER ELT-007",
+    "reviewFlags": [],
+    "environment": "ENV-FINANCIAL-DISTRICT"
+  },
+  {
+    "id": "ELT-008",
+    "name": "The Risk Committee",
+    "stage": "seed",
+    "direction": "rotating mitigation windows",
+    "source": "CONTENT_REGISTER ELT-008",
+    "reviewFlags": [],
+    "environment": "ENV-FINANCIAL-DISTRICT"
+  },
+  {
+    "id": "ELT-009",
+    "name": "Regional Takeover",
+    "stage": "seed",
+    "direction": "enhanced department coordination",
+    "source": "CONTENT_REGISTER ELT-009",
+    "reviewFlags": [],
+    "environment": "ENV-CORPORATE-HEADQUARTERS"
+  },
+  {
+    "id": "ELT-010",
+    "name": "Corporate Retreat",
+    "stage": "seed",
+    "direction": "periodic group support",
+    "source": "CONTENT_REGISTER ELT-010",
+    "reviewFlags": [],
+    "environment": "ENV-CORPORATE-HEADQUARTERS"
+  },
+  {
+    "id": "ELT-011",
+    "name": "Prototype Malfunction",
+    "stage": "seed",
+    "direction": "telegraphed area pulses",
+    "source": "CONTENT_REGISTER ELT-011",
+    "reviewFlags": [],
+    "environment": "ENV-RESEARCH-AND-DEVELOPMENT"
+  },
+  {
+    "id": "ELT-012",
+    "name": "Experimental Division",
+    "stage": "seed",
+    "direction": "rotating elemental effects",
+    "source": "CONTENT_REGISTER ELT-012",
+    "reviewFlags": [],
+    "environment": "ENV-RESEARCH-AND-DEVELOPMENT"
+  },
+  {
+    "id": "ELT-013",
+    "name": "Contract Trap",
+    "stage": "seed",
+    "direction": "periodic ability restriction with warning",
+    "source": "CONTENT_REGISTER ELT-013",
+    "reviewFlags": [],
+    "environment": "ENV-LEGAL-DEPARTMENT"
+  },
+  {
+    "id": "ELT-014",
+    "name": "Cross-Examination",
+    "stage": "seed",
+    "direction": "targets isolated/high-output units",
+    "source": "CONTENT_REGISTER ELT-014",
+    "reviewFlags": [],
+    "environment": "ENV-LEGAL-DEPARTMENT"
+  },
+  {
+    "id": "ELT-015",
+    "name": "Executive Protection",
+    "stage": "seed",
+    "direction": "protective escort priority",
+    "source": "CONTENT_REGISTER ELT-015",
+    "reviewFlags": [],
+    "environment": "ENV-EXECUTIVE-SUITES"
+  },
+  {
+    "id": "ELT-016",
+    "name": "The Quarterly Review",
+    "stage": "seed",
+    "direction": "timed escalation checkpoints",
+    "source": "CONTENT_REGISTER ELT-016",
+    "reviewFlags": [],
+    "environment": "ENV-EXECUTIVE-SUITES"
+  },
+  {
+    "id": "ELT-017",
+    "name": "VIP Guest List",
+    "stage": "seed",
+    "direction": "bounded reinforcement linked to surviving elite",
+    "source": "CONTENT_REGISTER ELT-017",
+    "reviewFlags": [],
+    "environment": "ENV-PENTHOUSE"
+  },
+  {
+    "id": "ELT-018",
+    "name": "Luxury Showroom",
+    "stage": "seed",
+    "direction": "powerful gear with timed weaknesses",
+    "source": "CONTENT_REGISTER ELT-018",
+    "reviewFlags": [],
+    "environment": "ENV-PENTHOUSE"
+  },
+  {
+    "id": "ELT-019",
+    "name": "Proxy Vote",
+    "stage": "seed",
+    "direction": "rotating team buffs",
+    "source": "CONTENT_REGISTER ELT-019",
+    "reviewFlags": [],
+    "environment": "ENV-BOARDROOM"
+  },
+  {
+    "id": "ELT-020",
+    "name": "Special Committee",
+    "stage": "seed",
+    "direction": "phase shifts on member loss",
+    "source": "CONTENT_REGISTER ELT-020",
+    "reviewFlags": [],
+    "environment": "ENV-BOARDROOM"
+  }
+]

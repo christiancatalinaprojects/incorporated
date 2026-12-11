@@ -1,0 +1,272 @@
+[
+  {
+    "id": "SIG-001",
+    "name": "Closing Momentum",
+    "stage": "seed",
+    "direction": "offensive boost on enemy KO",
+    "source": "CONTENT_REGISTER UNQ-001",
+    "reviewFlags": [],
+    "unique": "UNQ-001"
+  },
+  {
+    "id": "SIG-002",
+    "name": "Negotiator",
+    "stage": "seed",
+    "direction": "bounded victory revenue if survives",
+    "source": "CONTENT_REGISTER UNQ-002",
+    "reviewFlags": [],
+    "unique": "UNQ-002"
+  },
+  {
+    "id": "SIG-003",
+    "name": "Hustle Culture",
+    "stage": "seed",
+    "direction": "high speed, higher promotion salary",
+    "source": "CONTENT_REGISTER UNQ-003",
+    "reviewFlags": [],
+    "unique": "UNQ-003"
+  },
+  {
+    "id": "SIG-004",
+    "name": "Silver Tongue",
+    "stage": "seed",
+    "direction": "unique negotiation options",
+    "source": "CONTENT_REGISTER UNQ-004",
+    "reviewFlags": [],
+    "unique": "UNQ-004"
+  },
+  {
+    "id": "SIG-005",
+    "name": "Old Hand",
+    "stage": "seed",
+    "direction": "developed starting profile",
+    "source": "CONTENT_REGISTER UNQ-005",
+    "reviewFlags": [],
+    "unique": "UNQ-005"
+  },
+  {
+    "id": "SIG-006",
+    "name": "Human Wall",
+    "stage": "seed",
+    "direction": "intercept portion of nearby endangered ally damage",
+    "source": "CONTENT_REGISTER UNQ-006",
+    "reviewFlags": [],
+    "unique": "UNQ-006"
+  },
+  {
+    "id": "SIG-007",
+    "name": "Retirement Plan",
+    "stage": "seed",
+    "direction": "durable low-cost slow employee",
+    "source": "CONTENT_REGISTER UNQ-007",
+    "reviewFlags": [],
+    "unique": "UNQ-007"
+  },
+  {
+    "id": "SIG-008",
+    "name": "Door Policy",
+    "stage": "seed",
+    "direction": "unarmed and knockback output",
+    "source": "CONTENT_REGISTER UNQ-008",
+    "reviewFlags": [],
+    "unique": "UNQ-008"
+  },
+  {
+    "id": "SIG-009",
+    "name": "VIP Detail",
+    "stage": "seed",
+    "direction": "prioritizes highest-paid ally protection",
+    "source": "CONTENT_REGISTER UNQ-009",
+    "reviewFlags": [],
+    "unique": "UNQ-009"
+  },
+  {
+    "id": "SIG-010",
+    "name": "Drill Routine",
+    "stage": "seed",
+    "direction": "nearby support with incident risk",
+    "source": "CONTENT_REGISTER UNQ-010",
+    "reviewFlags": [],
+    "unique": "UNQ-010"
+  },
+  {
+    "id": "SIG-011",
+    "name": "Zero Day",
+    "stage": "seed",
+    "direction": "enemy ability disruption",
+    "source": "CONTENT_REGISTER UNQ-011",
+    "reviewFlags": [],
+    "unique": "UNQ-011"
+  },
+  {
+    "id": "SIG-012",
+    "name": "Engineer",
+    "stage": "seed",
+    "direction": "upgraded weapon output",
+    "source": "CONTENT_REGISTER UNQ-012",
+    "reviewFlags": [],
+    "unique": "UNQ-012"
+  },
+  {
+    "id": "SIG-013",
+    "name": "Experiment",
+    "stage": "seed",
+    "direction": "high Intelligence and incident risk",
+    "source": "CONTENT_REGISTER UNQ-013",
+    "reviewFlags": [],
+    "unique": "UNQ-013"
+  },
+  {
+    "id": "SIG-014",
+    "name": "Ticket Resolved",
+    "stage": "seed",
+    "direction": "nearby technical support",
+    "source": "CONTENT_REGISTER UNQ-014",
+    "reviewFlags": [],
+    "unique": "UNQ-014"
+  },
+  {
+    "id": "SIG-015",
+    "name": "Unknown Process",
+    "stage": "seed",
+    "direction": "explicit bounded unusual immunities and recovery modifier",
+    "source": "CONTENT_REGISTER UNQ-015",
+    "reviewFlags": [],
+    "unique": "UNQ-015"
+  },
+  {
+    "id": "SIG-016",
+    "name": "Office Mom",
+    "stage": "seed",
+    "direction": "strong injured ally healing",
+    "source": "CONTENT_REGISTER UNQ-016",
+    "reviewFlags": [],
+    "unique": "UNQ-016"
+  },
+  {
+    "id": "SIG-017",
+    "name": "Termination Specialist",
+    "stage": "seed",
+    "direction": "lower voluntary severance while employed",
+    "source": "CONTENT_REGISTER UNQ-017",
+    "reviewFlags": [],
+    "unique": "UNQ-017"
+  },
+  {
+    "id": "SIG-018",
+    "name": "Pep Talk",
+    "stage": "seed",
+    "direction": "start-of-battle support",
+    "source": "CONTENT_REGISTER UNQ-018",
+    "reviewFlags": [],
+    "unique": "UNQ-018"
+  },
+  {
+    "id": "SIG-019",
+    "name": "Counseling",
+    "stage": "seed",
+    "direction": "additional negative-trait replacement opportunities",
+    "source": "CONTENT_REGISTER UNQ-019",
+    "reviewFlags": [],
+    "unique": "UNQ-019"
+  },
+  {
+    "id": "SIG-020",
+    "name": "Policy Enforcer",
+    "stage": "seed",
+    "direction": "bounded incident prevention with higher salary",
+    "source": "CONTENT_REGISTER UNQ-020",
+    "reviewFlags": [],
+    "unique": "UNQ-020"
+  },
+  {
+    "id": "SIG-021",
+    "name": "Penny Pincher",
+    "stage": "seed",
+    "direction": "lower expenses, below-average combat",
+    "source": "CONTENT_REGISTER UNQ-021",
+    "reviewFlags": [],
+    "unique": "UNQ-021"
+  },
+  {
+    "id": "SIG-022",
+    "name": "Capital Reserve",
+    "stage": "seed",
+    "direction": "bounded cash-based combat scaling",
+    "source": "CONTENT_REGISTER UNQ-022",
+    "reviewFlags": [],
+    "unique": "UNQ-022"
+  },
+  {
+    "id": "SIG-023",
+    "name": "Tax Wizard",
+    "stage": "seed",
+    "direction": "financial event choices",
+    "source": "CONTENT_REGISTER UNQ-023",
+    "reviewFlags": [],
+    "unique": "UNQ-023"
+  },
+  {
+    "id": "SIG-024",
+    "name": "Undervalued",
+    "stage": "seed",
+    "direction": "favorable stat/salary profile",
+    "source": "CONTENT_REGISTER UNQ-024",
+    "reviewFlags": [],
+    "unique": "UNQ-024"
+  },
+  {
+    "id": "SIG-025",
+    "name": "Creative Ledger",
+    "stage": "seed",
+    "direction": "payroll benefit with financial incident risk",
+    "source": "CONTENT_REGISTER UNQ-025",
+    "reviewFlags": [],
+    "unique": "UNQ-025"
+  },
+  {
+    "id": "SIG-026",
+    "name": "Following",
+    "stage": "seed",
+    "direction": "offensive amplification and social event options",
+    "source": "CONTENT_REGISTER UNQ-026",
+    "reviewFlags": [],
+    "unique": "UNQ-026"
+  },
+  {
+    "id": "SIG-027",
+    "name": "Unconventional Genius",
+    "stage": "seed",
+    "direction": "improvised output",
+    "source": "CONTENT_REGISTER UNQ-027",
+    "reviewFlags": [],
+    "unique": "UNQ-027"
+  },
+  {
+    "id": "SIG-028",
+    "name": "Brand Boost",
+    "stage": "seed",
+    "direction": "amplify eligible positive effects",
+    "source": "CONTENT_REGISTER UNQ-028",
+    "reviewFlags": [],
+    "unique": "UNQ-028"
+  },
+  {
+    "id": "SIG-029",
+    "name": "Team Mascot",
+    "stage": "seed",
+    "direction": "defensive support low damage",
+    "source": "CONTENT_REGISTER UNQ-029",
+    "reviewFlags": [],
+    "unique": "UNQ-029"
+  },
+  {
+    "id": "SIG-030",
+    "name": "PR Disaster",
+    "stage": "seed",
+    "direction": "offensive support and high conflict risk",
+    "source": "CONTENT_REGISTER UNQ-030",
+    "reviewFlags": [],
+    "unique": "UNQ-030"
+  }
+]

@@ -1,0 +1,812 @@
+[
+  {
+    "id": "MAS-001",
+    "name": "Finishing Line",
+    "stage": "seed",
+    "direction": "Low-HP target output",
+    "source": "CONTENT_REGISTER MAS-001",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-CLOSER"
+  },
+  {
+    "id": "MAS-002",
+    "name": "Closing Argument",
+    "stage": "seed",
+    "direction": "Critical damage",
+    "source": "CONTENT_REGISTER MAS-002",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-CLOSER"
+  },
+  {
+    "id": "MAS-003",
+    "name": "Pipeline Focus",
+    "stage": "seed",
+    "direction": "Critical chance",
+    "source": "CONTENT_REGISTER MAS-003",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-CLOSER"
+  },
+  {
+    "id": "MAS-004",
+    "name": "Final Pitch",
+    "stage": "seed",
+    "direction": "Bounded finishing attack",
+    "source": "CONTENT_REGISTER MAS-004",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-CLOSER"
+  },
+  {
+    "id": "MAS-005",
+    "name": "Signed Contract",
+    "stage": "seed",
+    "direction": "Execution payoff after valid KO",
+    "source": "CONTENT_REGISTER MAS-005",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-CLOSER"
+  },
+  {
+    "id": "MAS-006",
+    "name": "Quick Pitch",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER MAS-006",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-HUSTLER"
+  },
+  {
+    "id": "MAS-007",
+    "name": "Momentum",
+    "stage": "seed",
+    "direction": "Bounded haste after KO",
+    "source": "CONTENT_REGISTER MAS-007",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-HUSTLER"
+  },
+  {
+    "id": "MAS-008",
+    "name": "Sales Sprint",
+    "stage": "seed",
+    "direction": "Movement toward target",
+    "source": "CONTENT_REGISTER MAS-008",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-HUSTLER"
+  },
+  {
+    "id": "MAS-009",
+    "name": "Follow-Up",
+    "stage": "seed",
+    "direction": "Shorter attack interval",
+    "source": "CONTENT_REGISTER MAS-009",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-HUSTLER"
+  },
+  {
+    "id": "MAS-010",
+    "name": "Quarter Push",
+    "stage": "seed",
+    "direction": "Timed offensive burst",
+    "source": "CONTENT_REGISTER MAS-010",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-HUSTLER"
+  },
+  {
+    "id": "MAS-011",
+    "name": "Commission",
+    "stage": "seed",
+    "direction": "Bounded victory revenue",
+    "source": "CONTENT_REGISTER MAS-011",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-RAINMAKER"
+  },
+  {
+    "id": "MAS-012",
+    "name": "Lead Pipeline",
+    "stage": "seed",
+    "direction": "Offense vs marked targets",
+    "source": "CONTENT_REGISTER MAS-012",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-RAINMAKER"
+  },
+  {
+    "id": "MAS-013",
+    "name": "Cash Incentive",
+    "stage": "seed",
+    "direction": "Capped funds-derived output",
+    "source": "CONTENT_REGISTER MAS-013",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-RAINMAKER"
+  },
+  {
+    "id": "MAS-014",
+    "name": "Repeat Business",
+    "stage": "seed",
+    "direction": "Victory bonus condition",
+    "source": "CONTENT_REGISTER MAS-014",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-RAINMAKER"
+  },
+  {
+    "id": "MAS-015",
+    "name": "Premium Account",
+    "stage": "seed",
+    "direction": "Revenue and combat tradeoff",
+    "source": "CONTENT_REGISTER MAS-015",
+    "reviewFlags": [],
+    "path": "MPATH-SALES-RAINMAKER"
+  },
+  {
+    "id": "MAS-016",
+    "name": "Human Shield",
+    "stage": "seed",
+    "direction": "Interception",
+    "source": "CONTENT_REGISTER MAS-016",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-GUARDIAN"
+  },
+  {
+    "id": "MAS-017",
+    "name": "Protective Instinct",
+    "stage": "seed",
+    "direction": "Low-HP ally protection",
+    "source": "CONTENT_REGISTER MAS-017",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-GUARDIAN"
+  },
+  {
+    "id": "MAS-018",
+    "name": "Guardian’s Resolve",
+    "stage": "seed",
+    "direction": "Personal durability while guarding",
+    "source": "CONTENT_REGISTER MAS-018",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-GUARDIAN"
+  },
+  {
+    "id": "MAS-019",
+    "name": "Covering Position",
+    "stage": "seed",
+    "direction": "Barrier for endangered ally",
+    "source": "CONTENT_REGISTER MAS-019",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-GUARDIAN"
+  },
+  {
+    "id": "MAS-020",
+    "name": "Last Line",
+    "stage": "seed",
+    "direction": "Bounded emergency protection",
+    "source": "CONTENT_REGISTER MAS-020",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-GUARDIAN"
+  },
+  {
+    "id": "MAS-021",
+    "name": "Heavy Hand",
+    "stage": "seed",
+    "direction": "Impact output",
+    "source": "CONTENT_REGISTER MAS-021",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-ENFORCER"
+  },
+  {
+    "id": "MAS-022",
+    "name": "Crowd Control",
+    "stage": "seed",
+    "direction": "Stagger",
+    "source": "CONTENT_REGISTER MAS-022",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-ENFORCER"
+  },
+  {
+    "id": "MAS-023",
+    "name": "Firm Warning",
+    "stage": "seed",
+    "direction": "Knockback control",
+    "source": "CONTENT_REGISTER MAS-023",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-ENFORCER"
+  },
+  {
+    "id": "MAS-024",
+    "name": "Security Sweep",
+    "stage": "seed",
+    "direction": "Limited area hit",
+    "source": "CONTENT_REGISTER MAS-024",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-ENFORCER"
+  },
+  {
+    "id": "MAS-025",
+    "name": "Final Warning",
+    "stage": "seed",
+    "direction": "Heavy attack against exposed target",
+    "source": "CONTENT_REGISTER MAS-025",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-ENFORCER"
+  },
+  {
+    "id": "MAS-026",
+    "name": "Thick Armor",
+    "stage": "seed",
+    "direction": "Defense",
+    "source": "CONTENT_REGISTER MAS-026",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-SURVIVOR"
+  },
+  {
+    "id": "MAS-027",
+    "name": "Second Wind",
+    "stage": "seed",
+    "direction": "Low-HP self sustain",
+    "source": "CONTENT_REGISTER MAS-027",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-SURVIVOR"
+  },
+  {
+    "id": "MAS-028",
+    "name": "Steady Feet",
+    "stage": "seed",
+    "direction": "Control resistance",
+    "source": "CONTENT_REGISTER MAS-028",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-SURVIVOR"
+  },
+  {
+    "id": "MAS-029",
+    "name": "Reinforced Frame",
+    "stage": "seed",
+    "direction": "HP",
+    "source": "CONTENT_REGISTER MAS-029",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-SURVIVOR"
+  },
+  {
+    "id": "MAS-030",
+    "name": "Endurance",
+    "stage": "seed",
+    "direction": "Overtime durability bounded",
+    "source": "CONTENT_REGISTER MAS-030",
+    "reviewFlags": [],
+    "path": "MPATH-SECURITY-SURVIVOR"
+  },
+  {
+    "id": "MAS-031",
+    "name": "Packet Loss",
+    "stage": "seed",
+    "direction": "Enemy attack slowing",
+    "source": "CONTENT_REGISTER MAS-031",
+    "reviewFlags": [],
+    "path": "MPATH-IT-HACKER"
+  },
+  {
+    "id": "MAS-032",
+    "name": "Access Denied",
+    "stage": "seed",
+    "direction": "Interrupt",
+    "source": "CONTENT_REGISTER MAS-032",
+    "reviewFlags": [],
+    "path": "MPATH-IT-HACKER"
+  },
+  {
+    "id": "MAS-033",
+    "name": "Exploit Window",
+    "stage": "seed",
+    "direction": "Output vs disrupted targets",
+    "source": "CONTENT_REGISTER MAS-033",
+    "reviewFlags": [],
+    "path": "MPATH-IT-HACKER"
+  },
+  {
+    "id": "MAS-034",
+    "name": "Firewall Breach",
+    "stage": "seed",
+    "direction": "Shock effectiveness",
+    "source": "CONTENT_REGISTER MAS-034",
+    "reviewFlags": [],
+    "path": "MPATH-IT-HACKER"
+  },
+  {
+    "id": "MAS-035",
+    "name": "Root Access",
+    "stage": "seed",
+    "direction": "Bounded multi-target suppression",
+    "source": "CONTENT_REGISTER MAS-035",
+    "reviewFlags": [],
+    "path": "MPATH-IT-HACKER"
+  },
+  {
+    "id": "MAS-036",
+    "name": "Calibration",
+    "stage": "seed",
+    "direction": "Weapon efficiency",
+    "source": "CONTENT_REGISTER MAS-036",
+    "reviewFlags": [],
+    "path": "MPATH-IT-ENGINEER"
+  },
+  {
+    "id": "MAS-037",
+    "name": "Upgrade Kit",
+    "stage": "seed",
+    "direction": "Upgraded gear output",
+    "source": "CONTENT_REGISTER MAS-037",
+    "reviewFlags": [],
+    "path": "MPATH-IT-ENGINEER"
+  },
+  {
+    "id": "MAS-038",
+    "name": "Circuit Optimization",
+    "stage": "seed",
+    "direction": "Electronic output",
+    "source": "CONTENT_REGISTER MAS-038",
+    "reviewFlags": [],
+    "path": "MPATH-IT-ENGINEER"
+  },
+  {
+    "id": "MAS-039",
+    "name": "Machined Parts",
+    "stage": "seed",
+    "direction": "Mechanical output",
+    "source": "CONTENT_REGISTER MAS-039",
+    "reviewFlags": [],
+    "path": "MPATH-IT-ENGINEER"
+  },
+  {
+    "id": "MAS-040",
+    "name": "Prototype Lab",
+    "stage": "seed",
+    "direction": "Advanced tech output",
+    "source": "CONTENT_REGISTER MAS-040",
+    "reviewFlags": [],
+    "path": "MPATH-IT-ENGINEER"
+  },
+  {
+    "id": "MAS-041",
+    "name": "Queue Manager",
+    "stage": "seed",
+    "direction": "Cooldown reduction",
+    "source": "CONTENT_REGISTER MAS-041",
+    "reviewFlags": [],
+    "path": "MPATH-IT-SYSTEMS-ADMINISTRATOR"
+  },
+  {
+    "id": "MAS-042",
+    "name": "Priority Ticket",
+    "stage": "seed",
+    "direction": "Ally support",
+    "source": "CONTENT_REGISTER MAS-042",
+    "reviewFlags": [],
+    "path": "MPATH-IT-SYSTEMS-ADMINISTRATOR"
+  },
+  {
+    "id": "MAS-043",
+    "name": "Load Balancer",
+    "stage": "seed",
+    "direction": "Distribute capped support",
+    "source": "CONTENT_REGISTER MAS-043",
+    "reviewFlags": [],
+    "path": "MPATH-IT-SYSTEMS-ADMINISTRATOR"
+  },
+  {
+    "id": "MAS-044",
+    "name": "Uptime",
+    "stage": "seed",
+    "direction": "Disruption resistance",
+    "source": "CONTENT_REGISTER MAS-044",
+    "reviewFlags": [],
+    "path": "MPATH-IT-SYSTEMS-ADMINISTRATOR"
+  },
+  {
+    "id": "MAS-045",
+    "name": "System Restore",
+    "stage": "seed",
+    "direction": "Bounded cooldown support",
+    "source": "CONTENT_REGISTER MAS-045",
+    "reviewFlags": [],
+    "path": "MPATH-IT-SYSTEMS-ADMINISTRATOR"
+  },
+  {
+    "id": "MAS-046",
+    "name": "First Response",
+    "stage": "seed",
+    "direction": "Healing output",
+    "source": "CONTENT_REGISTER MAS-046",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MEDIC"
+  },
+  {
+    "id": "MAS-047",
+    "name": "Triage",
+    "stage": "seed",
+    "direction": "Low-HP ally priority",
+    "source": "CONTENT_REGISTER MAS-047",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MEDIC"
+  },
+  {
+    "id": "MAS-048",
+    "name": "Recovery Plan",
+    "stage": "seed",
+    "direction": "Living ally recovery",
+    "source": "CONTENT_REGISTER MAS-048",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MEDIC"
+  },
+  {
+    "id": "MAS-049",
+    "name": "Efficient Treatment",
+    "stage": "seed",
+    "direction": "Heal cost/effect utility",
+    "source": "CONTENT_REGISTER MAS-049",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MEDIC"
+  },
+  {
+    "id": "MAS-050",
+    "name": "Critical Care",
+    "stage": "seed",
+    "direction": "Bounded emergency healing",
+    "source": "CONTENT_REGISTER MAS-050",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MEDIC"
+  },
+  {
+    "id": "MAS-051",
+    "name": "Clear the Air",
+    "stage": "seed",
+    "direction": "Status cleanse",
+    "source": "CONTENT_REGISTER MAS-051",
+    "reviewFlags": [],
+    "path": "MPATH-HR-COUNSELOR"
+  },
+  {
+    "id": "MAS-052",
+    "name": "Stress Management",
+    "stage": "seed",
+    "direction": "Control resistance",
+    "source": "CONTENT_REGISTER MAS-052",
+    "reviewFlags": [],
+    "path": "MPATH-HR-COUNSELOR"
+  },
+  {
+    "id": "MAS-053",
+    "name": "Support Line",
+    "stage": "seed",
+    "direction": "Protection for affected ally",
+    "source": "CONTENT_REGISTER MAS-053",
+    "reviewFlags": [],
+    "path": "MPATH-HR-COUNSELOR"
+  },
+  {
+    "id": "MAS-054",
+    "name": "Conflict Buffer",
+    "stage": "seed",
+    "direction": "Bounded negative status mitigation",
+    "source": "CONTENT_REGISTER MAS-054",
+    "reviewFlags": [],
+    "path": "MPATH-HR-COUNSELOR"
+  },
+  {
+    "id": "MAS-055",
+    "name": "Intervention",
+    "stage": "seed",
+    "direction": "Emergency status protection",
+    "source": "CONTENT_REGISTER MAS-055",
+    "reviewFlags": [],
+    "path": "MPATH-HR-COUNSELOR"
+  },
+  {
+    "id": "MAS-056",
+    "name": "Pep Rally",
+    "stage": "seed",
+    "direction": "Offense buff",
+    "source": "CONTENT_REGISTER MAS-056",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MOTIVATOR"
+  },
+  {
+    "id": "MAS-057",
+    "name": "Positive Feedback",
+    "stage": "seed",
+    "direction": "Buff duration",
+    "source": "CONTENT_REGISTER MAS-057",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MOTIVATOR"
+  },
+  {
+    "id": "MAS-058",
+    "name": "Team Spirit",
+    "stage": "seed",
+    "direction": "Support output",
+    "source": "CONTENT_REGISTER MAS-058",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MOTIVATOR"
+  },
+  {
+    "id": "MAS-059",
+    "name": "Employee Spotlight",
+    "stage": "seed",
+    "direction": "Support low-output ally",
+    "source": "CONTENT_REGISTER MAS-059",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MOTIVATOR"
+  },
+  {
+    "id": "MAS-060",
+    "name": "Inspiring Speech",
+    "stage": "seed",
+    "direction": "Bounded group amplification",
+    "source": "CONTENT_REGISTER MAS-060",
+    "reviewFlags": [],
+    "path": "MPATH-HR-MOTIVATOR"
+  },
+  {
+    "id": "MAS-061",
+    "name": "Cash Reserve",
+    "stage": "seed",
+    "direction": "Bounded cash-derived combat",
+    "source": "CONTENT_REGISTER MAS-061",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-INVESTOR"
+  },
+  {
+    "id": "MAS-062",
+    "name": "Diversified Assets",
+    "stage": "seed",
+    "direction": "Capped asset-based output",
+    "source": "CONTENT_REGISTER MAS-062",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-INVESTOR"
+  },
+  {
+    "id": "MAS-063",
+    "name": "Long Position",
+    "stage": "seed",
+    "direction": "Combat boost while cash reserve held",
+    "source": "CONTENT_REGISTER MAS-063",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-INVESTOR"
+  },
+  {
+    "id": "MAS-064",
+    "name": "Risk Premium",
+    "stage": "seed",
+    "direction": "Tradeoff offense vs defense",
+    "source": "CONTENT_REGISTER MAS-064",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-INVESTOR"
+  },
+  {
+    "id": "MAS-065",
+    "name": "Compound Advantage",
+    "stage": "seed",
+    "direction": "Diminishing bounded cash benefit",
+    "source": "CONTENT_REGISTER MAS-065",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-INVESTOR"
+  },
+  {
+    "id": "MAS-066",
+    "name": "Risk Check",
+    "stage": "seed",
+    "direction": "Mitigation",
+    "source": "CONTENT_REGISTER MAS-066",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-AUDITOR"
+  },
+  {
+    "id": "MAS-067",
+    "name": "Cost Audit",
+    "stage": "seed",
+    "direction": "Ally damage reduction",
+    "source": "CONTENT_REGISTER MAS-067",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-AUDITOR"
+  },
+  {
+    "id": "MAS-068",
+    "name": "Loss Control",
+    "stage": "seed",
+    "direction": "Low-HP defense",
+    "source": "CONTENT_REGISTER MAS-068",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-AUDITOR"
+  },
+  {
+    "id": "MAS-069",
+    "name": "Compliance Review",
+    "stage": "seed",
+    "direction": "Status resistance",
+    "source": "CONTENT_REGISTER MAS-069",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-AUDITOR"
+  },
+  {
+    "id": "MAS-070",
+    "name": "Audit Complete",
+    "stage": "seed",
+    "direction": "Bounded protection",
+    "source": "CONTENT_REGISTER MAS-070",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-AUDITOR"
+  },
+  {
+    "id": "MAS-071",
+    "name": "Margin Improvement",
+    "stage": "seed",
+    "direction": "Victory revenue",
+    "source": "CONTENT_REGISTER MAS-071",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-FINANCIAL-ANALYST"
+  },
+  {
+    "id": "MAS-072",
+    "name": "Expense Review",
+    "stage": "seed",
+    "direction": "Eligible operating savings",
+    "source": "CONTENT_REGISTER MAS-072",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-FINANCIAL-ANALYST"
+  },
+  {
+    "id": "MAS-073",
+    "name": "Forecast",
+    "stage": "seed",
+    "direction": "Economic event option",
+    "source": "CONTENT_REGISTER MAS-073",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-FINANCIAL-ANALYST"
+  },
+  {
+    "id": "MAS-074",
+    "name": "Efficient Portfolio",
+    "stage": "seed",
+    "direction": "Bounded passive returns",
+    "source": "CONTENT_REGISTER MAS-074",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-FINANCIAL-ANALYST"
+  },
+  {
+    "id": "MAS-075",
+    "name": "Quarterly Report",
+    "stage": "seed",
+    "direction": "Capped financial payoff",
+    "source": "CONTENT_REGISTER MAS-075",
+    "reviewFlags": [],
+    "path": "MPATH-ACCOUNTING-FINANCIAL-ANALYST"
+  },
+  {
+    "id": "MAS-076",
+    "name": "Audience Reach",
+    "stage": "seed",
+    "direction": "Buff target reach",
+    "source": "CONTENT_REGISTER MAS-076",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-INFLUENCER"
+  },
+  {
+    "id": "MAS-077",
+    "name": "Engagement",
+    "stage": "seed",
+    "direction": "Buff output",
+    "source": "CONTENT_REGISTER MAS-077",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-INFLUENCER"
+  },
+  {
+    "id": "MAS-078",
+    "name": "Share Button",
+    "stage": "seed",
+    "direction": "Bounded copy effect",
+    "source": "CONTENT_REGISTER MAS-078",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-INFLUENCER"
+  },
+  {
+    "id": "MAS-079",
+    "name": "Trending",
+    "stage": "seed",
+    "direction": "Buff duration",
+    "source": "CONTENT_REGISTER MAS-079",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-INFLUENCER"
+  },
+  {
+    "id": "MAS-080",
+    "name": "Viral Moment",
+    "stage": "seed",
+    "direction": "Nonrecursive group support",
+    "source": "CONTENT_REGISTER MAS-080",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-INFLUENCER"
+  },
+  {
+    "id": "MAS-081",
+    "name": "Bad Press",
+    "stage": "seed",
+    "direction": "Enemy debuff",
+    "source": "CONTENT_REGISTER MAS-081",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-PUBLICIST"
+  },
+  {
+    "id": "MAS-082",
+    "name": "Targeted Campaign",
+    "stage": "seed",
+    "direction": "Marked enemy vulnerability",
+    "source": "CONTENT_REGISTER MAS-082",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-PUBLICIST"
+  },
+  {
+    "id": "MAS-083",
+    "name": "Crisis Response",
+    "stage": "seed",
+    "direction": "Weakened duration",
+    "source": "CONTENT_REGISTER MAS-083",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-PUBLICIST"
+  },
+  {
+    "id": "MAS-084",
+    "name": "Market Pressure",
+    "stage": "seed",
+    "direction": "Exposed effectiveness",
+    "source": "CONTENT_REGISTER MAS-084",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-PUBLICIST"
+  },
+  {
+    "id": "MAS-085",
+    "name": "Headline",
+    "stage": "seed",
+    "direction": "Bounded debuff burst",
+    "source": "CONTENT_REGISTER MAS-085",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-PUBLICIST"
+  },
+  {
+    "id": "MAS-086",
+    "name": "Odd Concept",
+    "stage": "seed",
+    "direction": "Improvised output",
+    "source": "CONTENT_REGISTER MAS-086",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-CREATIVE-DIRECTOR"
+  },
+  {
+    "id": "MAS-087",
+    "name": "Visual Identity",
+    "stage": "seed",
+    "direction": "Unconventional gear effectiveness",
+    "source": "CONTENT_REGISTER MAS-087",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-CREATIVE-DIRECTOR"
+  },
+  {
+    "id": "MAS-088",
+    "name": "Experimental Campaign",
+    "stage": "seed",
+    "direction": "Elemental status output",
+    "source": "CONTENT_REGISTER MAS-088",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-CREATIVE-DIRECTOR"
+  },
+  {
+    "id": "MAS-089",
+    "name": "Creative Brief",
+    "stage": "seed",
+    "direction": "Magical ability output",
+    "source": "CONTENT_REGISTER MAS-089",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-CREATIVE-DIRECTOR"
+  },
+  {
+    "id": "MAS-090",
+    "name": "Big Idea",
+    "stage": "seed",
+    "direction": "Bounded unusual equipment synergy",
+    "source": "CONTENT_REGISTER MAS-090",
+    "reviewFlags": [],
+    "path": "MPATH-MARKETING-CREATIVE-DIRECTOR"
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ABL-SALES-1",
+    "name": "Cold Call",
+    "stage": "seed",
+    "direction": "periodic burst to target",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-SALES",
+    "rank": "intern"
+  },
+  {
+    "id": "ABL-SALES-2",
+    "name": "Close the Deal",
+    "stage": "seed",
+    "direction": "bonus vs low HP",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-SALES",
+    "rank": "associate"
+  },
+  {
+    "id": "ABL-SALES-3",
+    "name": "Sales Momentum",
+    "stage": "seed",
+    "direction": "temporary speed on KO",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-SALES",
+    "rank": "manager"
+  },
+  {
+    "id": "ABL-SALES-4",
+    "name": "Record-Breaking Quarter",
+    "stage": "seed",
+    "direction": "periodic offense amplification",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-SALES",
+    "rank": "director"
+  },
+  {
+    "id": "ABL-SECURITY-1",
+    "name": "Security Check",
+    "stage": "seed",
+    "direction": "hit/stagger",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-SECURITY",
+    "rank": "intern"
+  },
+  {
+    "id": "ABL-SECURITY-2",
+    "name": "Bodyguard",
+    "stage": "seed",
+    "direction": "intercept nearby ally damage",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-SECURITY",
+    "rank": "associate"
+  },
+  {
+    "id": "ABL-SECURITY-3",
+    "name": "Lockdown",
+    "stage": "seed",
+    "direction": "nearby disruption/slow",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-SECURITY",
+    "rank": "manager"
+  },
+  {
+    "id": "ABL-SECURITY-4",
+    "name": "Emergency Response",
+    "stage": "seed",
+    "direction": "protection for endangered allies",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-SECURITY",
+    "rank": "director"
+  },
+  {
+    "id": "ABL-IT-1",
+    "name": "Technical Difficulties",
+    "stage": "seed",
+    "direction": "slow enemy attack",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-IT",
+    "rank": "intern"
+  },
+  {
+    "id": "ABL-IT-2",
+    "name": "System Crash",
+    "stage": "seed",
+    "direction": "interrupt/delay enemy ability",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-IT",
+    "rank": "associate"
+  },
+  {
+    "id": "ABL-IT-3",
+    "name": "Overclock",
+    "stage": "seed",
+    "direction": "accelerate ally attacks/cooldowns",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-IT",
+    "rank": "manager"
+  },
+  {
+    "id": "ABL-IT-4",
+    "name": "Total Shutdown",
+    "stage": "seed",
+    "direction": "disrupt multiple enemy abilities",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-IT",
+    "rank": "director"
+  },
+  {
+    "id": "ABL-HR-1",
+    "name": "Wellness Check",
+    "stage": "seed",
+    "direction": "heal most injured ally",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-HR",
+    "rank": "intern"
+  },
+  {
+    "id": "ABL-HR-2",
+    "name": "Conflict Resolution",
+    "stage": "seed",
+    "direction": "cleanse eligible status",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-HR",
+    "rank": "associate"
+  },
+  {
+    "id": "ABL-HR-3",
+    "name": "Employee Assistance",
+    "stage": "seed",
+    "direction": "emergency healing",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-HR",
+    "rank": "manager"
+  },
+  {
+    "id": "ABL-HR-4",
+    "name": "Mandatory Wellness Seminar",
+    "stage": "seed",
+    "direction": "team heal/status protection",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-HR",
+    "rank": "director"
+  },
+  {
+    "id": "ABL-ACCOUNTING-1",
+    "name": "Calculate Risk",
+    "stage": "seed",
+    "direction": "intelligence-based defense",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-ACCOUNTING",
+    "rank": "intern"
+  },
+  {
+    "id": "ABL-ACCOUNTING-2",
+    "name": "Cost Reduction",
+    "stage": "seed",
+    "direction": "mitigate ally incoming damage",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-ACCOUNTING",
+    "rank": "associate"
+  },
+  {
+    "id": "ABL-ACCOUNTING-3",
+    "name": "Profit Margin",
+    "stage": "seed",
+    "direction": "bonus funds on victory if survives",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-ACCOUNTING",
+    "rank": "manager"
+  },
+  {
+    "id": "ABL-ACCOUNTING-4",
+    "name": "Financial Leverage",
+    "stage": "seed",
+    "direction": "bounded cash-based combat power, no spending",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-ACCOUNTING",
+    "rank": "director"
+  },
+  {
+    "id": "ABL-MARKETING-1",
+    "name": "Brand Awareness",
+    "stage": "seed",
+    "direction": "ally damage buff",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-MARKETING",
+    "rank": "intern"
+  },
+  {
+    "id": "ABL-MARKETING-2",
+    "name": "Negative Publicity",
+    "stage": "seed",
+    "direction": "mark enemy for increased damage",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-MARKETING",
+    "rank": "associate"
+  },
+  {
+    "id": "ABL-MARKETING-3",
+    "name": "Viral Campaign",
+    "stage": "seed",
+    "direction": "spread eligible positive effect",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-MARKETING",
+    "rank": "manager"
+  },
+  {
+    "id": "ABL-MARKETING-4",
+    "name": "Market Domination",
+    "stage": "seed",
+    "direction": "company offense amplification",
+    "source": "CONTENT_BIBLE §2",
+    "reviewFlags": [],
+    "department": "DEPT-MARKETING",
+    "rank": "director"
+  }
+]

@@ -1,0 +1,834 @@
+[
+  {
+    "id": "TRT-001",
+    "name": "Hardworking",
+    "stage": "seed",
+    "direction": "XP",
+    "source": "CONTENT_REGISTER TRT-001",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": [
+      "TRT-031"
+    ]
+  },
+  {
+    "id": "TRT-002",
+    "name": "Quick Learner",
+    "stage": "seed",
+    "direction": "Upgrade quality",
+    "source": "CONTENT_REGISTER TRT-002",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": [
+      "TRT-037"
+    ]
+  },
+  {
+    "id": "TRT-003",
+    "name": "Loyal",
+    "stage": "seed",
+    "direction": "Reduced resignation",
+    "source": "CONTENT_REGISTER TRT-003",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": [
+      "TRT-050"
+    ]
+  },
+  {
+    "id": "TRT-004",
+    "name": "Team Player",
+    "stage": "seed",
+    "direction": "Ally support",
+    "source": "CONTENT_REGISTER TRT-004",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-005",
+    "name": "Natural Leader",
+    "stage": "seed",
+    "direction": "Nearby ally support",
+    "source": "CONTENT_REGISTER TRT-005",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-006",
+    "name": "Resilient",
+    "stage": "seed",
+    "direction": "HP",
+    "source": "CONTENT_REGISTER TRT-006",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": [
+      "TRT-036"
+    ]
+  },
+  {
+    "id": "TRT-007",
+    "name": "Athletic",
+    "stage": "seed",
+    "direction": "Movement",
+    "source": "CONTENT_REGISTER TRT-007",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-008",
+    "name": "Genius",
+    "stage": "seed",
+    "direction": "Intelligence",
+    "source": "CONTENT_REGISTER TRT-008",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-009",
+    "name": "Strong",
+    "stage": "seed",
+    "direction": "Power",
+    "source": "CONTENT_REGISTER TRT-009",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-010",
+    "name": "Sharpshooter",
+    "stage": "seed",
+    "direction": "Ranged crit",
+    "source": "CONTENT_REGISTER TRT-010",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-011",
+    "name": "Ambidextrous",
+    "stage": "seed",
+    "direction": "Attack speed",
+    "source": "CONTENT_REGISTER TRT-011",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-012",
+    "name": "Thick-Skinned",
+    "stage": "seed",
+    "direction": "Mitigation",
+    "source": "CONTENT_REGISTER TRT-012",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-013",
+    "name": "Focused",
+    "stage": "seed",
+    "direction": "Disruption resistance",
+    "source": "CONTENT_REGISTER TRT-013",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-014",
+    "name": "Lucky",
+    "stage": "seed",
+    "direction": "Crit",
+    "source": "CONTENT_REGISTER TRT-014",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": [
+      "TRT-055"
+    ]
+  },
+  {
+    "id": "TRT-015",
+    "name": "Resourceful",
+    "stage": "seed",
+    "direction": "Gear expense reduction",
+    "source": "CONTENT_REGISTER TRT-015",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-016",
+    "name": "Dependable",
+    "stage": "seed",
+    "direction": "Incident risk reduction",
+    "source": "CONTENT_REGISTER TRT-016",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-017",
+    "name": "Empathetic",
+    "stage": "seed",
+    "direction": "Healing",
+    "source": "CONTENT_REGISTER TRT-017",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-018",
+    "name": "Fearless",
+    "stage": "seed",
+    "direction": "Control resistance",
+    "source": "CONTENT_REGISTER TRT-018",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-019",
+    "name": "Disciplined",
+    "stage": "seed",
+    "direction": "Misconduct reduction",
+    "source": "CONTENT_REGISTER TRT-019",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-020",
+    "name": "Energetic",
+    "stage": "seed",
+    "direction": "Speed",
+    "source": "CONTENT_REGISTER TRT-020",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-021",
+    "name": "Efficient",
+    "stage": "seed",
+    "direction": "Lower salary",
+    "source": "CONTENT_REGISTER TRT-021",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-022",
+    "name": "Adaptable",
+    "stage": "seed",
+    "direction": "Off-proficiency output",
+    "source": "CONTENT_REGISTER TRT-022",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-023",
+    "name": "Experienced",
+    "stage": "seed",
+    "direction": "Starting development",
+    "source": "CONTENT_REGISTER TRT-023",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": [
+      "TRT-046"
+    ]
+  },
+  {
+    "id": "TRT-024",
+    "name": "Charismatic",
+    "stage": "seed",
+    "direction": "Event options",
+    "source": "CONTENT_REGISTER TRT-024",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-025",
+    "name": "Tactician",
+    "stage": "seed",
+    "direction": "Cooldowns",
+    "source": "CONTENT_REGISTER TRT-025",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-026",
+    "name": "Iron Will",
+    "stage": "seed",
+    "direction": "Low-HP durability",
+    "source": "CONTENT_REGISTER TRT-026",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-027",
+    "name": "Observant",
+    "stage": "seed",
+    "direction": "Investigation event options",
+    "source": "CONTENT_REGISTER TRT-027",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-028",
+    "name": "Self-Starter",
+    "stage": "seed",
+    "direction": "Partial initial ability charge",
+    "source": "CONTENT_REGISTER TRT-028",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-029",
+    "name": "Professional",
+    "stage": "seed",
+    "direction": "Discipline prevention chance",
+    "source": "CONTENT_REGISTER TRT-029",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-030",
+    "name": "Prodigy",
+    "stage": "seed",
+    "direction": "Growth quality",
+    "source": "CONTENT_REGISTER TRT-030",
+    "reviewFlags": [],
+    "polarity": "positive",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-031",
+    "name": "Lazy",
+    "stage": "seed",
+    "direction": "XP reduction",
+    "source": "CONTENT_REGISTER TRT-031",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": [
+      "TRT-001"
+    ]
+  },
+  {
+    "id": "TRT-032",
+    "name": "Clumsy",
+    "stage": "seed",
+    "direction": "Accident risk",
+    "source": "CONTENT_REGISTER TRT-032",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-033",
+    "name": "Hothead",
+    "stage": "seed",
+    "direction": "Misconduct risk",
+    "source": "CONTENT_REGISTER TRT-033",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-034",
+    "name": "Unreliable",
+    "stage": "seed",
+    "direction": "Ability output penalty",
+    "source": "CONTENT_REGISTER TRT-034",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-035",
+    "name": "Greedy",
+    "stage": "seed",
+    "direction": "Higher salary",
+    "source": "CONTENT_REGISTER TRT-035",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-036",
+    "name": "Fragile",
+    "stage": "seed",
+    "direction": "HP reduction",
+    "source": "CONTENT_REGISTER TRT-036",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": [
+      "TRT-006"
+    ]
+  },
+  {
+    "id": "TRT-037",
+    "name": "Slow Learner",
+    "stage": "seed",
+    "direction": "Development penalty",
+    "source": "CONTENT_REGISTER TRT-037",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": [
+      "TRT-002"
+    ]
+  },
+  {
+    "id": "TRT-038",
+    "name": "Disorganized",
+    "stage": "seed",
+    "direction": "Longer cooldowns",
+    "source": "CONTENT_REGISTER TRT-038",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-039",
+    "name": "Forgetful",
+    "stage": "seed",
+    "direction": "Initial ability delay",
+    "source": "CONTENT_REGISTER TRT-039",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-040",
+    "name": "Pessimist",
+    "stage": "seed",
+    "direction": "Low-HP weakness",
+    "source": "CONTENT_REGISTER TRT-040",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-041",
+    "name": "Distracted",
+    "stage": "seed",
+    "direction": "Attack speed penalty",
+    "source": "CONTENT_REGISTER TRT-041",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-042",
+    "name": "Antisocial",
+    "stage": "seed",
+    "direction": "Support penalty",
+    "source": "CONTENT_REGISTER TRT-042",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-043",
+    "name": "Gossip",
+    "stage": "seed",
+    "direction": "Incident risk",
+    "source": "CONTENT_REGISTER TRT-043",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-044",
+    "name": "Drama Queen",
+    "stage": "seed",
+    "direction": "Conflict severity",
+    "source": "CONTENT_REGISTER TRT-044",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-045",
+    "name": "Overpaid",
+    "stage": "seed",
+    "direction": "Higher salary",
+    "source": "CONTENT_REGISTER TRT-045",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-046",
+    "name": "Inexperienced",
+    "stage": "seed",
+    "direction": "Lower initial stats",
+    "source": "CONTENT_REGISTER TRT-046",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": [
+      "TRT-023"
+    ]
+  },
+  {
+    "id": "TRT-047",
+    "name": "Stubborn",
+    "stage": "seed",
+    "direction": "Training costs",
+    "source": "CONTENT_REGISTER TRT-047",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-048",
+    "name": "Sleepy",
+    "stage": "seed",
+    "direction": "Movement penalty",
+    "source": "CONTENT_REGISTER TRT-048",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-049",
+    "name": "Paranoid",
+    "stage": "seed",
+    "direction": "Isolated weakness",
+    "source": "CONTENT_REGISTER TRT-049",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-050",
+    "name": "Paper Hands",
+    "stage": "seed",
+    "direction": "Resignation risk",
+    "source": "CONTENT_REGISTER TRT-050",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": [
+      "TRT-003"
+    ]
+  },
+  {
+    "id": "TRT-051",
+    "name": "Technophobe",
+    "stage": "seed",
+    "direction": "Electronic weakness",
+    "source": "CONTENT_REGISTER TRT-051",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": [
+      "TRT-068"
+    ]
+  },
+  {
+    "id": "TRT-052",
+    "name": "Butterfingers",
+    "stage": "seed",
+    "direction": "Heavy weakness",
+    "source": "CONTENT_REGISTER TRT-052",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-053",
+    "name": "Glass Jaw",
+    "stage": "seed",
+    "direction": "Mitigation penalty",
+    "source": "CONTENT_REGISTER TRT-053",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-054",
+    "name": "Bad Attitude",
+    "stage": "seed",
+    "direction": "Discipline risk",
+    "source": "CONTENT_REGISTER TRT-054",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-055",
+    "name": "Unlucky",
+    "stage": "seed",
+    "direction": "Crit penalty",
+    "source": "CONTENT_REGISTER TRT-055",
+    "reviewFlags": [],
+    "polarity": "negative",
+    "conflicts": [
+      "TRT-014"
+    ]
+  },
+  {
+    "id": "TRT-056",
+    "name": "Perfectionist",
+    "stage": "seed",
+    "direction": "Better abilities slower development",
+    "source": "CONTENT_REGISTER TRT-056",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-057",
+    "name": "Workaholic",
+    "stage": "seed",
+    "direction": "Speed lower healing received",
+    "source": "CONTENT_REGISTER TRT-057",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-058",
+    "name": "Coffee Addict",
+    "stage": "seed",
+    "direction": "Coffee-related assets",
+    "source": "CONTENT_REGISTER TRT-058",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-059",
+    "name": "Night Owl",
+    "stage": "seed",
+    "direction": "Overtime output",
+    "source": "CONTENT_REGISTER TRT-059",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-060",
+    "name": "Glass Cannon",
+    "stage": "seed",
+    "direction": "Power lower HP",
+    "source": "CONTENT_REGISTER TRT-060",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-061",
+    "name": "Pacifist",
+    "stage": "seed",
+    "direction": "Healing lower damage",
+    "source": "CONTENT_REGISTER TRT-061",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-062",
+    "name": "Berserker",
+    "stage": "seed",
+    "direction": "Low-HP power lower defense",
+    "source": "CONTENT_REGISTER TRT-062",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-063",
+    "name": "Overachiever",
+    "stage": "seed",
+    "direction": "XP higher promotion salary",
+    "source": "CONTENT_REGISTER TRT-063",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-064",
+    "name": "Quiet Quitter",
+    "stage": "seed",
+    "direction": "Lower salary/output",
+    "source": "CONTENT_REGISTER TRT-064",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-065",
+    "name": "Nepotism Hire",
+    "stage": "seed",
+    "direction": "Lower hire fee higher salary",
+    "source": "CONTENT_REGISTER TRT-065",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-066",
+    "name": "Minimalist",
+    "stage": "seed",
+    "direction": "Output with empty gear slots",
+    "source": "CONTENT_REGISTER TRT-066",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-067",
+    "name": "Gearhead",
+    "stage": "seed",
+    "direction": "Upgraded weapon output higher gear cost",
+    "source": "CONTENT_REGISTER TRT-067",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-068",
+    "name": "Technophile",
+    "stage": "seed",
+    "direction": "Electronic output",
+    "source": "CONTENT_REGISTER TRT-068",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": [
+      "TRT-051"
+    ]
+  },
+  {
+    "id": "TRT-069",
+    "name": "Old School",
+    "stage": "seed",
+    "direction": "Blunt/Office output",
+    "source": "CONTENT_REGISTER TRT-069",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-070",
+    "name": "Gym Rat",
+    "stage": "seed",
+    "direction": "Power/movement lower Intelligence",
+    "source": "CONTENT_REGISTER TRT-070",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-071",
+    "name": "Nerd",
+    "stage": "seed",
+    "direction": "Intelligence lower Power",
+    "source": "CONTENT_REGISTER TRT-071",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-072",
+    "name": "Show-Off",
+    "stage": "seed",
+    "direction": "High-rarity gear output",
+    "source": "CONTENT_REGISTER TRT-072",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-073",
+    "name": "Competitive",
+    "stage": "seed",
+    "direction": "Output with active coworkers",
+    "source": "CONTENT_REGISTER TRT-073",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-074",
+    "name": "Independent",
+    "stage": "seed",
+    "direction": "Small-company output",
+    "source": "CONTENT_REGISTER TRT-074",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": [
+      "TRT-075"
+    ]
+  },
+  {
+    "id": "TRT-075",
+    "name": "Social Butterfly",
+    "stage": "seed",
+    "direction": "Large-company support",
+    "source": "CONTENT_REGISTER TRT-075",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": [
+      "TRT-074"
+    ]
+  },
+  {
+    "id": "TRT-076",
+    "name": "Risk Taker",
+    "stage": "seed",
+    "direction": "Crit damage lower defense",
+    "source": "CONTENT_REGISTER TRT-076",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-077",
+    "name": "Frugal",
+    "stage": "seed",
+    "direction": "Lower salary with weaker promotion benefits",
+    "source": "CONTENT_REGISTER TRT-077",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-078",
+    "name": "Adrenaline Junkie",
+    "stage": "seed",
+    "direction": "Speed when injured",
+    "source": "CONTENT_REGISTER TRT-078",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-079",
+    "name": "Control Freak",
+    "stage": "seed",
+    "direction": "Leading department output",
+    "source": "CONTENT_REGISTER TRT-079",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  },
+  {
+    "id": "TRT-080",
+    "name": "Conspiracy Theorist",
+    "stage": "seed",
+    "direction": "Alien output and conflict risk",
+    "source": "CONTENT_REGISTER TRT-080",
+    "reviewFlags": [],
+    "polarity": "situational",
+    "conflicts": []
+  }
+]
