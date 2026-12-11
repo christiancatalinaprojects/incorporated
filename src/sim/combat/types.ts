@@ -165,6 +165,10 @@ export interface BattleSetup {
   playerCash?: number;
   enemyCash?: number;
   label?: string;
+  /** Company-wide KO prevention charges for the player side (policies, e.g. Emergency Protocol). */
+  playerSharedKoPrevention?: number;
+  /** Company-wide one-time revival for the first player unit knocked out (e.g. Emergency Evacuation), share of max HP. */
+  playerSharedReviveBp?: number;
   /** Test fixtures / future authored content: extra weapon profiles by id. */
   extraWeapons?: WeaponProfile[];
 }

@@ -8,6 +8,7 @@ import { post } from '../economy/ledger';
 import { GEAR, PROGRESSION, type GearSlot, type Rarity } from './content';
 import { meta, type Employee } from './employee';
 import { clone, findEmployee, gearById, type Company, type GearInstance } from './company';
+import { companyMeta } from './corporate';
 
 export type GearResult =
   | { ok: true; company: Company; fee: number; note?: string; instanceId?: string }
@@ -16,24 +17,33 @@ export type GearResult =
 const G = PROGRESSION.gear;
 const reject = (company: Company, reason: string): GearResult => ({ ok: false, company, reason });
 
-export function feeFor(defId: string, employee?: Employee): number {
+type CorpLike = Parameters<typeof companyMeta>[0];
+
+export function feeFor(defId: string, employee?: Employee, company?: CorpLike): number {
   const def = GEAR.get(defId)!;
   const base = applyBp(def.baseValue, (G.transferFeeBp as Record<Rarity, number>)[def.rarity]);
-  const mod = employee ? clamp(BP + meta(employee, 'gearCostBp'), 5000, 15000) : BP;
-  return applyBp(base, mod);
+  const personal = employee ? meta(employee, 'gearCostBp') : 0;
+  const corp = company ? companyMeta(company, 'transferFeeBp') : 0;
+  return applyBp(base, clamp(BP + personal + corp, 2000, 15000));
 }
 
-export function upgradeCost(inst: GearInstance, employee?: Employee): number | null {
+export function upgradeCost(inst: GearInstance, employee?: Employee, company?: CorpLike): number | null {
   const def = GEAR.get(inst.defId)!;
   if (def.slot === 'accessory' || inst.upgrade >= 3) return null;
   const cost = applyBp(def.baseValue, G.upgradeCostBp[inst.upgrade]!);
-  return applyBp(cost, employee ? clamp(BP + meta(employee, 'gearCostBp'), 5000, 15000) : BP);
+  const personal = employee ? meta(employee, 'gearCostBp') : 0;
+  const corp = company ? companyMeta(company, 'upgradeCostBp') : 0;
+  return applyBp(cost, clamp(BP + personal + corp, 3000, 15000));
 }
 
-/** Resale: 50% of base value, capped by what was actually paid; upgrades don't add value (anti-arbitrage). */
-export function resaleValue(inst: GearInstance): number {
+/**
+ * Resale: 50% of base value (+ Trade-In Program bonus), always capped by what was actually
+ * paid; upgrades never add value. No ordinary buy-then-sell profit (ECO-03).
+ */
+export function resaleValue(inst: GearInstance, company?: CorpLike): number {
   const def = GEAR.get(inst.defId)!;
-  const v = applyBp(def.baseValue, G.resaleBp);
+  const tradeIn = company ? clamp(companyMeta(company, 'tradeInBp'), 0, 3000) : 0;
+  const v = applyBp(def.baseValue, G.resaleBp + tradeIn);
   return inst.paidCost === null ? v : Math.min(v, inst.paidCost);
 }
 
@@ -64,14 +74,15 @@ export function previewEquip(c: Company, instanceId: string, employeeId: string)
   const slot = def.slot;
   if (g.location.kind === 'slot' && g.location.employeeId === employeeId) return { ok: false, fee: 0, displaced: null, reason: 'already_equipped_here' };
   const displaced = e.slots[slot];
-  let fee = feeFor(g.defId, e); // equip from inventory, or one fee for a direct transfer
-  if (displaced) fee += feeFor(gearById(c, displaced)!.defId, e); // displaced item returns to inventory
+  let fee = feeFor(g.defId, e, c); // equip from inventory, or one fee for a direct transfer
+  if (displaced) fee += feeFor(gearById(c, displaced)!.defId, e, c); // displaced item returns to inventory
   return { ok: true, fee, displaced };
 }
 
-export function equip(c: Company, instanceId: string, employeeId: string): GearResult {
+export function equip(c: Company, instanceId: string, employeeId: string, opts: { free?: boolean } = {}): GearResult {
   const p = previewEquip(c, instanceId, employeeId);
   if (!p.ok) return reject(c, p.reason ?? 'invalid');
+  if (opts.free) p.fee = 0; // starter/reward kit issued directly to an employee
   const paid = charge(c, p.fee, 'transfer_fee', `equip ${instanceId} → ${employeeId}`);
   if (!paid.ok) return reject(c, 'insufficient_funds');
   const next = clone(paid.company);
@@ -95,7 +106,7 @@ export function unequip(c: Company, instanceId: string): GearResult {
   const g = gearById(c, instanceId);
   if (!g || g.location.kind !== 'slot') return reject(c, 'not_equipped');
   const e = findEmployee(c, g.location.employeeId)!;
-  const fee = feeFor(g.defId, e);
+  const fee = feeFor(g.defId, e, c);
   const paid = charge(c, fee, 'transfer_fee', `unequip ${instanceId}`);
   if (!paid.ok) return reject(c, 'insufficient_funds');
   const next = clone(paid.company);
@@ -121,7 +132,7 @@ export function upgrade(c: Company, instanceId: string, context: 'maintenance' |
   const g = gearById(c, instanceId);
   if (!g) return reject(c, 'not_found');
   const owner = g.location.kind === 'slot' ? findEmployee(c, g.location.employeeId) : undefined;
-  const cost = upgradeCost(g, owner);
+  const cost = upgradeCost(g, owner, c);
   if (cost === null) return reject(c, GEAR.get(g.defId)!.slot === 'accessory' ? 'accessories_not_upgradeable' : 'max_upgrade');
   const paid = charge(c, cost, 'upgrade', `upgrade ${instanceId} to +${g.upgrade + 1}`);
   if (!paid.ok) return reject(c, 'insufficient_funds');
@@ -138,8 +149,8 @@ export function sell(c: Company, instanceId: string): GearResult {
   const g = gearById(c, instanceId);
   if (!g) return reject(c, 'not_found');
   const owner = g.location.kind === 'slot' ? findEmployee(c, g.location.employeeId) : undefined;
-  const fee = owner ? feeFor(g.defId, owner) : 0;
-  const net = resaleValue(g) - fee;
+  const fee = owner ? feeFor(g.defId, owner, c) : 0;
+  const net = resaleValue(g, c) - fee;
   if (c.ledger.balance + net < 0) return reject(c, 'insufficient_funds');
   const r = post(c.ledger, { txKey: `tx:${c.seq.tx}`, kind: 'sale', amount: net, floor: c.floor, note: `sell ${g.defId}` });
   if (!r.ok) return reject(c, 'insufficient_funds');

@@ -682,6 +682,14 @@ markRunnable(pairSynergies as never, () => true);
 markRunnable(personalities as never, () => true);
 markRunnable(departments as never, () => true);
 markRunnable(masteryPaths as never, () => true);
+const corporateData = readJson('content/authored/corporate.v1.json');
+const progressionCfg = readJson('content/config/progression.v1.json');
+markRunnable(assets as never, (id) => !!corporateData.assets[id]);
+markRunnable(policies as never, (id) => !!corporateData.policies[id]);
+markRunnable(skills as never, (id) => !!corporateData.skills[id]);
+markRunnable(managementSpecs as never, (id) => !!corporateData.passives[id]);
+markRunnable(managementBranches as never, () => true);
+markRunnable(healthPlans as never, (id) => !!progressionCfg.recovery.plans[id]);
 // Trait conflicts: full authored matrix replaces the 8-pair seed minimum.
 const nameToId = new Map((traits as Array<{ id: string; name: string }>).map((t) => [t.name, t.id]));
 const full = new Map<string, Set<string>>();

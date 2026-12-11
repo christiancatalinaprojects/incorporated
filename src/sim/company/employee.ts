@@ -120,8 +120,8 @@ export function hireCost(e: Employee): number {
 
 // ---------------------------------------------------------------- level-up offers
 
-export function rollLevelOffer(e: Employee, level: number, rng: Rng, offerId: string): LevelOffer {
-  const q = meta(e, 'upgradeQualityBp');
+export function rollLevelOffer(e: Employee, level: number, rng: Rng, offerId: string, companyQualityBp = 0): LevelOffer {
+  const q = meta(e, 'upgradeQualityBp') + companyQualityBp;
   const weights = { ...LEVEL_RARITY_WEIGHTS };
   // Quality shifts weight from common to rare/legendary (bounded).
   const shift = clamp(q, -5000, 10000);

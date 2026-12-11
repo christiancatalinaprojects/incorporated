@@ -2,7 +2,7 @@
   {
     "id": "SPEC-ENTREPRENEUR",
     "name": "Entrepreneur",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Reduced expansion cost",
     "source": "GDD MGT-001 / CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -11,7 +11,7 @@
   {
     "id": "SPEC-PEOPLE-PERSON",
     "name": "People Person",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "XP bonus",
     "source": "GDD MGT-001 / CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -20,7 +20,7 @@
   {
     "id": "SPEC-CAPITALIST",
     "name": "Capitalist",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue bonus",
     "source": "GDD MGT-001 / CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -29,7 +29,7 @@
   {
     "id": "SPEC-MICROMANAGER",
     "name": "Micromanager",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Small-team weapon/ability effectiveness",
     "source": "GDD MGT-001 / CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -38,7 +38,7 @@
   {
     "id": "SPEC-NEPOTIST",
     "name": "Nepotist",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Unique discovery",
     "source": "GDD MGT-001 / CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -47,7 +47,7 @@
   {
     "id": "SPEC-INNOVATOR",
     "name": "Innovator",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Upgrade cost reduction",
     "source": "GDD MGT-001 / CONTENT_BIBLE §9",
     "reviewFlags": [],

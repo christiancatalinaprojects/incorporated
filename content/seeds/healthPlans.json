@@ -2,7 +2,7 @@
   {
     "id": "HPLAN-STARTUP-HEALTH-PLAN",
     "name": "Startup Health Plan",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Routine 15% / KO 25% of max HP (hypothesis)",
     "source": "CONTENT_BIBLE §8",
     "reviewFlags": [],
@@ -17,7 +17,7 @@
   {
     "id": "HPLAN-COMPREHENSIVE-HEALTHCARE",
     "name": "Comprehensive Healthcare",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Routine 30% / KO 50% of max HP (hypothesis)",
     "source": "CONTENT_BIBLE §8",
     "reviewFlags": [],
@@ -32,7 +32,7 @@
   {
     "id": "HPLAN-BUDGET-HEALTHCARE",
     "name": "Budget Healthcare",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Routine 10% / KO 20% of max HP (hypothesis)",
     "source": "CONTENT_BIBLE §8",
     "reviewFlags": [],
@@ -47,7 +47,7 @@
   {
     "id": "HPLAN-PREVENTATIVE-HEALTHCARE",
     "name": "Preventative Healthcare",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Routine 20% / KO 40% of max HP (hypothesis)",
     "source": "CONTENT_BIBLE §8",
     "reviewFlags": [],
@@ -62,7 +62,7 @@
   {
     "id": "HPLAN-FAMILY-COVERAGE",
     "name": "Family Coverage",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Routine 15% / KO 60% of max HP (hypothesis)",
     "source": "CONTENT_BIBLE §8",
     "reviewFlags": [],
@@ -77,7 +77,7 @@
   {
     "id": "HPLAN-EXPERIMENTAL-HEALTHCARE",
     "name": "Experimental Healthcare",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Routine 10–30% / KO 40% of max HP (hypothesis)",
     "source": "CONTENT_BIBLE §8",
     "reviewFlags": [],

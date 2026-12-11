@@ -2,7 +2,7 @@
   {
     "id": "AST-001",
     "name": "Bulk Pens",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-001",
     "reviewFlags": [],
@@ -12,7 +12,7 @@
   {
     "id": "AST-002",
     "name": "Premium Pencils",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_REGISTER AST-002",
     "reviewFlags": [],
@@ -22,7 +22,7 @@
   {
     "id": "AST-003",
     "name": "Sticky Notes",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cooldown reduction",
     "source": "CONTENT_REGISTER AST-003",
     "reviewFlags": [],
@@ -32,7 +32,7 @@
   {
     "id": "AST-004",
     "name": "Index Cards",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "XP",
     "source": "CONTENT_REGISTER AST-004",
     "reviewFlags": [],
@@ -42,7 +42,7 @@
   {
     "id": "AST-005",
     "name": "Binder Clips",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-005",
     "reviewFlags": [],
@@ -52,7 +52,7 @@
   {
     "id": "AST-006",
     "name": "Heavy Stapler Stock",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Office output",
     "source": "CONTENT_REGISTER AST-006",
     "reviewFlags": [],
@@ -62,7 +62,7 @@
   {
     "id": "AST-007",
     "name": "Paper Reams",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Office efficiency",
     "source": "CONTENT_REGISTER AST-007",
     "reviewFlags": [],
@@ -72,7 +72,7 @@
   {
     "id": "AST-008",
     "name": "Desk Calendar",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Reroll cost",
     "source": "CONTENT_REGISTER AST-008",
     "reviewFlags": [],
@@ -82,7 +82,7 @@
   {
     "id": "AST-009",
     "name": "Whiteboard Markers",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support output",
     "source": "CONTENT_REGISTER AST-009",
     "reviewFlags": [],
@@ -92,7 +92,7 @@
   {
     "id": "AST-010",
     "name": "File Folders",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-010",
     "reviewFlags": [],
@@ -102,7 +102,7 @@
   {
     "id": "AST-011",
     "name": "Highlighters",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical damage",
     "source": "CONTENT_REGISTER AST-011",
     "reviewFlags": [],
@@ -112,7 +112,7 @@
   {
     "id": "AST-012",
     "name": "Correction Tape",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Disruption resistance",
     "source": "CONTENT_REGISTER AST-012",
     "reviewFlags": [],
@@ -122,7 +122,7 @@
   {
     "id": "AST-013",
     "name": "Laminator",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-013",
     "reviewFlags": [],
@@ -132,7 +132,7 @@
   {
     "id": "AST-014",
     "name": "Rubber Bands",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER AST-014",
     "reviewFlags": [],
@@ -142,7 +142,7 @@
   {
     "id": "AST-015",
     "name": "Envelopes",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue",
     "source": "CONTENT_REGISTER AST-015",
     "reviewFlags": [],
@@ -152,7 +152,7 @@
   {
     "id": "AST-016",
     "name": "Shipping Labels",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Purchase cost",
     "source": "CONTENT_REGISTER AST-016",
     "reviewFlags": [],
@@ -162,7 +162,7 @@
   {
     "id": "AST-017",
     "name": "Desk Organizer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cooldown",
     "source": "CONTENT_REGISTER AST-017",
     "reviewFlags": [],
@@ -172,7 +172,7 @@
   {
     "id": "AST-018",
     "name": "Printer Ink",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Office damage",
     "source": "CONTENT_REGISTER AST-018",
     "reviewFlags": [],
@@ -182,7 +182,7 @@
   {
     "id": "AST-019",
     "name": "Label Maker",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recruitment cost",
     "source": "CONTENT_REGISTER AST-019",
     "reviewFlags": [],
@@ -192,7 +192,7 @@
   {
     "id": "AST-020",
     "name": "Gold-Plated Stationery",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power up, purchase cost up",
     "source": "CONTENT_REGISTER AST-020",
     "reviewFlags": [],
@@ -202,7 +202,7 @@
   {
     "id": "AST-021",
     "name": "Folding Chairs",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Low hire cost modifier",
     "source": "CONTENT_REGISTER AST-021",
     "reviewFlags": [],
@@ -212,7 +212,7 @@
   {
     "id": "AST-022",
     "name": "Standing Desks",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER AST-022",
     "reviewFlags": [],
@@ -222,7 +222,7 @@
   {
     "id": "AST-023",
     "name": "Ergonomic Chairs",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER AST-023",
     "reviewFlags": [],
@@ -232,7 +232,7 @@
   {
     "id": "AST-024",
     "name": "Cubicle Walls",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-024",
     "reviewFlags": [],
@@ -242,7 +242,7 @@
   {
     "id": "AST-025",
     "name": "Conference Table",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support output",
     "source": "CONTENT_REGISTER AST-025",
     "reviewFlags": [],
@@ -252,7 +252,7 @@
   {
     "id": "AST-026",
     "name": "Reception Sofa",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery",
     "source": "CONTENT_REGISTER AST-026",
     "reviewFlags": [],
@@ -262,7 +262,7 @@
   {
     "id": "AST-027",
     "name": "Filing Cabinets",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-027",
     "reviewFlags": [],
@@ -272,7 +272,7 @@
   {
     "id": "AST-028",
     "name": "Lockers",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Transfer cost",
     "source": "CONTENT_REGISTER AST-028",
     "reviewFlags": [],
@@ -282,7 +282,7 @@
   {
     "id": "AST-029",
     "name": "Footrests",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER AST-029",
     "reviewFlags": [],
@@ -292,7 +292,7 @@
   {
     "id": "AST-030",
     "name": "Desk Lamps",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-030",
     "reviewFlags": [],
@@ -302,7 +302,7 @@
   {
     "id": "AST-031",
     "name": "Bookshelves",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "XP",
     "source": "CONTENT_REGISTER AST-031",
     "reviewFlags": [],
@@ -312,7 +312,7 @@
   {
     "id": "AST-032",
     "name": "Whiteboard",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ability output",
     "source": "CONTENT_REGISTER AST-032",
     "reviewFlags": [],
@@ -322,7 +322,7 @@
   {
     "id": "AST-033",
     "name": "Adjustable Desks",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER AST-033",
     "reviewFlags": [],
@@ -332,7 +332,7 @@
   {
     "id": "AST-034",
     "name": "Rolling Chairs",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement, defense down",
     "source": "CONTENT_REGISTER AST-034",
     "reviewFlags": [],
@@ -342,7 +342,7 @@
   {
     "id": "AST-035",
     "name": "Beanbags",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing received, power down",
     "source": "CONTENT_REGISTER AST-035",
     "reviewFlags": [],
@@ -352,7 +352,7 @@
   {
     "id": "AST-036",
     "name": "Breakroom Bench",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery",
     "source": "CONTENT_REGISTER AST-036",
     "reviewFlags": [],
@@ -362,7 +362,7 @@
   {
     "id": "AST-037",
     "name": "Executive Desk",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER AST-037",
     "reviewFlags": [],
@@ -372,7 +372,7 @@
   {
     "id": "AST-038",
     "name": "Marble Reception",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue",
     "source": "CONTENT_REGISTER AST-038",
     "reviewFlags": [],
@@ -382,7 +382,7 @@
   {
     "id": "AST-039",
     "name": "Acoustic Panels",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Disruption resistance",
     "source": "CONTENT_REGISTER AST-039",
     "reviewFlags": [],
@@ -392,7 +392,7 @@
   {
     "id": "AST-040",
     "name": "Luxury Recliners",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP, payroll cost up",
     "source": "CONTENT_REGISTER AST-040",
     "reviewFlags": [],
@@ -402,7 +402,7 @@
   {
     "id": "AST-041",
     "name": "Budget Laptops",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-041",
     "reviewFlags": [],
@@ -412,7 +412,7 @@
   {
     "id": "AST-042",
     "name": "Dual Monitors",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER AST-042",
     "reviewFlags": [],
@@ -422,7 +422,7 @@
   {
     "id": "AST-043",
     "name": "Mechanical Keyboards",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Electronic output",
     "source": "CONTENT_REGISTER AST-043",
     "reviewFlags": [],
@@ -432,7 +432,7 @@
   {
     "id": "AST-044",
     "name": "Wi-Fi Router",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cooldown",
     "source": "CONTENT_REGISTER AST-044",
     "reviewFlags": [],
@@ -442,7 +442,7 @@
   {
     "id": "AST-045",
     "name": "Server Rack",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-045",
     "reviewFlags": [],
@@ -452,7 +452,7 @@
   {
     "id": "AST-046",
     "name": "Backup Drives",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Disruption resistance",
     "source": "CONTENT_REGISTER AST-046",
     "reviewFlags": [],
@@ -462,7 +462,7 @@
   {
     "id": "AST-047",
     "name": "Charging Station",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ability output",
     "source": "CONTENT_REGISTER AST-047",
     "reviewFlags": [],
@@ -472,7 +472,7 @@
   {
     "id": "AST-048",
     "name": "Webcams",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_REGISTER AST-048",
     "reviewFlags": [],
@@ -482,7 +482,7 @@
   {
     "id": "AST-049",
     "name": "Smartboards",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support",
     "source": "CONTENT_REGISTER AST-049",
     "reviewFlags": [],
@@ -492,7 +492,7 @@
   {
     "id": "AST-050",
     "name": "Fiber Network",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cooldown",
     "source": "CONTENT_REGISTER AST-050",
     "reviewFlags": [],
@@ -502,7 +502,7 @@
   {
     "id": "AST-051",
     "name": "Old Mainframe",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence up, speed down",
     "source": "CONTENT_REGISTER AST-051",
     "reviewFlags": [],
@@ -512,7 +512,7 @@
   {
     "id": "AST-052",
     "name": "Data Center",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Electronic output",
     "source": "CONTENT_REGISTER AST-052",
     "reviewFlags": [],
@@ -522,7 +522,7 @@
   {
     "id": "AST-053",
     "name": "3D Printer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Upgrade cost",
     "source": "CONTENT_REGISTER AST-053",
     "reviewFlags": [],
@@ -532,7 +532,7 @@
   {
     "id": "AST-054",
     "name": "Robot Vacuum",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER AST-054",
     "reviewFlags": [],
@@ -542,7 +542,7 @@
   {
     "id": "AST-055",
     "name": "Cloud Terminal",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support output",
     "source": "CONTENT_REGISTER AST-055",
     "reviewFlags": [],
@@ -552,7 +552,7 @@
   {
     "id": "AST-056",
     "name": "Cooling Rack",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack interval",
     "source": "CONTENT_REGISTER AST-056",
     "reviewFlags": [],
@@ -562,7 +562,7 @@
   {
     "id": "AST-057",
     "name": "Signal Repeater",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Shock output",
     "source": "CONTENT_REGISTER AST-057",
     "reviewFlags": [],
@@ -572,7 +572,7 @@
   {
     "id": "AST-058",
     "name": "Quantum Processor",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Alien output",
     "source": "CONTENT_REGISTER AST-058",
     "reviewFlags": [],
@@ -582,7 +582,7 @@
   {
     "id": "AST-059",
     "name": "Prototype Chip",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Ability output, HP down",
     "source": "CONTENT_REGISTER AST-059",
     "reviewFlags": [],
@@ -592,7 +592,7 @@
   {
     "id": "AST-060",
     "name": "Obsolete Software",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Purchase cost down, cooldown penalty",
     "source": "CONTENT_REGISTER AST-060",
     "reviewFlags": [],
@@ -602,7 +602,7 @@
   {
     "id": "AST-061",
     "name": "Coffee Beans",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER AST-061",
     "reviewFlags": [],
@@ -612,7 +612,7 @@
   {
     "id": "AST-062",
     "name": "Tea Bags",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery",
     "source": "CONTENT_REGISTER AST-062",
     "reviewFlags": [],
@@ -622,7 +622,7 @@
   {
     "id": "AST-063",
     "name": "Bottled Water",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER AST-063",
     "reviewFlags": [],
@@ -632,7 +632,7 @@
   {
     "id": "AST-064",
     "name": "Bagels",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing received",
     "source": "CONTENT_REGISTER AST-064",
     "reviewFlags": [],
@@ -642,7 +642,7 @@
   {
     "id": "AST-065",
     "name": "Donuts",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP, movement down",
     "source": "CONTENT_REGISTER AST-065",
     "reviewFlags": [],
@@ -652,7 +652,7 @@
   {
     "id": "AST-066",
     "name": "Energy Drinks",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Speed, defense down",
     "source": "CONTENT_REGISTER AST-066",
     "reviewFlags": [],
@@ -662,7 +662,7 @@
   {
     "id": "AST-067",
     "name": "Fruit Basket",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery",
     "source": "CONTENT_REGISTER AST-067",
     "reviewFlags": [],
@@ -672,7 +672,7 @@
   {
     "id": "AST-068",
     "name": "Protein Bars",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER AST-068",
     "reviewFlags": [],
@@ -682,7 +682,7 @@
   {
     "id": "AST-069",
     "name": "Trail Mix",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER AST-069",
     "reviewFlags": [],
@@ -692,7 +692,7 @@
   {
     "id": "AST-070",
     "name": "Instant Noodles",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Payroll efficiency",
     "source": "CONTENT_REGISTER AST-070",
     "reviewFlags": [],
@@ -702,7 +702,7 @@
   {
     "id": "AST-071",
     "name": "Pizza Party Supplies",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support",
     "source": "CONTENT_REGISTER AST-071",
     "reviewFlags": [],
@@ -712,7 +712,7 @@
   {
     "id": "AST-072",
     "name": "Soda Machine",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_REGISTER AST-072",
     "reviewFlags": [],
@@ -722,7 +722,7 @@
   {
     "id": "AST-073",
     "name": "Espresso Machine",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER AST-073",
     "reviewFlags": [],
@@ -732,7 +732,7 @@
   {
     "id": "AST-074",
     "name": "Lunch Buffet",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing output",
     "source": "CONTENT_REGISTER AST-074",
     "reviewFlags": [],
@@ -742,7 +742,7 @@
   {
     "id": "AST-075",
     "name": "Soup Kettle",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery",
     "source": "CONTENT_REGISTER AST-075",
     "reviewFlags": [],
@@ -752,7 +752,7 @@
   {
     "id": "AST-076",
     "name": "Hot Sauce Stock",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Burn effect",
     "source": "CONTENT_REGISTER AST-076",
     "reviewFlags": [],
@@ -762,7 +762,7 @@
   {
     "id": "AST-077",
     "name": "Fancy Chocolates",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "XP",
     "source": "CONTENT_REGISTER AST-077",
     "reviewFlags": [],
@@ -772,7 +772,7 @@
   {
     "id": "AST-078",
     "name": "Office Snacks",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER AST-078",
     "reviewFlags": [],
@@ -782,7 +782,7 @@
   {
     "id": "AST-079",
     "name": "Unlimited Coffee",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Speed with mitigation drawback",
     "source": "CONTENT_REGISTER AST-079",
     "reviewFlags": [],
@@ -792,7 +792,7 @@
   {
     "id": "AST-080",
     "name": "Executive Catering",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing up, treatment cost up",
     "source": "CONTENT_REGISTER AST-080",
     "reviewFlags": [],
@@ -802,7 +802,7 @@
   {
     "id": "AST-081",
     "name": "Petty Cash Box",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Battle revenue",
     "source": "CONTENT_REGISTER AST-081",
     "reviewFlags": [],
@@ -812,7 +812,7 @@
   {
     "id": "AST-082",
     "name": "Expense Ledger",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Shop cost",
     "source": "CONTENT_REGISTER AST-082",
     "reviewFlags": [],
@@ -822,7 +822,7 @@
   {
     "id": "AST-083",
     "name": "Budget Spreadsheet",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Payroll capacity",
     "source": "CONTENT_REGISTER AST-083",
     "reviewFlags": [],
@@ -832,7 +832,7 @@
   {
     "id": "AST-084",
     "name": "Savings Certificate",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded return rate",
     "source": "CONTENT_REGISTER AST-084",
     "reviewFlags": [],
@@ -842,7 +842,7 @@
   {
     "id": "AST-085",
     "name": "Invoice System",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue",
     "source": "CONTENT_REGISTER AST-085",
     "reviewFlags": [],
@@ -852,7 +852,7 @@
   {
     "id": "AST-086",
     "name": "Discount Contract",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Gear price",
     "source": "CONTENT_REGISTER AST-086",
     "reviewFlags": [],
@@ -862,7 +862,7 @@
   {
     "id": "AST-087",
     "name": "Purchase Ledger",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Transfer fee",
     "source": "CONTENT_REGISTER AST-087",
     "reviewFlags": [],
@@ -872,7 +872,7 @@
   {
     "id": "AST-088",
     "name": "Treasury Notes",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Reserve modifier",
     "source": "CONTENT_REGISTER AST-088",
     "reviewFlags": [],
@@ -882,7 +882,7 @@
   {
     "id": "AST-089",
     "name": "Credit Rating File",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible loan costs",
     "source": "CONTENT_REGISTER AST-089",
     "reviewFlags": [],
@@ -892,7 +892,7 @@
   {
     "id": "AST-090",
     "name": "Insurance Reserve",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healthcare costs",
     "source": "CONTENT_REGISTER AST-090",
     "reviewFlags": [],
@@ -902,7 +902,7 @@
   {
     "id": "AST-091",
     "name": "Tax Software",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Net revenue",
     "source": "CONTENT_REGISTER AST-091",
     "reviewFlags": [],
@@ -912,7 +912,7 @@
   {
     "id": "AST-092",
     "name": "Investment Account",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded cash return",
     "source": "CONTENT_REGISTER AST-092",
     "reviewFlags": [],
@@ -922,7 +922,7 @@
   {
     "id": "AST-093",
     "name": "Budget Forecast",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Payroll capacity",
     "source": "CONTENT_REGISTER AST-093",
     "reviewFlags": [],
@@ -932,7 +932,7 @@
   {
     "id": "AST-094",
     "name": "Expense Card",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Reroll price",
     "source": "CONTENT_REGISTER AST-094",
     "reviewFlags": [],
@@ -942,7 +942,7 @@
   {
     "id": "AST-095",
     "name": "Vendor Contract",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Upgrade price",
     "source": "CONTENT_REGISTER AST-095",
     "reviewFlags": [],
@@ -952,7 +952,7 @@
   {
     "id": "AST-096",
     "name": "Capital Reserve",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cash-based stat modifier",
     "source": "CONTENT_REGISTER AST-096",
     "reviewFlags": [],
@@ -962,7 +962,7 @@
   {
     "id": "AST-097",
     "name": "Audit Report",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Surcharge reduction",
     "source": "CONTENT_REGISTER AST-097",
     "reviewFlags": [],
@@ -972,7 +972,7 @@
   {
     "id": "AST-098",
     "name": "Preferred Shares",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue, salary cost up",
     "source": "CONTENT_REGISTER AST-098",
     "reviewFlags": [],
@@ -982,7 +982,7 @@
   {
     "id": "AST-099",
     "name": "Risk Portfolio",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Return rate, incident risk up",
     "source": "CONTENT_REGISTER AST-099",
     "reviewFlags": [],
@@ -992,7 +992,7 @@
   {
     "id": "AST-100",
     "name": "Golden Ledger",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue modifier with diminishing return",
     "source": "CONTENT_REGISTER AST-100",
     "reviewFlags": [],
@@ -1002,7 +1002,7 @@
   {
     "id": "AST-101",
     "name": "Wellness Stipend",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery",
     "source": "CONTENT_REGISTER AST-101",
     "reviewFlags": [],
@@ -1012,7 +1012,7 @@
   {
     "id": "AST-102",
     "name": "Gym Membership",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER AST-102",
     "reviewFlags": [],
@@ -1022,7 +1022,7 @@
   {
     "id": "AST-103",
     "name": "Training Budget",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "XP",
     "source": "CONTENT_REGISTER AST-103",
     "reviewFlags": [],
@@ -1032,7 +1032,7 @@
   {
     "id": "AST-104",
     "name": "Commuter Pass",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER AST-104",
     "reviewFlags": [],
@@ -1042,7 +1042,7 @@
   {
     "id": "AST-105",
     "name": "Dental Package",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER AST-105",
     "reviewFlags": [],
@@ -1052,7 +1052,7 @@
   {
     "id": "AST-106",
     "name": "Vision Package",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit chance",
     "source": "CONTENT_REGISTER AST-106",
     "reviewFlags": [],
@@ -1062,7 +1062,7 @@
   {
     "id": "AST-107",
     "name": "Standing Breaks",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery",
     "source": "CONTENT_REGISTER AST-107",
     "reviewFlags": [],
@@ -1072,7 +1072,7 @@
   {
     "id": "AST-108",
     "name": "Vacation Fund",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Incident risk",
     "source": "CONTENT_REGISTER AST-108",
     "reviewFlags": [],
@@ -1082,7 +1082,7 @@
   {
     "id": "AST-109",
     "name": "Mentorship Materials",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "XP",
     "source": "CONTENT_REGISTER AST-109",
     "reviewFlags": [],
@@ -1092,7 +1092,7 @@
   {
     "id": "AST-110",
     "name": "Breakroom Supplies",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing received",
     "source": "CONTENT_REGISTER AST-110",
     "reviewFlags": [],
@@ -1102,7 +1102,7 @@
   {
     "id": "AST-111",
     "name": "Ergonomics Budget",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-111",
     "reviewFlags": [],
@@ -1112,7 +1112,7 @@
   {
     "id": "AST-112",
     "name": "Catered Lunch Program",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support",
     "source": "CONTENT_REGISTER AST-112; renamed from \"Team Lunch\" (D-019)",
     "reviewFlags": [],
@@ -1122,7 +1122,7 @@
   {
     "id": "AST-113",
     "name": "Safety Allowance",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Control resistance",
     "source": "CONTENT_REGISTER AST-113",
     "reviewFlags": [],
@@ -1132,7 +1132,7 @@
   {
     "id": "AST-114",
     "name": "Recognition Budget",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER AST-114",
     "reviewFlags": [],
@@ -1142,7 +1142,7 @@
   {
     "id": "AST-115",
     "name": "Learning Subscription",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-115",
     "reviewFlags": [],
@@ -1152,7 +1152,7 @@
   {
     "id": "AST-116",
     "name": "Childcare Credit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Payroll expense modifier",
     "source": "CONTENT_REGISTER AST-116",
     "reviewFlags": [],
@@ -1162,7 +1162,7 @@
   {
     "id": "AST-117",
     "name": "Career Workshop",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Upgrade quality",
     "source": "CONTENT_REGISTER AST-117",
     "reviewFlags": [],
@@ -1172,7 +1172,7 @@
   {
     "id": "AST-118",
     "name": "Fitness Tracker",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER AST-118",
     "reviewFlags": [],
@@ -1182,7 +1182,7 @@
   {
     "id": "AST-119",
     "name": "Executive Benefits",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP up, salary cost up",
     "source": "CONTENT_REGISTER AST-119",
     "reviewFlags": [],
@@ -1192,7 +1192,7 @@
   {
     "id": "AST-120",
     "name": "Comprehensive Perks",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery up, expense up",
     "source": "CONTENT_REGISTER AST-120",
     "reviewFlags": [],
@@ -1202,7 +1202,7 @@
   {
     "id": "AST-121",
     "name": "Security Cameras",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Incident risk down",
     "source": "CONTENT_REGISTER AST-121",
     "reviewFlags": [],
@@ -1212,7 +1212,7 @@
   {
     "id": "AST-122",
     "name": "ID Badges",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-122",
     "reviewFlags": [],
@@ -1222,7 +1222,7 @@
   {
     "id": "AST-123",
     "name": "Access Card Readers",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Disruption resistance",
     "source": "CONTENT_REGISTER AST-123",
     "reviewFlags": [],
@@ -1232,7 +1232,7 @@
   {
     "id": "AST-124",
     "name": "Door Locks",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-124",
     "reviewFlags": [],
@@ -1242,7 +1242,7 @@
   {
     "id": "AST-125",
     "name": "Safety Signs",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Stagger resistance",
     "source": "CONTENT_REGISTER AST-125",
     "reviewFlags": [],
@@ -1252,7 +1252,7 @@
   {
     "id": "AST-126",
     "name": "Protective Mats",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Knockback resistance",
     "source": "CONTENT_REGISTER AST-126",
     "reviewFlags": [],
@@ -1262,7 +1262,7 @@
   {
     "id": "AST-127",
     "name": "First Aid Cabinet",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing received",
     "source": "CONTENT_REGISTER AST-127",
     "reviewFlags": [],
@@ -1272,7 +1272,7 @@
   {
     "id": "AST-128",
     "name": "Alarm System",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Reaction speed",
     "source": "CONTENT_REGISTER AST-128",
     "reviewFlags": [],
@@ -1282,7 +1282,7 @@
   {
     "id": "AST-129",
     "name": "Emergency Lights",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER AST-129",
     "reviewFlags": [],
@@ -1292,7 +1292,7 @@
   {
     "id": "AST-130",
     "name": "Metal Detectors",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mitigation",
     "source": "CONTENT_REGISTER AST-130",
     "reviewFlags": [],
@@ -1302,7 +1302,7 @@
   {
     "id": "AST-131",
     "name": "Guard Booth",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-131",
     "reviewFlags": [],
@@ -1312,7 +1312,7 @@
   {
     "id": "AST-132",
     "name": "Security Radios",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support",
     "source": "CONTENT_REGISTER AST-132",
     "reviewFlags": [],
@@ -1322,7 +1322,7 @@
   {
     "id": "AST-133",
     "name": "Reinforced Doors",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER AST-133",
     "reviewFlags": [],
@@ -1332,7 +1332,7 @@
   {
     "id": "AST-134",
     "name": "Safety Barriers",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Barrier strength",
     "source": "CONTENT_REGISTER AST-134",
     "reviewFlags": [],
@@ -1342,7 +1342,7 @@
   {
     "id": "AST-135",
     "name": "Surveillance Monitor",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-135",
     "reviewFlags": [],
@@ -1352,7 +1352,7 @@
   {
     "id": "AST-136",
     "name": "Fire Blankets",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Burn resistance",
     "source": "CONTENT_REGISTER AST-136",
     "reviewFlags": [],
@@ -1362,7 +1362,7 @@
   {
     "id": "AST-137",
     "name": "Secure Cabinets",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Transfer cost",
     "source": "CONTENT_REGISTER AST-137",
     "reviewFlags": [],
@@ -1372,7 +1372,7 @@
   {
     "id": "AST-138",
     "name": "Training Dummies",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER AST-138",
     "reviewFlags": [],
@@ -1382,7 +1382,7 @@
   {
     "id": "AST-139",
     "name": "Heavy Gates",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense up, movement down",
     "source": "CONTENT_REGISTER AST-139",
     "reviewFlags": [],
@@ -1392,7 +1392,7 @@
   {
     "id": "AST-140",
     "name": "Corporate Bunker",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP up, purchase expense up",
     "source": "CONTENT_REGISTER AST-140",
     "reviewFlags": [],
@@ -1402,7 +1402,7 @@
   {
     "id": "AST-141",
     "name": "Business Cards",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue",
     "source": "CONTENT_REGISTER AST-141",
     "reviewFlags": [],
@@ -1412,7 +1412,7 @@
   {
     "id": "AST-142",
     "name": "Brochure Stack",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_REGISTER AST-142",
     "reviewFlags": [],
@@ -1422,7 +1422,7 @@
   {
     "id": "AST-143",
     "name": "Poster Campaign",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support",
     "source": "CONTENT_REGISTER AST-143",
     "reviewFlags": [],
@@ -1432,7 +1432,7 @@
   {
     "id": "AST-144",
     "name": "Company Stickers",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Low shop cost",
     "source": "CONTENT_REGISTER AST-144",
     "reviewFlags": [],
@@ -1442,7 +1442,7 @@
   {
     "id": "AST-145",
     "name": "Brand Guidelines",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-145",
     "reviewFlags": [],
@@ -1452,7 +1452,7 @@
   {
     "id": "AST-146",
     "name": "Social Media Kit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buff output",
     "source": "CONTENT_REGISTER AST-146",
     "reviewFlags": [],
@@ -1462,7 +1462,7 @@
   {
     "id": "AST-147",
     "name": "Promotional Pens",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Office output",
     "source": "CONTENT_REGISTER AST-147",
     "reviewFlags": [],
@@ -1472,7 +1472,7 @@
   {
     "id": "AST-148",
     "name": "Billboard Lease",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue, expense up",
     "source": "CONTENT_REGISTER AST-148",
     "reviewFlags": [],
@@ -1482,7 +1482,7 @@
   {
     "id": "AST-149",
     "name": "Focus Group Reports",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "XP",
     "source": "CONTENT_REGISTER AST-149",
     "reviewFlags": [],
@@ -1492,7 +1492,7 @@
   {
     "id": "AST-150",
     "name": "Ring Light",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support",
     "source": "CONTENT_REGISTER AST-150",
     "reviewFlags": [],
@@ -1502,7 +1502,7 @@
   {
     "id": "AST-151",
     "name": "Camera Kit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit damage",
     "source": "CONTENT_REGISTER AST-151",
     "reviewFlags": [],
@@ -1512,7 +1512,7 @@
   {
     "id": "AST-152",
     "name": "Email Templates",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cooldown",
     "source": "CONTENT_REGISTER AST-152",
     "reviewFlags": [],
@@ -1522,7 +1522,7 @@
   {
     "id": "AST-153",
     "name": "Logo Refresh",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER AST-153",
     "reviewFlags": [],
@@ -1532,7 +1532,7 @@
   {
     "id": "AST-154",
     "name": "Press Kit",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Debuff output",
     "source": "CONTENT_REGISTER AST-154",
     "reviewFlags": [],
@@ -1542,7 +1542,7 @@
   {
     "id": "AST-155",
     "name": "Ad Campaign",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue",
     "source": "CONTENT_REGISTER AST-155",
     "reviewFlags": [],
@@ -1552,7 +1552,7 @@
   {
     "id": "AST-156",
     "name": "Survey Results",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-156",
     "reviewFlags": [],
@@ -1562,7 +1562,7 @@
   {
     "id": "AST-157",
     "name": "Influencer Budget",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Buff strength, purchase cost up",
     "source": "CONTENT_REGISTER AST-157",
     "reviewFlags": [],
@@ -1572,7 +1572,7 @@
   {
     "id": "AST-158",
     "name": "Event Booth",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recruitment cost",
     "source": "CONTENT_REGISTER AST-158",
     "reviewFlags": [],
@@ -1582,7 +1582,7 @@
   {
     "id": "AST-159",
     "name": "Viral Content Studio",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support and speed",
     "source": "CONTENT_REGISTER AST-159",
     "reviewFlags": [],
@@ -1592,7 +1592,7 @@
   {
     "id": "AST-160",
     "name": "Luxury Branding",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue up, payroll pressure up",
     "source": "CONTENT_REGISTER AST-160",
     "reviewFlags": [],
@@ -1602,7 +1602,7 @@
   {
     "id": "AST-161",
     "name": "Toolbox",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Upgrade cost",
     "source": "CONTENT_REGISTER AST-161",
     "reviewFlags": [],
@@ -1612,7 +1612,7 @@
   {
     "id": "AST-162",
     "name": "Wrenches",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mechanical output",
     "source": "CONTENT_REGISTER AST-162",
     "reviewFlags": [],
@@ -1622,7 +1622,7 @@
   {
     "id": "AST-163",
     "name": "Steel Shelving",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-163",
     "reviewFlags": [],
@@ -1632,7 +1632,7 @@
   {
     "id": "AST-164",
     "name": "Hydraulic Lift",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Heavy output",
     "source": "CONTENT_REGISTER AST-164",
     "reviewFlags": [],
@@ -1642,7 +1642,7 @@
   {
     "id": "AST-165",
     "name": "Pallet Jack",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER AST-165",
     "reviewFlags": [],
@@ -1652,7 +1652,7 @@
   {
     "id": "AST-166",
     "name": "Power Tools",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER AST-166",
     "reviewFlags": [],
@@ -1662,7 +1662,7 @@
   {
     "id": "AST-167",
     "name": "Workbench",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Upgrade efficiency",
     "source": "CONTENT_REGISTER AST-167",
     "reviewFlags": [],
@@ -1672,7 +1672,7 @@
   {
     "id": "AST-168",
     "name": "Welding Station",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Burn resistance",
     "source": "CONTENT_REGISTER AST-168",
     "reviewFlags": [],
@@ -1682,7 +1682,7 @@
   {
     "id": "AST-169",
     "name": "Safety Cones",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Control resistance",
     "source": "CONTENT_REGISTER AST-169",
     "reviewFlags": [],
@@ -1692,7 +1692,7 @@
   {
     "id": "AST-170",
     "name": "Air Compressor",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mechanical output",
     "source": "CONTENT_REGISTER AST-170",
     "reviewFlags": [],
@@ -1702,7 +1702,7 @@
   {
     "id": "AST-171",
     "name": "Assembly Line",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack speed",
     "source": "CONTENT_REGISTER AST-171",
     "reviewFlags": [],
@@ -1712,7 +1712,7 @@
   {
     "id": "AST-172",
     "name": "Spare Parts",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Transfer cost",
     "source": "CONTENT_REGISTER AST-172",
     "reviewFlags": [],
@@ -1722,7 +1722,7 @@
   {
     "id": "AST-173",
     "name": "Steel Plates",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense",
     "source": "CONTENT_REGISTER AST-173",
     "reviewFlags": [],
@@ -1732,7 +1732,7 @@
   {
     "id": "AST-174",
     "name": "Industrial Fan",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Movement",
     "source": "CONTENT_REGISTER AST-174",
     "reviewFlags": [],
@@ -1742,7 +1742,7 @@
   {
     "id": "AST-175",
     "name": "Conveyor Belt",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Attack interval",
     "source": "CONTENT_REGISTER AST-175",
     "reviewFlags": [],
@@ -1752,7 +1752,7 @@
   {
     "id": "AST-176",
     "name": "Forklift Rental",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Heavy output",
     "source": "CONTENT_REGISTER AST-176",
     "reviewFlags": [],
@@ -1762,7 +1762,7 @@
   {
     "id": "AST-177",
     "name": "Pressure Gauge",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_REGISTER AST-177",
     "reviewFlags": [],
@@ -1772,7 +1772,7 @@
   {
     "id": "AST-178",
     "name": "Machining Station",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER AST-178",
     "reviewFlags": [],
@@ -1782,7 +1782,7 @@
   {
     "id": "AST-179",
     "name": "Reinforced Workshop",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Defense up, speed down",
     "source": "CONTENT_REGISTER AST-179",
     "reviewFlags": [],
@@ -1792,7 +1792,7 @@
   {
     "id": "AST-180",
     "name": "Automation Rig",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Output up, maintenance cost up",
     "source": "CONTENT_REGISTER AST-180",
     "reviewFlags": [],
@@ -1802,7 +1802,7 @@
   {
     "id": "AST-181",
     "name": "Mystery Box",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mixed stats",
     "source": "CONTENT_REGISTER AST-181",
     "reviewFlags": [],
@@ -1812,7 +1812,7 @@
   {
     "id": "AST-182",
     "name": "Motivational Rock",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "HP",
     "source": "CONTENT_REGISTER AST-182",
     "reviewFlags": [],
@@ -1822,7 +1822,7 @@
   {
     "id": "AST-183",
     "name": "Office Aquarium",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery",
     "source": "CONTENT_REGISTER AST-183",
     "reviewFlags": [],
@@ -1832,7 +1832,7 @@
   {
     "id": "AST-184",
     "name": "Lucky Stapler",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Critical chance",
     "source": "CONTENT_REGISTER AST-184",
     "reviewFlags": [],
@@ -1842,7 +1842,7 @@
   {
     "id": "AST-185",
     "name": "Fake Award",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Power",
     "source": "CONTENT_REGISTER AST-185",
     "reviewFlags": [],
@@ -1852,7 +1852,7 @@
   {
     "id": "AST-186",
     "name": "Executive Hammock",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Recovery up, speed down",
     "source": "CONTENT_REGISTER AST-186",
     "reviewFlags": [],
@@ -1862,7 +1862,7 @@
   {
     "id": "AST-187",
     "name": "UFO Poster",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Alien output",
     "source": "CONTENT_REGISTER AST-187",
     "reviewFlags": [],
@@ -1872,7 +1872,7 @@
   {
     "id": "AST-188",
     "name": "Fortune Cookie Jar",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Crit damage",
     "source": "CONTENT_REGISTER AST-188",
     "reviewFlags": [],
@@ -1882,7 +1882,7 @@
   {
     "id": "AST-189",
     "name": "Haunted Printer",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Office output up, incident risk up",
     "source": "CONTENT_REGISTER AST-189",
     "reviewFlags": [],
@@ -1892,7 +1892,7 @@
   {
     "id": "AST-190",
     "name": "Corporate Crystal",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_REGISTER AST-190",
     "reviewFlags": [],
@@ -1902,7 +1902,7 @@
   {
     "id": "AST-191",
     "name": "Suspicious Antenna",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Shock effectiveness",
     "source": "CONTENT_REGISTER AST-191",
     "reviewFlags": [],
@@ -1912,7 +1912,7 @@
   {
     "id": "AST-192",
     "name": "Plastic Sword Collection",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Blade output",
     "source": "CONTENT_REGISTER AST-192",
     "reviewFlags": [],
@@ -1922,7 +1922,7 @@
   {
     "id": "AST-193",
     "name": "Rubber Duck Shrine",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Support",
     "source": "CONTENT_REGISTER AST-193",
     "reviewFlags": [],
@@ -1932,7 +1932,7 @@
   {
     "id": "AST-194",
     "name": "Desk Volcano",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Burn effect",
     "source": "CONTENT_REGISTER AST-194",
     "reviewFlags": [],
@@ -1942,7 +1942,7 @@
   {
     "id": "AST-195",
     "name": "Do-It-Yourself Robot",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Mechanical output",
     "source": "CONTENT_REGISTER AST-195",
     "reviewFlags": [],
@@ -1952,7 +1952,7 @@
   {
     "id": "AST-196",
     "name": "Very Expensive Plant",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Healing received",
     "source": "CONTENT_REGISTER AST-196",
     "reviewFlags": [],
@@ -1962,7 +1962,7 @@
   {
     "id": "AST-197",
     "name": "Time Management Cube",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Cooldown",
     "source": "CONTENT_REGISTER AST-197",
     "reviewFlags": [],
@@ -1972,7 +1972,7 @@
   {
     "id": "AST-198",
     "name": "Unlicensed-Looking Gadget",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Electronic output up, defense down",
     "source": "CONTENT_REGISTER AST-198",
     "reviewFlags": [],
@@ -1982,7 +1982,7 @@
   {
     "id": "AST-199",
     "name": "Questionable Potion Cabinet",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Status output up, healing down",
     "source": "CONTENT_REGISTER AST-199",
     "reviewFlags": [],
@@ -1992,7 +1992,7 @@
   {
     "id": "AST-200",
     "name": "Definitely Legal Machine",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Revenue up, incident risk up",
     "source": "CONTENT_REGISTER AST-200",
     "reviewFlags": [],

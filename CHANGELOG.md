@@ -22,3 +22,8 @@ Rows are appended in the same column order. Versions are internal engineering bu
 | 0.3.0 | 2026-12-11 | M2 | Employee lifecycle: generation, late recruits, XP/levels/offers, promotions, mastery, discipline/firing, dismissal, healthcare recovery, trait acquisition | EMP-001–007, COR-003, TECH-005 | company/employees.test.ts |
 | 0.3.0 | 2026-12-11 | M2 | Gear lifecycle: ownership invariants, equip/transfer/displace, upgrades, resale caps, duplicate compensation, free return on removal | ITM-001/002, TECH-007 | company/gear.test.ts |
 | 0.3.0 | 2026-12-11 | M2 | Generated-company presets in Combat Lab and bench | BALANCE §Simulation 1 | bench |
+| 0.4.0 | 2026-12-12 | M3 | Economy config: six management starts, capacity growth, ten-act rewards, shop/reroll/asset/policy prices, loans, treatment scaling, MP costs | ECO-001/002/003, MGT-001 | economy/finance.test.ts |
+| 0.4.0 | 2026-12-12 | M3 | Authored corporate content: 200 assets, 50 policies (+conflicts, 3 primary plans), 48 skills, 6 starting passives | COR-001/002, MGT-002 | content/authored.test.ts |
+| 0.4.0 | 2026-12-12 | M3 | Finance: floor commit accrual, revenue with diminishing returns, payday, treatment, emergency aid/liquidation/bankruptcy, loans with immediate default, passive income, forecast, MP ledger | ECO-001/002, COR-003, TECH-003/006 | economy/finance.test.ts |
+| 0.4.0 | 2026-12-12 | M3 | Shops (6 persisted offers, escalating rerolls, no-stock fallback), policy vendor, recruitment agency, asset/policy rewards, primary plan replacement, skills purchase | ECO-003, COR-001/002, MGT-002 | economy/finance.test.ts |
+| 0.4.0 | 2026-12-12 | M3 | Economy cash-flow simulation (6 starts × 4 policies × 50 floors) and tuning D-052/D-053 | BALANCE §Simulation 2 | tools/sim/economy.ts |

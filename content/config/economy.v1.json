@@ -1,0 +1,201 @@
+{
+  "version": "economy-1.0.0",
+  "status": "TUNABLE first-pass values (M3), target D-049 'tight'. Fills BALANCE_CONFIG.unfilled: starting_payroll_capacity_by_management, ten_act_payroll_capacity_growth, ten_act_standard_elite_boss_cash_rewards, shop_rarity_price_and_reroll_curves, healthcare_fees, rare_loan_terms_and_eligibility, passive_economic_diminishing_returns. Money in major units ($) unless noted.",
+  "starts": {
+    "SPEC-ENTREPRENEUR": {
+      "employees": 4,
+      "workforceCap": 5,
+      "funds": 200,
+      "healthPlan": "HPLAN-STARTUP-HEALTH-PLAN",
+      "payrollCapacity": 260
+    },
+    "SPEC-PEOPLE-PERSON": {
+      "employees": 3,
+      "workforceCap": 4,
+      "funds": 250,
+      "healthPlan": "HPLAN-COMPREHENSIVE-HEALTHCARE",
+      "payrollCapacity": 200
+    },
+    "SPEC-CAPITALIST": {
+      "employees": 2,
+      "workforceCap": 4,
+      "funds": 400,
+      "healthPlan": "HPLAN-BUDGET-HEALTHCARE",
+      "payrollCapacity": 180
+    },
+    "SPEC-MICROMANAGER": {
+      "employees": 2,
+      "workforceCap": 3,
+      "funds": 250,
+      "healthPlan": "HPLAN-PREVENTATIVE-HEALTHCARE",
+      "payrollCapacity": 150
+    },
+    "SPEC-NEPOTIST": {
+      "employees": 3,
+      "workforceCap": 4,
+      "funds": 200,
+      "healthPlan": "HPLAN-FAMILY-COVERAGE",
+      "payrollCapacity": 200
+    },
+    "SPEC-INNOVATOR": {
+      "employees": 3,
+      "workforceCap": 4,
+      "funds": 200,
+      "healthPlan": "HPLAN-EXPERIMENTAL-HEALTHCARE",
+      "payrollCapacity": 200
+    }
+  },
+  "startingTeamOptions": 3,
+  "starterWeaponRarity": "common",
+  "payrollCapacityGrowthByAct": [
+    10000,
+    10000,
+    12500,
+    15000,
+    18000,
+    21000,
+    24000,
+    28000,
+    32000,
+    36000,
+    40000
+  ],
+  "workforceCapBonusAtActCompletion": {
+    "2": 1,
+    "4": 1,
+    "6": 1,
+    "8": 1
+  },
+  "surchargeBands": [
+    {
+      "upperBp": 10000,
+      "rateBp": 0
+    },
+    {
+      "upperBp": 12000,
+      "rateBp": 1000
+    },
+    {
+      "upperBp": 15000,
+      "rateBp": 2500
+    },
+    {
+      "upperBp": null,
+      "rateBp": 5000
+    }
+  ],
+  "rewards": {
+    "standardByAct": [
+      0,
+      60,
+      70,
+      85,
+      100,
+      115,
+      135,
+      155,
+      180,
+      205,
+      230
+    ],
+    "eliteMultBp": 18000,
+    "bossMultBp": 24000,
+    "endlessGrowthPerActBp": 1200
+  },
+  "revenueDiminishing": {
+    "note": "effective = R*10000/(10000+R) for summed revenue bonus R (bp)"
+  },
+  "cashCombatCapBp": 3000,
+  "passiveIncome": {
+    "perFloorCapPerAct": 10,
+    "note": "effective rate = R*10000/(10000+R), applied to cash at floor completion, capped"
+  },
+  "actPriceStepBp": 700,
+  "shop": {
+    "offers": 6,
+    "sections": {
+      "gear": 4,
+      "assets": 2
+    },
+    "vendorMarkupBp": 12000,
+    "roundTo": 5,
+    "rerollBase": 10,
+    "rerollStep": 8,
+    "rarityWeightsAct1": {
+      "common": 70,
+      "uncommon": 25,
+      "rare": 5,
+      "legendary": 0
+    },
+    "rarityWeightsAct10": {
+      "common": 20,
+      "uncommon": 35,
+      "rare": 30,
+      "legendary": 15
+    },
+    "assetPrice": {
+      "common": 50,
+      "uncommon": 95,
+      "rare": 170,
+      "legendary": 320
+    },
+    "policyPrice": 180
+  },
+  "recruitment": {
+    "candidates": 3,
+    "uniqueChanceBp": 600,
+    "nepotistUniqueMultBp": 20000
+  },
+  "loan": {
+    "principal": 200,
+    "repaymentBp": 13500,
+    "dueFloors": 5,
+    "maxActive": 1
+  },
+  "treatmentActStepBp": 1000,
+  "mp": {
+    "perFloor": 1,
+    "perMandatoryBoss": 2,
+    "tierCost": {
+      "foundation": 2,
+      "specialization": 4,
+      "advanced": 6,
+      "mastery": 10
+    }
+  },
+  "primaryPolicyPlans": {
+    "POL-001": {
+      "routineBp": [
+        2000,
+        2000
+      ],
+      "koBp": 4000,
+      "feeMajor": {
+        "routine": 0,
+        "perKo": 4
+      }
+    },
+    "POL-002": {
+      "routineBp": [
+        4000,
+        4000
+      ],
+      "koBp": 6000,
+      "feeMajor": {
+        "routine": 6,
+        "perKo": 10
+      }
+    },
+    "POL-005": {
+      "routineBp": [
+        3000,
+        3000
+      ],
+      "koBp": 5000,
+      "feeMajor": {
+        "routine": 3,
+        "perKo": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+KO chance per employee per fight: 10%
+start                  policy        bankrupt% staffLost% fired/run  cash@A1  cash@A5  cash@A10  staff  maxUtil%
+CAPITALIST             conservative         0         40       1.3      607     2035      6362      1        60
+CAPITALIST             expansion            0          0       1.7      301      455       974      4        78
+CAPITALIST             upgrade              0         40       1.3      299      446       936      1        60
+CAPITALIST             overspend            0          0       2.0      169      230       553      5        85
+ENTREPRENEUR           conservative         0         23       2.5      304      907      3913      2        74
+ENTREPRENEUR           expansion            0          3       2.6      266      415       881      5        74
+ENTREPRENEUR           upgrade              0         23       2.5      265      396       832      2        74
+ENTREPRENEUR           overspend            0          0       2.8       44      167       465      5        74
+INNOVATOR              conservative         0         40       2.1      351     1188      4574      1        81
+INNOVATOR              expansion            0          0       1.9      266      433       956      4        81
+INNOVATOR              upgrade              0         40       2.1      264      395       811      1        81
+INNOVATOR              overspend            0          7       2.2       93      150       502      4        82
+MICROMANAGER           conservative         0         40       1.3      391     1438      4983      1        73
+MICROMANAGER           expansion            0          7       1.5      247      399       898      4        83
+MICROMANAGER           upgrade              0         40       1.3      246      378       779      1        73
+MICROMANAGER           overspend            0          7       1.6      125      188       447      3        78
+NEPOTIST               conservative         0         40       2.1      331     1116      4478      1        82
+NEPOTIST               expansion            0          3       2.0      264      438       888      4        84
+NEPOTIST               upgrade              0         40       2.1      251      392       806      1        82
+NEPOTIST               overspend            0          0       2.1       75      153       444      4        82
+PEOPLE-PERSON          conservative         0         40       2.1      336      875      3919      1        81
+PEOPLE-PERSON          expansion            0          3       2.1      236      420       813      3        82
+PEOPLE-PERSON          upgrade              0         40       2.1      224      361       773      1        81
+PEOPLE-PERSON          overspend            0          7       2.1       57      175       506      4        82

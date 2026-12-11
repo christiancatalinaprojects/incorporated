@@ -7,7 +7,8 @@ import { post } from '../economy/ledger';
 import type { BattleResult, Department } from '../combat/types';
 import { UNIQUES } from './content';
 import { generateProcedural, generateUnique, hireCost, type Employee } from './employee';
-import { clone, type Company } from './company';
+import { clone, workforceCapOf, type Company } from './company';
+import { companyMeta } from './corporate';
 import { applyBattleDiscipline, applyRecovery, recordCareer } from './discipline';
 import { applyXp, computeXp, type EncounterKind } from './progression';
 
@@ -34,7 +35,7 @@ export type HireResult = { ok: true; company: Company; cost: number } | { ok: fa
 
 /** Hire at confirmation: capacity and funds validated; rejected hires cost nothing and change nothing. */
 export function hire(c: Company, candidate: Employee, opts: { free?: boolean } = {}): HireResult {
-  if (c.employees.length >= c.workforceCap) return { ok: false, company: c, reason: 'workforce_cap' };
+  if (c.employees.length >= workforceCapOf(c)) return { ok: false, company: c, reason: 'workforce_cap' };
   if (candidate.uniqueId && c.uniquesConsumed.includes(candidate.uniqueId)) return { ok: false, company: c, reason: 'unique_already_recruited' };
   if (c.employees.some((e) => e.id === candidate.id)) return { ok: false, company: c, reason: 'duplicate_id' };
   const cost = opts.free ? 0 : hireCost(candidate);
@@ -67,7 +68,7 @@ export interface PostBattle {
  * career stats → discipline (strikes, firing, free gear return) → healthcare for the
  * still-employed → XP and level-up offers. Defeat never reaches this pipeline.
  */
-export function afterVictory(c: Company, result: BattleResult, kind: EncounterKind, companyXpBp = 0): PostBattle {
+export function afterVictory(c: Company, result: BattleResult, kind: EncounterKind, companyXpBp = companyMeta(c, 'xpBp')): PostBattle {
   if (result.outcome !== 'victory') throw new Error('afterVictory called for a lost battle');
   let next = recordCareer(c, result);
   const d = applyBattleDiscipline(next, result);

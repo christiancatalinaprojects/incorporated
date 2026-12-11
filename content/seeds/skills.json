@@ -2,7 +2,7 @@
   {
     "id": "SKL-ENTREPRENEUR-1",
     "name": "Growth Mindset",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "capacity",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -14,7 +14,7 @@
   {
     "id": "SKL-ENTREPRENEUR-2",
     "name": "Expansion Plan",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "payroll cap",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -28,7 +28,7 @@
   {
     "id": "SKL-ENTREPRENEUR-3",
     "name": "Economies of Scale",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "hiring cost",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -42,7 +42,7 @@
   {
     "id": "SKL-ENTREPRENEUR-4",
     "name": "New Department",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "capacity",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -56,7 +56,7 @@
   {
     "id": "SKL-ENTREPRENEUR-5",
     "name": "Rapid Expansion",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "extra candidate",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -70,7 +70,7 @@
   {
     "id": "SKL-ENTREPRENEUR-6",
     "name": "Regional Office",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "payroll cap",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -84,7 +84,7 @@
   {
     "id": "SKL-ENTREPRENEUR-7",
     "name": "Corporate Infrastructure",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "capacity",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -98,7 +98,7 @@
   {
     "id": "SKL-ENTREPRENEUR-8",
     "name": "Business Empire",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "capped large-team output",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -115,7 +115,7 @@
   {
     "id": "SKL-PEOPLE-PERSON-1",
     "name": "Employee First",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "XP",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -127,7 +127,7 @@
   {
     "id": "SKL-PEOPLE-PERSON-2",
     "name": "Positive Reinforcement",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "recovery",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -141,7 +141,7 @@
   {
     "id": "SKL-PEOPLE-PERSON-3",
     "name": "Talent Development",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "upgrade quality",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -155,7 +155,7 @@
   {
     "id": "SKL-PEOPLE-PERSON-4",
     "name": "Conflict Management",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "incident risk",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -169,7 +169,7 @@
   {
     "id": "SKL-PEOPLE-PERSON-5",
     "name": "Career Coaching",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "trait events",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -183,7 +183,7 @@
   {
     "id": "SKL-PEOPLE-PERSON-6",
     "name": "Employee Advocacy",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "incident discipline mitigation",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -197,7 +197,7 @@
   {
     "id": "SKL-PEOPLE-PERSON-7",
     "name": "Retention Strategy",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "resignation reduction",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -211,7 +211,7 @@
   {
     "id": "SKL-PEOPLE-PERSON-8",
     "name": "Great Place to Work",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "veteran output",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -228,7 +228,7 @@
   {
     "id": "SKL-CAPITALIST-1",
     "name": "Profit Motive",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "revenue",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -240,7 +240,7 @@
   {
     "id": "SKL-CAPITALIST-2",
     "name": "Expense Control",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "shop price",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -254,7 +254,7 @@
   {
     "id": "SKL-CAPITALIST-3",
     "name": "Financial Planning",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "payroll cap",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -268,7 +268,7 @@
   {
     "id": "SKL-CAPITALIST-4",
     "name": "Negotiated Rates",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "transfer cost",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -282,7 +282,7 @@
   {
     "id": "SKL-CAPITALIST-5",
     "name": "Investment Portfolio",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bounded cash returns",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -296,7 +296,7 @@
   {
     "id": "SKL-CAPITALIST-6",
     "name": "Tax Optimization",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "net revenue",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -310,7 +310,7 @@
   {
     "id": "SKL-CAPITALIST-7",
     "name": "Purchasing Power",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "reroll/upgrade cost",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -324,7 +324,7 @@
   {
     "id": "SKL-CAPITALIST-8",
     "name": "Market Monopoly",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "bounded asset-linked economy",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -341,7 +341,7 @@
   {
     "id": "SKL-MICROMANAGER-1",
     "name": "Attention to Detail",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "weapon output",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -353,7 +353,7 @@
   {
     "id": "SKL-MICROMANAGER-2",
     "name": "Hands-On Management",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "ability output",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -367,7 +367,7 @@
   {
     "id": "SKL-MICROMANAGER-3",
     "name": "Lean Operations",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "small teams",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -381,7 +381,7 @@
   {
     "id": "SKL-MICROMANAGER-4",
     "name": "Quality Control",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "crit",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -395,7 +395,7 @@
   {
     "id": "SKL-MICROMANAGER-5",
     "name": "Performance Standards",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "strongest employee",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -409,7 +409,7 @@
   {
     "id": "SKL-MICROMANAGER-6",
     "name": "Direct Oversight",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "cooldowns",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -423,7 +423,7 @@
   {
     "id": "SKL-MICROMANAGER-7",
     "name": "Precision Management",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "equipment bonus",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -437,7 +437,7 @@
   {
     "id": "SKL-MICROMANAGER-8",
     "name": "Skeleton Crew",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "small-team output",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -454,7 +454,7 @@
   {
     "id": "SKL-NEPOTIST-1",
     "name": "Personal Connections",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "recruit rarity",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -466,7 +466,7 @@
   {
     "id": "SKL-NEPOTIST-2",
     "name": "Friends and Family",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "hire costs",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -480,7 +480,7 @@
   {
     "id": "SKL-NEPOTIST-3",
     "name": "Insider Network",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "unique chance",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -494,7 +494,7 @@
   {
     "id": "SKL-NEPOTIST-4",
     "name": "Professional Favors",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "recruitment events",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -508,7 +508,7 @@
   {
     "id": "SKL-NEPOTIST-5",
     "name": "Preferred Candidates",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "more offers",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -522,7 +522,7 @@
   {
     "id": "SKL-NEPOTIST-6",
     "name": "Executive Connections",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "developed recruits",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -536,7 +536,7 @@
   {
     "id": "SKL-NEPOTIST-7",
     "name": "Family Benefits",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "eligible unique salaries",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -550,7 +550,7 @@
   {
     "id": "SKL-NEPOTIST-8",
     "name": "It's Who You Know",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "unique opportunities",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -567,7 +567,7 @@
   {
     "id": "SKL-INNOVATOR-1",
     "name": "Innovation Mindset",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "equipment output",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -579,7 +579,7 @@
   {
     "id": "SKL-INNOVATOR-2",
     "name": "Research and Development",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "upgrade cost",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -593,7 +593,7 @@
   {
     "id": "SKL-INNOVATOR-3",
     "name": "Modern Infrastructure",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Intelligence",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -607,7 +607,7 @@
   {
     "id": "SKL-INNOVATOR-4",
     "name": "Prototype Testing",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "rare gear discovery",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -621,7 +621,7 @@
   {
     "id": "SKL-INNOVATOR-5",
     "name": "Advanced Engineering",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "upgraded gear",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -635,7 +635,7 @@
   {
     "id": "SKL-INNOVATOR-6",
     "name": "Experimental Technology",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Electronic/Mechanical/Alien",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -649,7 +649,7 @@
   {
     "id": "SKL-INNOVATOR-7",
     "name": "Efficient Procurement",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "high-rarity shop availability",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],
@@ -663,7 +663,7 @@
   {
     "id": "SKL-INNOVATOR-8",
     "name": "Technological Revolution",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "upgraded weapon/outfit bonus",
     "source": "CONTENT_BIBLE §9",
     "reviewFlags": [],

@@ -68,3 +68,20 @@ Layouts target 16:9 down to phone landscape (~640×360 CSS px). Portrait orienta
 - A run resumes against the content snapshot it started with; content updates never silently change an in-progress run.
 - Migrations are pure functions `vN → vN+1`, tested on fixture saves; the original save is backed up first and kept if migration fails.
 - Export/import uses the same Zod schemas: size/type checks, unknown IDs rejected with a readable error, never overwrites a slot without confirmation. Award/run IDs are idempotent so a re-import cannot duplicate reputation.
+
+## Meta keys (company and employee numbers read outside combat)
+
+| Key | Read by | Meaning |
+|---|---|---|
+| xpBp, koXpShareBonusBp, roleBonusMaxBp, upgradeQualityBp | progression | XP gain, KO share, role bonus ceiling, level-offer rarity |
+| salaryBp (employee), salaryCostBp, uniqueSalaryBp, promotionSalaryBp | employee / finance | personal salary, company payroll modifiers |
+| payrollCapacityBp, surchargeReductionBp, workforceCap | finance / company | soft cap, surcharge, hard cap (max 8) |
+| revenueBp, assetRevenueBp, passiveIncomeBp | finance | battle revenue (diminishing), passive income (diminishing, capped) |
+| shopPriceBp, rerollCostBp, extraShopOffers, highRarityShopBp, tradeInBp, transferFeeBp, upgradeCostBp, gearCostBp | shop / gear | prices and fees (all clamped; never negative) |
+| hireCostBp, extraCandidates, diverseCandidates, developedCandidateLevels, uniqueChanceBp | shop (agency) | recruitment |
+| treatmentCostBp, koTreatmentCostBp, recoveryBp, koRecoveryBonusBp, treatmentAidMajorPerAct | discipline / finance | healthcare |
+| emergencyReserveBp, overdraftMajorPerAct, overdraftRepayBp, bailoutOnce, loanCostBp | finance | emergency aid and loans |
+| disciplinePreventBp, strikeWaiveChanceBp, strikePreventPerAct (policy charges), strikeReducePerAct | discipline / payday | strike prevention and reduction |
+| sharedKoPrevention, sharedReviveBp, reviveOnceBp | battle setup | rare explicit prevention/revival |
+| severanceBp, firstActSeveranceFree | discipline | dismissal cost |
+| incidentRiskBp, misconductRiskBp, accidentRiskBp, financialIncidentRiskBp, conflictSeverityBp, resignRiskBp, recruitmentEvents, postVictoryRecruit, event:* | M4 incidents/events | recorded now, consumed in M4 |

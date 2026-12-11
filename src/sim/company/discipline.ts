@@ -13,6 +13,7 @@ import { PROGRESSION, TRAITS } from './content';
 import { meta, salaryOf, compatibleWith, isSignature, type Employee } from './employee';
 import { returnAllGear } from './gear';
 import { clone, findEmployee, type Company } from './company';
+import { companyMeta, ECONOMY } from './corporate';
 
 const STRIKE_LABEL = ['Good Standing', 'Written Warning', 'Called to Office', 'PIP', 'Fired'];
 export const strikeLabel = (n: number) => STRIKE_LABEL[clamp(n, 0, 4)]!;
@@ -33,12 +34,32 @@ export function applyBattleDiscipline(c: Company, result: BattleResult): Discipl
     if (u.side !== 'player' || !u.knockedOut) continue;
     const e = findEmployee(next, u.id);
     if (!e) continue;
+    // Prevention order (stable, POL-02): personal chance (Professional) → policy chance
+    // (Progressive Discipline) → limited policy charges (Second Chances, Legal Immunity).
+    // Charges are consumed only when nothing earlier already prevented the strike.
     const preventBp = clamp(meta(e, 'disciplinePreventBp'), 0, 9000);
     const r = withStream(next.rng, 'events', (rng) => rng.chanceBp(preventBp));
     next.rng = r.bank;
-    if (r.value) {
+    let waivedBy: string | null = r.value ? 'Professional' : null;
+    if (!waivedBy) {
+      const policyBp = clamp(companyMeta(next, 'strikeWaiveChanceBp'), 0, 9000);
+      const r2 = withStream(next.rng, 'events', (rng) => rng.chanceBp(policyBp));
+      next.rng = r2.bank;
+      if (r2.value) waivedBy = 'Progressive Discipline';
+    }
+    if (!waivedBy) {
+      for (const pol of ['POL-008', 'POL-047']) {
+        if (!next.policies.includes(pol)) continue;
+        const key = `${pol}:${next.act}`;
+        if ((next.policyUses[key] ?? 0) >= 1) continue;
+        next.policyUses = { ...next.policyUses, [key]: (next.policyUses[key] ?? 0) + 1 };
+        waivedBy = pol === 'POL-008' ? 'Second Chances' : 'Legal Immunity';
+        break;
+      }
+    }
+    if (waivedBy) {
       strikes.push({ employeeId: e.id, strikes: e.strikes, prevented: true });
-      e.history.push({ floor: next.floor, kind: 'discipline', text: 'Knocked out — strike waived (Professional)' });
+      e.history.push({ floor: next.floor, kind: 'discipline', text: `Knocked out — strike waived (${waivedBy})` });
       continue;
     }
     e.strikes++;
@@ -69,7 +90,8 @@ export function removeEmployee(c: Company, employeeId: string, why: 'fired' | 'd
 }
 
 export function severanceFor(c: Company, e: Employee): number {
-  const companyMod = c.employees.reduce((s, x) => s + meta(x, 'severanceBp'), 0); // e.g. Patricia (SIG-017)
+  if (companyMeta(c, 'firstActSeveranceFree') > 0 && Math.ceil(e.hireFloor / 5) === c.act) return 0; // Temp-to-Hire
+  const companyMod = companyMeta(c, 'severanceBp'); // employees (Patricia) + policies (Golden Parachute)
   return applyBp(applyBp(salaryOf(e), PROGRESSION.severanceBp), clamp(BP + companyMod, 0, BP));
 }
 
@@ -100,23 +122,25 @@ type PlanCfg = { routineBp: number[]; koBp: number; feeMajor: { routine: number;
  */
 export function applyRecovery(c: Company, result: BattleResult): RecoveryOutcome {
   if (result.outcome !== 'victory') return { company: c, healed: [], treatmentCost: 0 };
-  const plan = (PROGRESSION.recovery.plans as Record<string, PlanCfg>)[c.healthPlan];
+  const plan = (PROGRESSION.recovery.plans as Record<string, PlanCfg>)[c.healthPlan] ?? (ECONOMY.primaryPolicyPlans as Record<string, PlanCfg>)[c.healthPlan];
   if (!plan) throw new Error(`unknown health plan ${c.healthPlan}`);
   let next = clone(c);
   const healed: RecoveryOutcome['healed'] = [];
   let cost = 0;
-  const treatmentMod = clamp(BP + next.employees.reduce((s, x) => s + meta(x, 'treatmentCostBp'), 0), 2000, 20000);
+  const koBonus = companyMeta(next, 'koRecoveryBonusBp'); // Paid Sick Leave
+  const koFeeMod = clamp(BP + companyMeta(next, 'koTreatmentCostBp'), 0, BP); // Workers' Compensation
+  const companyRecovery = companyMeta(next, 'recoveryBp');
   for (const u of result.units) {
     if (u.side !== 'player') continue;
     const e = findEmployee(next, u.id);
     if (!e) continue;
     const fromBp = u.maxHp ? Math.max(0, Math.floor((u.endHp * BP) / u.maxHp)) : 0;
-    const bonus = BP + meta(e, 'recoveryBp');
+    const bonus = BP + meta(e, 'recoveryBp') + companyRecovery;
     const ko = u.knockedOut && !u.revived ? true : u.endHp <= 0;
     let toBp: number;
     if (ko) {
-      toBp = Math.max(PROGRESSION.recovery.minKoRecoveryBp, applyBp(plan.koBp, bonus));
-      cost += plan.feeMajor.perKo * 100;
+      toBp = Math.max(PROGRESSION.recovery.minKoRecoveryBp, applyBp(plan.koBp, bonus) + koBonus);
+      cost += applyBp(plan.feeMajor.perKo * 100, koFeeMod);
     } else {
       let routine = plan.routineBp[0]!;
       if (plan.routineBp[1]! > plan.routineBp[0]!) {
@@ -130,7 +154,8 @@ export function applyRecovery(c: Company, result: BattleResult): RecoveryOutcome
     e.hpBp = clamp(toBp, 1, BP);
     healed.push({ employeeId: e.id, fromBp, toBp: e.hpBp, ko });
   }
-  return { company: next, healed, treatmentCost: applyBp(cost, treatmentMod) };
+  // Act scaling and company treatment modifiers are applied once, by finance.treatmentLiability.
+  return { company: next, healed, treatmentCost: cost };
 }
 
 /** Record battle stats into careers (history survives dismissal). */

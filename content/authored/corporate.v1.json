@@ -1,0 +1,3722 @@
+{
+ "version": "corporate-1.0.0",
+ "status": "Authored M3: 200 assets (company-wide numeric modifiers), 50 policies (rule hooks), 48 management skills, 6 starting passives. TUNABLE.",
+ "assets": {
+  "AST-001": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-002": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 150
+    }
+   ],
+   "tags": {}
+  },
+  "AST-003": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 400
+    }
+   ],
+   "tags": {}
+  },
+  "AST-004": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "xpBp",
+     "value": 500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-005": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-006": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "OFFICE"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-007": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "OFFICE"
+      ]
+     },
+     "stat": "attackSpeedBp",
+     "value": 400
+    }
+   ],
+   "tags": {}
+  },
+  "AST-008": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "rerollCostBp",
+     "value": -800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-009": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-010": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-011": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": 1200
+    }
+   ],
+   "tags": {}
+  },
+  "AST-012": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 1050
+    }
+   ],
+   "tags": {}
+  },
+  "AST-013": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-014": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 375
+    }
+   ],
+   "tags": {}
+  },
+  "AST-015": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 660
+    }
+   ],
+   "tags": {}
+  },
+  "AST-016": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": -660
+    }
+   ],
+   "tags": {}
+  },
+  "AST-017": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 880
+    }
+   ],
+   "tags": {}
+  },
+  "AST-018": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "OFFICE"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1320
+    }
+   ],
+   "tags": {}
+  },
+  "AST-019": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "hireCostBp",
+     "value": -1920
+    }
+   ],
+   "tags": {}
+  },
+  "AST-020": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 12
+    },
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": 960
+    }
+   ],
+   "tags": {}
+  },
+  "AST-021": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "hireCostBp",
+     "value": -600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-022": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-023": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 250
+    }
+   ],
+   "tags": {}
+  },
+  "AST-024": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-025": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-026": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-027": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-028": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "transferFeeBp",
+     "value": -1000
+    }
+   ],
+   "tags": {}
+  },
+  "AST-029": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 6
+    }
+   ],
+   "tags": {}
+  },
+  "AST-030": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-031": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "xpBp",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-032": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-033": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 375
+    }
+   ],
+   "tags": {}
+  },
+  "AST-034": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 11
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": -3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-035": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "healReceivedBp",
+     "op": "flat",
+     "value": 1980
+    },
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": -4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-036": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 1760
+    }
+   ],
+   "tags": {}
+  },
+  "AST-037": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-038": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 660
+    }
+   ],
+   "tags": {}
+  },
+  "AST-039": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 2240
+    }
+   ],
+   "tags": {}
+  },
+  "AST-040": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 1440
+    },
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": 960
+    }
+   ],
+   "tags": {}
+  },
+  "AST-041": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-042": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 250
+    }
+   ],
+   "tags": {}
+  },
+  "AST-043": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELECTRONIC"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-044": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 400
+    }
+   ],
+   "tags": {}
+  },
+  "AST-045": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-046": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 700
+    }
+   ],
+   "tags": {}
+  },
+  "AST-047": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-048": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 150
+    }
+   ],
+   "tags": {}
+  },
+  "AST-049": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-050": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-051": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 5
+    },
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": -188
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -6
+    }
+   ],
+   "tags": {}
+  },
+  "AST-052": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELECTRONIC"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 900
+    }
+   ],
+   "tags": {}
+  },
+  "AST-053": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "upgradeCostBp",
+     "value": -1200
+    }
+   ],
+   "tags": {}
+  },
+  "AST-054": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 6
+    }
+   ],
+   "tags": {}
+  },
+  "AST-055": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1100
+    }
+   ],
+   "tags": {}
+  },
+  "AST-056": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 550
+    }
+   ],
+   "tags": {}
+  },
+  "AST-057": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 1100
+    }
+   ],
+   "tags": {}
+  },
+  "AST-058": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ALIEN"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1320
+    }
+   ],
+   "tags": {}
+  },
+  "AST-059": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 2880
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": -800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-060": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": -1728
+    },
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": -1280
+    }
+   ],
+   "tags": {}
+  },
+  "AST-061": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 250
+    }
+   ],
+   "tags": {
+    "coffee": 1
+   }
+  },
+  "AST-062": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-063": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 250
+    }
+   ],
+   "tags": {}
+  },
+  "AST-064": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "healReceivedBp",
+     "op": "flat",
+     "value": 500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-065": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 450
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-066": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 226
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 7
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": -2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-067": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-068": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-069": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 375
+    }
+   ],
+   "tags": {}
+  },
+  "AST-070": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": -450
+    }
+   ],
+   "tags": {}
+  },
+  "AST-071": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-072": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 225
+    }
+   ],
+   "tags": {}
+  },
+  "AST-073": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 375
+    }
+   ],
+   "tags": {
+    "coffee": 1
+   }
+  },
+  "AST-074": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-075": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 1760
+    }
+   ],
+   "tags": {}
+  },
+  "AST-076": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 880
+    }
+   ],
+   "tags": {}
+  },
+  "AST-077": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "xpBp",
+     "value": 1100
+    }
+   ],
+   "tags": {}
+  },
+  "AST-078": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 9
+    }
+   ],
+   "tags": {}
+  },
+  "AST-079": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 721
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 24
+    },
+    {
+     "kind": "stat",
+     "stat": "damageTakenBp",
+     "op": "flat",
+     "value": 640
+    }
+   ],
+   "tags": {
+    "coffee": 1
+   }
+  },
+  "AST-080": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": 2880
+    },
+    {
+     "kind": "meta",
+     "key": "treatmentCostBp",
+     "value": 3200
+    }
+   ],
+   "tags": {}
+  },
+  "AST-081": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-082": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": -300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-083": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "payrollCapacityBp",
+     "value": 400
+    }
+   ],
+   "tags": {}
+  },
+  "AST-084": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "passiveIncomeBp",
+     "value": 150
+    }
+   ],
+   "tags": {}
+  },
+  "AST-085": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-086": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": -300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-087": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "transferFeeBp",
+     "value": -1000
+    }
+   ],
+   "tags": {}
+  },
+  "AST-088": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "passiveIncomeBp",
+     "value": 100
+    }
+   ],
+   "tags": {}
+  },
+  "AST-089": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "loanCostBp",
+     "value": -2250
+    }
+   ],
+   "tags": {}
+  },
+  "AST-090": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "treatmentCostBp",
+     "value": -1500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-091": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 450
+    }
+   ],
+   "tags": {}
+  },
+  "AST-092": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "passiveIncomeBp",
+     "value": 225
+    }
+   ],
+   "tags": {}
+  },
+  "AST-093": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "payrollCapacityBp",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-094": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "rerollCostBp",
+     "value": -1200
+    }
+   ],
+   "tags": {}
+  },
+  "AST-095": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "upgradeCostBp",
+     "value": -1760
+    }
+   ],
+   "tags": {}
+  },
+  "AST-096": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "cashAtLeast",
+      "major": 300
+     },
+     "stat": "damageBp",
+     "value": 880
+    }
+   ],
+   "tags": {}
+  },
+  "AST-097": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "surchargeReductionBp",
+     "value": 2200
+    }
+   ],
+   "tags": {}
+  },
+  "AST-098": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 1188
+    },
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": 660
+    }
+   ],
+   "tags": {}
+  },
+  "AST-099": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "passiveIncomeBp",
+     "value": 864
+    },
+    {
+     "kind": "meta",
+     "key": "incidentRiskBp",
+     "value": 3200
+    }
+   ],
+   "tags": {}
+  },
+  "AST-100": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 960
+    }
+   ],
+   "tags": {}
+  },
+  "AST-101": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-102": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-103": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "xpBp",
+     "value": 500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-104": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-105": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 250
+    }
+   ],
+   "tags": {}
+  },
+  "AST-106": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 150
+    }
+   ],
+   "tags": {}
+  },
+  "AST-107": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-108": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "incidentRiskBp",
+     "value": -1000
+    }
+   ],
+   "tags": {}
+  },
+  "AST-109": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "xpBp",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-110": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "healReceivedBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-111": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-112": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-113": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 900
+    }
+   ],
+   "tags": {}
+  },
+  "AST-114": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-115": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-116": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": -660
+    }
+   ],
+   "tags": {}
+  },
+  "AST-117": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "upgradeQualityBp",
+     "value": 3300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-118": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 550
+    }
+   ],
+   "tags": {}
+  },
+  "AST-119": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 1440
+    },
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": 960
+    }
+   ],
+   "tags": {}
+  },
+  "AST-120": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 4608
+    },
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": 960
+    }
+   ],
+   "tags": {}
+  },
+  "AST-121": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "incidentRiskBp",
+     "value": -1000
+    }
+   ],
+   "tags": {}
+  },
+  "AST-122": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-123": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 700
+    }
+   ],
+   "tags": {}
+  },
+  "AST-124": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-125": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "knockbackResistBp",
+     "op": "flat",
+     "value": 800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-126": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "knockbackResistBp",
+     "op": "flat",
+     "value": 800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-127": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "healReceivedBp",
+     "op": "flat",
+     "value": 500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-128": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-129": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 6
+    }
+   ],
+   "tags": {}
+  },
+  "AST-130": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "damageTakenBp",
+     "op": "flat",
+     "value": -300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-131": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-132": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-133": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 375
+    }
+   ],
+   "tags": {}
+  },
+  "AST-134": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-135": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-136": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 1320
+    }
+   ],
+   "tags": {}
+  },
+  "AST-137": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "transferFeeBp",
+     "value": -2200
+    }
+   ],
+   "tags": {}
+  },
+  "AST-138": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-139": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 12
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -13
+    }
+   ],
+   "tags": {}
+  },
+  "AST-140": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 1440
+    },
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": 960
+    }
+   ],
+   "tags": {}
+  },
+  "AST-141": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-142": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 150
+    }
+   ],
+   "tags": {}
+  },
+  "AST-143": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-144": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": -300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-145": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-146": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-147": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "OFFICE"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-148": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 540
+    },
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": 300
+    }
+   ],
+   "tags": {}
+  },
+  "AST-149": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "xpBp",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-150": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-151": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": 1200
+    }
+   ],
+   "tags": {}
+  },
+  "AST-152": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-153": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-154": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-155": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 660
+    }
+   ],
+   "tags": {}
+  },
+  "AST-156": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-157": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 1980
+    },
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": 660
+    }
+   ],
+   "tags": {}
+  },
+  "AST-158": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "hireCostBp",
+     "value": -1320
+    }
+   ],
+   "tags": {}
+  },
+  "AST-159": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 2880
+    },
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 401
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 13
+    }
+   ],
+   "tags": {}
+  },
+  "AST-160": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 1728
+    },
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": 960
+    }
+   ],
+   "tags": {}
+  },
+  "AST-161": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "upgradeCostBp",
+     "value": -800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-162": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "MECHANICAL"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-163": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-164": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "HEAVY"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-165": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-166": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 250
+    }
+   ],
+   "tags": {}
+  },
+  "AST-167": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "upgradeCostBp",
+     "value": -800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-168": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-169": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "op": "flat",
+     "value": 900
+    }
+   ],
+   "tags": {}
+  },
+  "AST-170": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "MECHANICAL"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 900
+    }
+   ],
+   "tags": {}
+  },
+  "AST-171": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 375
+    }
+   ],
+   "tags": {}
+  },
+  "AST-172": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "transferFeeBp",
+     "value": -1500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-173": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-174": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": 6
+    }
+   ],
+   "tags": {}
+  },
+  "AST-175": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 550
+    }
+   ],
+   "tags": {}
+  },
+  "AST-176": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "HEAVY"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1320
+    }
+   ],
+   "tags": {}
+  },
+  "AST-177": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 330
+    }
+   ],
+   "tags": {}
+  },
+  "AST-178": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-179": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 12
+    },
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": -401
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -13
+    }
+   ],
+   "tags": {}
+  },
+  "AST-180": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 1728
+    },
+    {
+     "kind": "meta",
+     "key": "upgradeCostBp",
+     "value": 2560
+    }
+   ],
+   "tags": {}
+  },
+  "AST-181": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 2
+    },
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 2
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": 1
+    }
+   ],
+   "tags": {}
+  },
+  "AST-182": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": 250
+    }
+   ],
+   "tags": {}
+  },
+  "AST-183": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-184": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critChanceBp",
+     "op": "flat",
+     "value": 150
+    }
+   ],
+   "tags": {}
+  },
+  "AST-185": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "power",
+     "op": "flat",
+     "value": 2
+    }
+   ],
+   "tags": {}
+  },
+  "AST-186": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": 1440
+    },
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": -126
+    },
+    {
+     "kind": "stat",
+     "stat": "moveSpeed",
+     "op": "flat",
+     "value": -4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-187": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ALIEN"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-188": {
+   "rarity": "common",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "critMultBp",
+     "op": "flat",
+     "value": 800
+    }
+   ],
+   "tags": {}
+  },
+  "AST-189": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "OFFICE"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1620
+    },
+    {
+     "kind": "meta",
+     "key": "incidentRiskBp",
+     "value": 1500
+    }
+   ],
+   "tags": {}
+  },
+  "AST-190": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "intelligence",
+     "op": "flat",
+     "value": 3
+    }
+   ],
+   "tags": {}
+  },
+  "AST-191": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-192": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "BLADE"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 900
+    }
+   ],
+   "tags": {}
+  },
+  "AST-193": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "abilityBp",
+     "op": "flat",
+     "value": 750
+    }
+   ],
+   "tags": {}
+  },
+  "AST-194": {
+   "rarity": "uncommon",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-195": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "MECHANICAL"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 1320
+    }
+   ],
+   "tags": {}
+  },
+  "AST-196": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "healReceivedBp",
+     "op": "flat",
+     "value": 1100
+    }
+   ],
+   "tags": {}
+  },
+  "AST-197": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "cooldownBp",
+     "op": "flat",
+     "value": 880
+    }
+   ],
+   "tags": {}
+  },
+  "AST-198": {
+   "rarity": "rare",
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "weaponFamilyIn",
+      "families": [
+       "ELECTRONIC"
+      ]
+     },
+     "stat": "damageBp",
+     "value": 2376
+    },
+    {
+     "kind": "stat",
+     "stat": "defense",
+     "op": "flat",
+     "value": -4
+    }
+   ],
+   "tags": {}
+  },
+  "AST-199": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusPowerBp",
+     "op": "flat",
+     "value": 2880
+    },
+    {
+     "kind": "stat",
+     "stat": "healingBp",
+     "op": "flat",
+     "value": -1600
+    }
+   ],
+   "tags": {}
+  },
+  "AST-200": {
+   "rarity": "legendary",
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 1728
+    },
+    {
+     "kind": "meta",
+     "key": "incidentRiskBp",
+     "value": 3200
+    }
+   ],
+   "tags": {}
+  }
+ },
+ "policies": {
+  "POL-001": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "primaryPlan",
+     "value": 1
+    }
+   ]
+  },
+  "POL-002": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "primaryPlan",
+     "value": 1
+    }
+   ]
+  },
+  "POL-003": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "treatmentAidMajorPerAct",
+     "value": 40
+    }
+   ]
+  },
+  "POL-004": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "koRecoveryBonusBp",
+     "value": 2000
+    }
+   ]
+  },
+  "POL-005": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "primaryPlan",
+     "value": 1
+    }
+   ]
+  },
+  "POL-006": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "strikeWaiveChanceBp",
+     "value": 2500
+    }
+   ]
+  },
+  "POL-007": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "conflictIncidentRiskBp",
+     "value": -3000
+    }
+   ]
+  },
+  "POL-008": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "strikePreventPerAct",
+     "value": 1
+    }
+   ]
+  },
+  "POL-009": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "conflictSeverityBp",
+     "value": -3000
+    }
+   ]
+  },
+  "POL-010": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "strikeReducePerAct",
+     "value": 1
+    }
+   ]
+  },
+  "POL-011": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "overdraftMajorPerAct",
+     "value": 80
+    },
+    {
+     "kind": "meta",
+     "key": "overdraftRepayBp",
+     "value": 12500
+    }
+   ]
+  },
+  "POL-012": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": -1000
+    },
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": -500
+    }
+   ]
+  },
+  "POL-013": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "emergencyReserveBp",
+     "value": 5000
+    }
+   ]
+  },
+  "POL-014": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 1000
+    },
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": 500
+    }
+   ]
+  },
+  "POL-015": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "bailoutOnce",
+     "value": 1
+    }
+   ]
+  },
+  "POL-016": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "extraCandidates",
+     "value": 1
+    }
+   ]
+  },
+  "POL-017": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "diverseCandidates",
+     "value": 1
+    }
+   ]
+  },
+  "POL-018": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "developedCandidateLevels",
+     "value": 2
+    }
+   ]
+  },
+  "POL-019": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "hireCostBp",
+     "value": -4000
+    },
+    {
+     "kind": "meta",
+     "key": "firstActSeveranceFree",
+     "value": 1
+    }
+   ]
+  },
+  "POL-020": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "uniqueChanceBp",
+     "value": 10000
+    }
+   ]
+  },
+  "POL-021": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "xpBp",
+     "value": 1000
+    }
+   ]
+  },
+  "POL-022": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "promotionLevelReduction",
+     "value": 1
+    }
+   ]
+  },
+  "POL-023": {
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "notProficient"
+     },
+     "stat": "damageBp",
+     "value": 500
+    }
+   ]
+  },
+  "POL-024": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "xpBp",
+     "value": 800
+    },
+    {
+     "kind": "meta",
+     "key": "koXpShareBonusBp",
+     "value": 1500
+    }
+   ]
+  },
+  "POL-025": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "upgradeQualityBp",
+     "value": 2500
+    }
+   ]
+  },
+  "POL-026": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": -1000
+    }
+   ]
+  },
+  "POL-027": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "upgradeCostBp",
+     "value": -2000
+    }
+   ]
+  },
+  "POL-028": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "tradeInBp",
+     "value": 1500
+    }
+   ]
+  },
+  "POL-029": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "transferFeeBp",
+     "value": -5000
+    }
+   ]
+  },
+  "POL-030": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "extraShopOffers",
+     "value": 1
+    }
+   ]
+  },
+  "POL-031": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "sharedKoPrevention",
+     "value": 1
+    }
+   ]
+  },
+  "POL-032": {
+   "effects": [
+    {
+     "kind": "trigger",
+     "name": "Rapid Deployment",
+     "trigger": {
+      "type": "battleStart"
+     },
+     "actions": [
+      {
+       "type": "status",
+       "target": "self",
+       "status": "haste",
+       "stacks": 1,
+       "durationMs": 3000
+      }
+     ]
+    }
+   ]
+  },
+  "POL-033": {
+   "effects": [
+    {
+     "kind": "dyn",
+     "when": {
+      "type": "overtime"
+     },
+     "stat": "damageBp",
+     "value": 1500
+    }
+   ]
+  },
+  "POL-034": {
+   "effects": [
+    {
+     "kind": "trigger",
+     "name": "Tactical Coordination",
+     "trigger": {
+      "type": "periodic",
+      "cooldownMs": 12000,
+      "initialMs": 6000
+     },
+     "actions": [
+      {
+       "type": "buff",
+       "target": "self",
+       "stat": "damageBp",
+       "value": 600,
+       "durationMs": 3000
+      }
+     ]
+    }
+   ]
+  },
+  "POL-035": {
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "rankAtLeast",
+      "rank": "manager"
+     },
+     "stat": "damageBp",
+     "value": 500
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "rankAtLeast",
+      "rank": "director"
+     },
+     "stat": "damageBp",
+     "value": 500
+    }
+   ]
+  },
+  "POL-036": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "accidentRiskBp",
+     "value": -5000
+    }
+   ]
+  },
+  "POL-037": {
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "statusResistBp",
+     "value": 1500
+    }
+   ]
+  },
+  "POL-038": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "sharedReviveBp",
+     "value": 2000
+    }
+   ]
+  },
+  "POL-039": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "incidentRiskBp",
+     "value": -3000
+    }
+   ]
+  },
+  "POL-040": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "koTreatmentCostBp",
+     "value": -5000
+    }
+   ]
+  },
+  "POL-041": {
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "distinctDepartmentsAtLeast",
+      "n": 3
+     },
+     "stat": "damageBp",
+     "value": 500
+    }
+   ]
+  },
+  "POL-042": {
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "companySizeAtMost",
+      "n": 4
+     },
+     "stat": "damageBp",
+     "value": 800
+    },
+    {
+     "kind": "snap",
+     "when": {
+      "type": "companySizeAtMost",
+      "n": 4
+     },
+     "stat": "damageTakenBp",
+     "value": -400
+    }
+   ]
+  },
+  "POL-043": {
+   "effects": [
+    {
+     "kind": "snap",
+     "when": {
+      "type": "deptCountAtLeast",
+      "n": 2
+     },
+     "stat": "abilityBp",
+     "value": 1000
+    }
+   ]
+  },
+  "POL-044": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "roleBonusMaxBp",
+     "value": 1000
+    }
+   ]
+  },
+  "POL-045": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "resignRiskBp",
+     "value": -5000
+    }
+   ]
+  },
+  "POL-046": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "severanceBp",
+     "value": -7500
+    }
+   ]
+  },
+  "POL-047": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "strikePreventPerAct",
+     "value": 1
+    },
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": 500
+    }
+   ]
+  },
+  "POL-048": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "postVictoryRecruit",
+     "value": 1
+    }
+   ]
+  },
+  "POL-049": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "surchargeReductionBp",
+     "value": 5000
+    },
+    {
+     "kind": "meta",
+     "key": "financialIncidentRiskBp",
+     "value": 3000
+    }
+   ]
+  },
+  "POL-050": {
+   "effects": [
+    {
+     "kind": "meta",
+     "key": "sharedKoPrevention",
+     "value": 1
+    },
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": 500
+    }
+   ]
+  }
+ },
+ "policyConflicts": [
+  [
+   "POL-001",
+   "POL-002"
+  ],
+  [
+   "POL-001",
+   "POL-005"
+  ],
+  [
+   "POL-002",
+   "POL-005"
+  ],
+  [
+   "POL-041",
+   "POL-042"
+  ],
+  [
+   "POL-012",
+   "POL-014"
+  ],
+  [
+   "POL-019",
+   "POL-045"
+  ]
+ ],
+ "skills": {
+  "SKL-ENTREPRENEUR-1": [
+   {
+    "kind": "meta",
+    "key": "workforceCap",
+    "value": 1
+   }
+  ],
+  "SKL-ENTREPRENEUR-2": [
+   {
+    "kind": "meta",
+    "key": "payrollCapacityBp",
+    "value": 1000
+   }
+  ],
+  "SKL-ENTREPRENEUR-3": [
+   {
+    "kind": "meta",
+    "key": "hireCostBp",
+    "value": -2000
+   }
+  ],
+  "SKL-ENTREPRENEUR-4": [
+   {
+    "kind": "meta",
+    "key": "workforceCap",
+    "value": 1
+   }
+  ],
+  "SKL-ENTREPRENEUR-5": [
+   {
+    "kind": "meta",
+    "key": "extraCandidates",
+    "value": 1
+   }
+  ],
+  "SKL-ENTREPRENEUR-6": [
+   {
+    "kind": "meta",
+    "key": "payrollCapacityBp",
+    "value": 1500
+   }
+  ],
+  "SKL-ENTREPRENEUR-7": [
+   {
+    "kind": "meta",
+    "key": "workforceCap",
+    "value": 1
+   }
+  ],
+  "SKL-ENTREPRENEUR-8": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "companySizeAtLeast",
+     "n": 6
+    },
+    "stat": "damageBp",
+    "value": 1200
+   },
+   {
+    "kind": "snap",
+    "when": {
+     "type": "companySizeAtLeast",
+     "n": 6
+    },
+    "stat": "abilityBp",
+    "value": 800
+   }
+  ],
+  "SKL-PEOPLE-PERSON-1": [
+   {
+    "kind": "meta",
+    "key": "xpBp",
+    "value": 1000
+   }
+  ],
+  "SKL-PEOPLE-PERSON-2": [
+   {
+    "kind": "meta",
+    "key": "recoveryBp",
+    "value": 2000
+   }
+  ],
+  "SKL-PEOPLE-PERSON-3": [
+   {
+    "kind": "meta",
+    "key": "upgradeQualityBp",
+    "value": 2000
+   }
+  ],
+  "SKL-PEOPLE-PERSON-4": [
+   {
+    "kind": "meta",
+    "key": "incidentRiskBp",
+    "value": -2000
+   }
+  ],
+  "SKL-PEOPLE-PERSON-5": [
+   {
+    "kind": "meta",
+    "key": "event:career_coaching",
+    "value": 1
+   }
+  ],
+  "SKL-PEOPLE-PERSON-6": [
+   {
+    "kind": "meta",
+    "key": "incidentStrikePreventBp",
+    "value": 5000
+   }
+  ],
+  "SKL-PEOPLE-PERSON-7": [
+   {
+    "kind": "meta",
+    "key": "resignRiskBp",
+    "value": -4000
+   }
+  ],
+  "SKL-PEOPLE-PERSON-8": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "rankAtLeast",
+     "rank": "manager"
+    },
+    "stat": "damageBp",
+    "value": 1000
+   },
+   {
+    "kind": "snap",
+    "when": {
+     "type": "rankAtLeast",
+     "rank": "manager"
+    },
+    "stat": "maxHp",
+    "value": 800,
+    "op": "pct"
+   }
+  ],
+  "SKL-CAPITALIST-1": [
+   {
+    "kind": "meta",
+    "key": "revenueBp",
+    "value": 800
+   }
+  ],
+  "SKL-CAPITALIST-2": [
+   {
+    "kind": "meta",
+    "key": "shopPriceBp",
+    "value": -800
+   }
+  ],
+  "SKL-CAPITALIST-3": [
+   {
+    "kind": "meta",
+    "key": "payrollCapacityBp",
+    "value": 1000
+   }
+  ],
+  "SKL-CAPITALIST-4": [
+   {
+    "kind": "meta",
+    "key": "transferFeeBp",
+    "value": -4000
+   }
+  ],
+  "SKL-CAPITALIST-5": [
+   {
+    "kind": "meta",
+    "key": "passiveIncomeBp",
+    "value": 300
+   }
+  ],
+  "SKL-CAPITALIST-6": [
+   {
+    "kind": "meta",
+    "key": "revenueBp",
+    "value": 600
+   }
+  ],
+  "SKL-CAPITALIST-7": [
+   {
+    "kind": "meta",
+    "key": "rerollCostBp",
+    "value": -2000
+   },
+   {
+    "kind": "meta",
+    "key": "upgradeCostBp",
+    "value": -2000
+   }
+  ],
+  "SKL-CAPITALIST-8": [
+   {
+    "kind": "meta",
+    "key": "assetRevenueBp",
+    "value": 100
+   }
+  ],
+  "SKL-MICROMANAGER-1": [
+   {
+    "kind": "stat",
+    "stat": "damageBp",
+    "op": "flat",
+    "value": 500
+   }
+  ],
+  "SKL-MICROMANAGER-2": [
+   {
+    "kind": "stat",
+    "stat": "abilityBp",
+    "op": "flat",
+    "value": 800
+   }
+  ],
+  "SKL-MICROMANAGER-3": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "companySizeAtMost",
+     "n": 4
+    },
+    "stat": "damageBp",
+    "value": 800
+   },
+   {
+    "kind": "snap",
+    "when": {
+     "type": "companySizeAtMost",
+     "n": 4
+    },
+    "stat": "damageTakenBp",
+    "value": -400
+   }
+  ],
+  "SKL-MICROMANAGER-4": [
+   {
+    "kind": "stat",
+    "stat": "critChanceBp",
+    "op": "flat",
+    "value": 300
+   }
+  ],
+  "SKL-MICROMANAGER-5": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "topEmployee"
+    },
+    "stat": "damageBp",
+    "value": 1500
+   }
+  ],
+  "SKL-MICROMANAGER-6": [
+   {
+    "kind": "stat",
+    "stat": "cooldownBp",
+    "op": "flat",
+    "value": 1000
+   }
+  ],
+  "SKL-MICROMANAGER-7": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "gearRarityAtLeast",
+     "rarity": "uncommon"
+    },
+    "stat": "damageBp",
+    "value": 600
+   }
+  ],
+  "SKL-MICROMANAGER-8": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "companySizeAtMost",
+     "n": 3
+    },
+    "stat": "damageBp",
+    "value": 2000
+   },
+   {
+    "kind": "snap",
+    "when": {
+     "type": "companySizeAtMost",
+     "n": 3
+    },
+    "stat": "maxHp",
+    "value": 1500,
+    "op": "pct"
+   }
+  ],
+  "SKL-NEPOTIST-1": [
+   {
+    "kind": "meta",
+    "key": "uniqueChanceBp",
+    "value": 5000
+   }
+  ],
+  "SKL-NEPOTIST-2": [
+   {
+    "kind": "meta",
+    "key": "hireCostBp",
+    "value": -2500
+   }
+  ],
+  "SKL-NEPOTIST-3": [
+   {
+    "kind": "meta",
+    "key": "uniqueChanceBp",
+    "value": 10000
+   }
+  ],
+  "SKL-NEPOTIST-4": [
+   {
+    "kind": "meta",
+    "key": "recruitmentEvents",
+    "value": 1
+   }
+  ],
+  "SKL-NEPOTIST-5": [
+   {
+    "kind": "meta",
+    "key": "extraCandidates",
+    "value": 1
+   }
+  ],
+  "SKL-NEPOTIST-6": [
+   {
+    "kind": "meta",
+    "key": "developedCandidateLevels",
+    "value": 1
+   }
+  ],
+  "SKL-NEPOTIST-7": [
+   {
+    "kind": "meta",
+    "key": "uniqueSalaryBp",
+    "value": -1500
+   }
+  ],
+  "SKL-NEPOTIST-8": [
+   {
+    "kind": "meta",
+    "key": "uniqueChanceBp",
+    "value": 15000
+   },
+   {
+    "kind": "meta",
+    "key": "postVictoryRecruit",
+    "value": 1
+   }
+  ],
+  "SKL-INNOVATOR-1": [
+   {
+    "kind": "stat",
+    "stat": "damageBp",
+    "op": "flat",
+    "value": 500
+   }
+  ],
+  "SKL-INNOVATOR-2": [
+   {
+    "kind": "meta",
+    "key": "upgradeCostBp",
+    "value": -2000
+   }
+  ],
+  "SKL-INNOVATOR-3": [
+   {
+    "kind": "stat",
+    "stat": "intelligence",
+    "op": "flat",
+    "value": 4
+   }
+  ],
+  "SKL-INNOVATOR-4": [
+   {
+    "kind": "meta",
+    "key": "highRarityShopBp",
+    "value": 2000
+   }
+  ],
+  "SKL-INNOVATOR-5": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "weaponUpgradedAtLeast",
+     "n": 1
+    },
+    "stat": "damageBp",
+    "value": 800
+   }
+  ],
+  "SKL-INNOVATOR-6": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "weaponFamilyIn",
+     "families": [
+      "ELECTRONIC",
+      "MECHANICAL",
+      "ALIEN"
+     ]
+    },
+    "stat": "damageBp",
+    "value": 1200
+   }
+  ],
+  "SKL-INNOVATOR-7": [
+   {
+    "kind": "meta",
+    "key": "highRarityShopBp",
+    "value": 3000
+   }
+  ],
+  "SKL-INNOVATOR-8": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "weaponUpgradedAtLeast",
+     "n": 2
+    },
+    "stat": "damageBp",
+    "value": 1500
+   },
+   {
+    "kind": "snap",
+    "when": {
+     "type": "weaponUpgradedAtLeast",
+     "n": 2
+    },
+    "stat": "maxHp",
+    "value": 800,
+    "op": "pct"
+   }
+  ]
+ },
+ "passives": {
+  "SPEC-ENTREPRENEUR": [
+   {
+    "kind": "meta",
+    "key": "hireCostBp",
+    "value": -2000
+   },
+   {
+    "kind": "meta",
+    "key": "payrollCapacityBp",
+    "value": 1000
+   }
+  ],
+  "SPEC-PEOPLE-PERSON": [
+   {
+    "kind": "meta",
+    "key": "xpBp",
+    "value": 2000
+   }
+  ],
+  "SPEC-CAPITALIST": [
+   {
+    "kind": "meta",
+    "key": "revenueBp",
+    "value": 1500
+   }
+  ],
+  "SPEC-MICROMANAGER": [
+   {
+    "kind": "snap",
+    "when": {
+     "type": "companySizeAtMost",
+     "n": 3
+    },
+    "stat": "damageBp",
+    "value": 2000
+   },
+   {
+    "kind": "snap",
+    "when": {
+     "type": "companySizeAtMost",
+     "n": 3
+    },
+    "stat": "abilityBp",
+    "value": 2000
+   }
+  ],
+  "SPEC-NEPOTIST": [
+   {
+    "kind": "meta",
+    "key": "uniqueChanceBp",
+    "value": 10000
+   }
+  ],
+  "SPEC-INNOVATOR": [
+   {
+    "kind": "meta",
+    "key": "upgradeCostBp",
+    "value": -2500
+   }
+  ]
+ }
+}

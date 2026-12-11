@@ -23,20 +23,23 @@ export type SnapCondition =
   | { type: 'leadingDepartment' }
   | { type: 'ownsAssetTag'; tag: string; n: number }
   | { type: 'cashAtLeast'; major: number }
-  | { type: 'rankAtLeast'; rank: Rank };
+  | { type: 'rankAtLeast'; rank: Rank }
+  | { type: 'distinctDepartmentsAtLeast'; n: number }
+  | { type: 'deptCountAtLeast'; n: number }
+  | { type: 'topEmployee' };
 
-export type MetaKey =
-  | 'xpBp' | 'salaryBp' | 'promotionSalaryBp' | 'hireCostBp' | 'resignRiskBp' | 'incidentRiskBp' | 'misconductRiskBp'
-  | 'accidentRiskBp' | 'financialIncidentRiskBp' | 'conflictSeverityBp' | 'upgradeQualityBp' | 'gearCostBp'
-  | 'trainingCostBp' | 'disciplinePreventBp' | 'disciplineRiskBp' | 'startingLevelBonus' | 'traitReplaceOptions'
-  | 'severanceBp' | 'treatmentCostBp' | 'recoveryBp' | 'revenueBp' | 'payrollCapacityBp' | 'reviveOnceBp';
+/**
+ * Meta keys are plain strings validated by schema (camelCase or `event:tag`). Known keys
+ * and their consumers are listed in docs/project/ARCHITECTURE.md § Meta keys.
+ */
+export type MetaKey = string;
 
 export type EffectSpec =
   | { kind: 'stat'; stat: StatKey | 'healReceivedBp'; op?: 'flat' | 'pct'; value: number }
   | { kind: 'dyn'; when: DynCondition; stat: DynStat; value: number }
   | { kind: 'snap'; when: SnapCondition; stat: StatKey; op?: 'flat' | 'pct'; value: number }
   | { kind: 'trigger'; name?: string; trigger: Trigger; actions: Action[]; radius?: number; passive?: AbilityDef['passive'] }
-  | { kind: 'meta'; key: MetaKey | `event:${string}`; value: number };
+  | { kind: 'meta'; key: MetaKey; value: number };
 
 export interface SnapContext {
   companySize: number;
@@ -49,6 +52,9 @@ export interface SnapContext {
   assetTags: Record<string, number>;
   cashMajor: number;
   rank: Rank;
+  distinctDepartments: number;
+  ownDeptCount: number;
+  topEmployee: boolean;
 }
 
 const RARITY_ORDER = ['none', 'common', 'uncommon', 'rare', 'legendary', 'mythic'] as const;
@@ -67,6 +73,9 @@ export function snapHolds(c: SnapCondition, ctx: SnapContext): boolean {
     case 'ownsAssetTag': return (ctx.assetTags[c.tag] ?? 0) >= c.n;
     case 'cashAtLeast': return ctx.cashMajor >= c.major;
     case 'rankAtLeast': return RANKS.indexOf(ctx.rank) >= RANKS.indexOf(c.rank);
+    case 'distinctDepartmentsAtLeast': return ctx.distinctDepartments >= c.n;
+    case 'deptCountAtLeast': return ctx.ownDeptCount >= c.n;
+    case 'topEmployee': return ctx.topEmployee;
   }
 }
 
@@ -94,7 +103,11 @@ export function compileCombat(
         else out.modifiers.push({ stat: e.stat, op: e.op ?? 'flat', value: scale(e.value), layer, source });
         break;
       case 'snap':
-        if (snapHolds(e.when, ctx)) out.modifiers.push({ stat: e.stat, op: e.op ?? 'flat', value: scale(e.value), layer, source: `${source}:snap` });
+        if (snapHolds(e.when, ctx)) {
+          // Cash-derived bonuses are tagged so the builder can apply the shared cap (D-017).
+          const tag = e.when.type === 'cashAtLeast' ? ':snap:cash' : ':snap';
+          out.modifiers.push({ stat: e.stat, op: e.op ?? 'flat', value: scale(e.value), layer, source: `${source}${tag}` });
+        }
         break;
       case 'dyn':
         out.dynamicMods.push({ when: e.when, stat: e.stat, value: scale(e.value), source });

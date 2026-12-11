@@ -194,6 +194,8 @@ export class Battle {
   private seq = 0;
   private projSeq = 0;
   private overtimeLevel = 0;
+  private sharedKoPrevention = 0;
+  private sharedReviveBp = 0;
   private trace = 0x811c9dc5;
   private eventCount = 0;
   private pending: BattleEvent[] = [];
@@ -205,6 +207,8 @@ export class Battle {
     this.setup = setup;
     this.opts = opts;
     this.rng = Rng.fromSeed(setup.seed >>> 0, 'combat');
+    this.sharedKoPrevention = Math.max(0, setup.playerSharedKoPrevention ?? 0);
+    this.sharedReviveBp = Math.max(0, setup.playerSharedReviveBp ?? 0);
     const profiles = new Map([...ALL_PROFILES, ...(setup.extraWeapons ?? []).map((w) => [w.id, w] as const)]);
     const synP = snapshotSynergies(setup.player, profiles);
     const synE = snapshotSynergies(setup.enemy, profiles);
@@ -934,11 +938,17 @@ export class Battle {
     // Phase C: knockouts.
     for (const u of this.units) {
       if (!u.alive || u.hp > 0) continue;
-      if (u.koPreventionCharges > 0) {
-        u.koPreventionCharges--;
+      // Prevention priority (stable): the unit's own charge first, then a company-wide charge.
+      if (u.koPreventionCharges > 0 || (u.side === 'player' && this.sharedKoPrevention > 0)) {
+        if (u.koPreventionCharges > 0) u.koPreventionCharges--;
+        else this.sharedKoPrevention--;
         u.hp = 1;
         this.emit({ t: this.nowMs, type: 'prevented_ko', unit: u.key });
         continue;
+      }
+      if (!u.reviveAvailable && u.side === 'player' && this.sharedReviveBp > 0) {
+        u.reviveAvailable = { hpBp: this.sharedReviveBp };
+        this.sharedReviveBp = 0;
       }
       const by = firstLethal.get(u.key) || null;
       u.report.koCount++;

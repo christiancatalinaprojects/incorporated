@@ -7,6 +7,7 @@ import type { BattleResult, Rank } from '../combat/types';
 import { MASTERY_PATHS, MAX_PICKS_PER_BASE, PROGRESSION } from './content';
 import { meta, RANK_ORDER, rollLevelOffer, salaryOf, type Employee, type MasteryOffer } from './employee';
 import { clone, findEmployee, type Company } from './company';
+import { companyMeta } from './corporate';
 
 const P = PROGRESSION;
 
@@ -34,8 +35,10 @@ export function computeXp(c: Company, result: BattleResult, kind: EncounterKind,
   return mine.map((u) => {
     const e = findEmployee(c, u.id)!;
     const idx = ranked.indexOf(u);
-    const role = n <= 1 ? 0 : P.roleBonus.minBp + divRound((P.roleBonus.maxBp - P.roleBonus.minBp) * (n - 1 - idx), n - 1);
-    let xp = applyBp(base, u.knockedOut ? P.knockedOutXpShareBp : BP);
+    const maxBp = P.roleBonus.maxBp + clamp(companyMeta(c, 'roleBonusMaxBp'), 0, 1000); // Friendly Competition
+    const role = n <= 1 ? 0 : P.roleBonus.minBp + divRound((maxBp - P.roleBonus.minBp) * (n - 1 - idx), n - 1);
+    const koShare = clamp(P.knockedOutXpShareBp + companyMeta(c, 'koXpShareBonusBp'), 0, BP); // Mentorship Program
+    let xp = applyBp(base, u.knockedOut ? koShare : BP);
     xp = applyBp(xp, BP + role);
     xp = applyBp(xp, clamp(BP + meta(e, 'xpBp') + companyXpBp, 2000, 30000));
     return { employeeId: u.id, xp: Math.max(0, xp), roleBonusBp: role, knockedOut: u.knockedOut };
@@ -56,7 +59,8 @@ export function applyXp(c: Company, awards: readonly XpAward[]): Company {
       remaining -= take;
       if (e.xp >= P.levelXp[e.level + 1]!) {
         e.level++;
-        const r = withStream(next.rng, 'levelChoices', (rng: Rng) => rollLevelOffer(e, e.level, rng, `LVL-${next.seq.offer}`));
+        const quality = companyMeta(next, 'upgradeQualityBp');
+        const r = withStream(next.rng, 'levelChoices', (rng: Rng) => rollLevelOffer(e, e.level, rng, `LVL-${next.seq.offer}`, quality));
         next.rng = r.bank;
         next.seq.offer++;
         e.pendingLevelOffers.push(r.value);
@@ -92,17 +96,17 @@ export function nextRank(e: Employee): Rank | null {
   return i < RANK_ORDER.length - 1 ? RANK_ORDER[i + 1]! : null;
 }
 
-export function canPromote(e: Employee): boolean {
+export function canPromote(e: Employee, levelReduction = 0): boolean {
   const r = nextRank(e);
   if (!r) return false;
-  return e.level >= (P.promotionLevels as Record<string, number>)[r]!;
+  return e.level >= (P.promotionLevels as Record<string, number>)[r]! - clamp(levelReduction, 0, 1); // Fast-Track: one level earlier, never skipping ranks
 }
 
 /** Player-approved, sequential, no fee, salary rises for future accrual only (EMP-005). */
 export function promote(c: Company, employeeId: string): { ok: boolean; company: Company; newSalary?: number; reason?: string } {
   const e0 = findEmployee(c, employeeId);
   if (!e0) return { ok: false, company: c, reason: 'not_found' };
-  if (!canPromote(e0)) return { ok: false, company: c, reason: nextRank(e0) ? 'level_too_low' : 'max_rank' };
+  if (!canPromote(e0, companyMeta(c, 'promotionLevelReduction'))) return { ok: false, company: c, reason: nextRank(e0) ? 'level_too_low' : 'max_rank' };
   const next = clone(c);
   const e = findEmployee(next, employeeId)!;
   e.rank = nextRank(e)!;

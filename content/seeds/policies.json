@@ -2,7 +2,7 @@
   {
     "id": "POL-001",
     "name": "Basic Health Insurance",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Primary plan: routine and KO recovery",
     "source": "CONTENT_REGISTER POL-001",
     "reviewFlags": [],
@@ -12,7 +12,7 @@
   {
     "id": "POL-002",
     "name": "Premium Healthcare",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Primary plan: stronger coverage with fees",
     "source": "CONTENT_REGISTER POL-002",
     "reviewFlags": [],
@@ -22,7 +22,7 @@
   {
     "id": "POL-003",
     "name": "Emergency Medical Coverage",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Supplement: bounded emergency treatment aid",
     "source": "CONTENT_REGISTER POL-003",
     "reviewFlags": [],
@@ -32,7 +32,7 @@
   {
     "id": "POL-004",
     "name": "Paid Sick Leave",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Supplement: post-win injured employee recovery",
     "source": "CONTENT_REGISTER POL-004",
     "reviewFlags": [],
@@ -42,7 +42,7 @@
   {
     "id": "POL-005",
     "name": "Universal Healthcare",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Primary plan: broad treatment coverage with defined costs",
     "source": "CONTENT_REGISTER POL-005",
     "reviewFlags": [],
@@ -52,7 +52,7 @@
   {
     "id": "POL-006",
     "name": "Progressive Discipline",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded alteration to strike progression",
     "source": "CONTENT_REGISTER POL-006",
     "reviewFlags": [],
@@ -62,7 +62,7 @@
   {
     "id": "POL-007",
     "name": "Open-Door Policy",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible conflict incident prevention",
     "source": "CONTENT_REGISTER POL-007",
     "reviewFlags": [],
@@ -72,7 +72,7 @@
   {
     "id": "POL-008",
     "name": "Second Chances",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Limited strike prevention",
     "source": "CONTENT_REGISTER POL-008",
     "reviewFlags": [],
@@ -82,7 +82,7 @@
   {
     "id": "POL-009",
     "name": "Mediation Program",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible event conflict mitigation",
     "source": "CONTENT_REGISTER POL-009; renamed from \"Conflict Resolution\" (D-019)",
     "reviewFlags": [],
@@ -92,7 +92,7 @@
   {
     "id": "POL-010",
     "name": "Performance Amnesty",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Limited explicit strike reduction",
     "source": "CONTENT_REGISTER POL-010",
     "reviewFlags": [],
@@ -102,7 +102,7 @@
   {
     "id": "POL-011",
     "name": "Overdraft Protection",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Limited explicit emergency funding with disclosed terms",
     "source": "CONTENT_REGISTER POL-011",
     "reviewFlags": [],
@@ -112,7 +112,7 @@
   {
     "id": "POL-012",
     "name": "Performance-Based Pay",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Conditional salary rule",
     "source": "CONTENT_REGISTER POL-012",
     "reviewFlags": [],
@@ -122,7 +122,7 @@
   {
     "id": "POL-013",
     "name": "Emergency Reserve",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Restricted mandatory expense assistance",
     "source": "CONTENT_REGISTER POL-013",
     "reviewFlags": [],
@@ -132,7 +132,7 @@
   {
     "id": "POL-014",
     "name": "Profit Sharing",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Conditional reward-to-payroll rule",
     "source": "CONTENT_REGISTER POL-014",
     "reviewFlags": [],
@@ -142,7 +142,7 @@
   {
     "id": "POL-015",
     "name": "Too Big to Fail",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Rare bounded bailout, not universal immunity",
     "source": "CONTENT_REGISTER POL-015",
     "reviewFlags": [],
@@ -152,7 +152,7 @@
   {
     "id": "POL-016",
     "name": "Employee Referral Program",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Extra candidate on eligible recruitment",
     "source": "CONTENT_REGISTER POL-016",
     "reviewFlags": [],
@@ -162,7 +162,7 @@
   {
     "id": "POL-017",
     "name": "Equal Opportunity Hiring",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Broader department offer pool",
     "source": "CONTENT_REGISTER POL-017",
     "reviewFlags": [],
@@ -172,7 +172,7 @@
   {
     "id": "POL-018",
     "name": "Head Hunting",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Rare developed candidate",
     "source": "CONTENT_REGISTER POL-018",
     "reviewFlags": [],
@@ -182,7 +182,7 @@
   {
     "id": "POL-019",
     "name": "Temp-to-Hire",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible recruitment terms without bench",
     "source": "CONTENT_REGISTER POL-019",
     "reviewFlags": [],
@@ -192,7 +192,7 @@
   {
     "id": "POL-020",
     "name": "Executive Search",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Rare high-quality recruitment opportunity",
     "source": "CONTENT_REGISTER POL-020",
     "reviewFlags": [],
@@ -202,7 +202,7 @@
   {
     "id": "POL-021",
     "name": "Continuing Education",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible extra development reward",
     "source": "CONTENT_REGISTER POL-021",
     "reviewFlags": [],
@@ -212,7 +212,7 @@
   {
     "id": "POL-022",
     "name": "Fast-Track Promotion",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Promotion-related opportunity without skipping ranks",
     "source": "CONTENT_REGISTER POL-022",
     "reviewFlags": [],
@@ -222,7 +222,7 @@
   {
     "id": "POL-023",
     "name": "Cross-Training",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible proficiency-related improvement",
     "source": "CONTENT_REGISTER POL-023",
     "reviewFlags": [],
@@ -232,7 +232,7 @@
   {
     "id": "POL-024",
     "name": "Mentorship Program",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Role-adjusted XP support",
     "source": "CONTENT_REGISTER POL-024",
     "reviewFlags": [],
@@ -242,7 +242,7 @@
   {
     "id": "POL-025",
     "name": "Leadership Development",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Additional eligible mastery/level choice quality",
     "source": "CONTENT_REGISTER POL-025",
     "reviewFlags": [],
@@ -252,7 +252,7 @@
   {
     "id": "POL-026",
     "name": "Corporate Membership",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible shop discount rules",
     "source": "CONTENT_REGISTER POL-026",
     "reviewFlags": [],
@@ -262,7 +262,7 @@
   {
     "id": "POL-027",
     "name": "Extended Warranty",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded upgrade expense protection",
     "source": "CONTENT_REGISTER POL-027",
     "reviewFlags": [],
@@ -272,7 +272,7 @@
   {
     "id": "POL-028",
     "name": "Trade-In Program",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible trade-in without arbitrage",
     "source": "CONTENT_REGISTER POL-028",
     "reviewFlags": [],
@@ -282,7 +282,7 @@
   {
     "id": "POL-029",
     "name": "Flexible Requisitions",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Conditional transfer fee relief",
     "source": "CONTENT_REGISTER POL-029",
     "reviewFlags": [],
@@ -292,7 +292,7 @@
   {
     "id": "POL-030",
     "name": "Preferred Supplier",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible additional merchandise offer",
     "source": "CONTENT_REGISTER POL-030",
     "reviewFlags": [],
@@ -302,7 +302,7 @@
   {
     "id": "POL-031",
     "name": "Emergency Protocol",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded low-health prevention",
     "source": "CONTENT_REGISTER POL-031",
     "reviewFlags": [],
@@ -312,7 +312,7 @@
   {
     "id": "POL-032",
     "name": "Rapid Deployment",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Initial formation readiness effect",
     "source": "CONTENT_REGISTER POL-032",
     "reviewFlags": [],
@@ -322,7 +322,7 @@
   {
     "id": "POL-033",
     "name": "Overtime Authorization",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Explicit overtime modifier",
     "source": "CONTENT_REGISTER POL-033",
     "reviewFlags": [],
@@ -332,7 +332,7 @@
   {
     "id": "POL-034",
     "name": "Tactical Coordination",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible automatic ally support trigger",
     "source": "CONTENT_REGISTER POL-034",
     "reviewFlags": [],
@@ -342,7 +342,7 @@
   {
     "id": "POL-035",
     "name": "Chain of Command",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Rank-dependent automatic support",
     "source": "CONTENT_REGISTER POL-035",
     "reviewFlags": [],
@@ -352,7 +352,7 @@
   {
     "id": "POL-036",
     "name": "Mandatory Safety Training",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded accident prevention",
     "source": "CONTENT_REGISTER POL-036",
     "reviewFlags": [],
@@ -362,7 +362,7 @@
   {
     "id": "POL-037",
     "name": "Personal Protective Equipment",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible status protection",
     "source": "CONTENT_REGISTER POL-037",
     "reviewFlags": [],
@@ -372,7 +372,7 @@
   {
     "id": "POL-038",
     "name": "Emergency Evacuation",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Rare explicit KO prevention or revival",
     "source": "CONTENT_REGISTER POL-038",
     "reviewFlags": [],
@@ -382,7 +382,7 @@
   {
     "id": "POL-039",
     "name": "Incident Reporting",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible incident mitigation",
     "source": "CONTENT_REGISTER POL-039",
     "reviewFlags": [],
@@ -392,7 +392,7 @@
   {
     "id": "POL-040",
     "name": "Workers’ Compensation",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Conditional mandatory treatment support",
     "source": "CONTENT_REGISTER POL-040",
     "reviewFlags": [],
@@ -402,7 +402,7 @@
   {
     "id": "POL-041",
     "name": "Team Building",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible mixed-team effect",
     "source": "CONTENT_REGISTER POL-041",
     "reviewFlags": [],
@@ -412,7 +412,7 @@
   {
     "id": "POL-042",
     "name": "Lean Management",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Small-team passive rule",
     "source": "CONTENT_REGISTER POL-042",
     "reviewFlags": [],
@@ -422,7 +422,7 @@
   {
     "id": "POL-043",
     "name": "Departmental Autonomy",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible department ability condition",
     "source": "CONTENT_REGISTER POL-043",
     "reviewFlags": [],
@@ -432,7 +432,7 @@
   {
     "id": "POL-044",
     "name": "Friendly Competition",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded role performance bonus",
     "source": "CONTENT_REGISTER POL-044",
     "reviewFlags": [],
@@ -442,7 +442,7 @@
   {
     "id": "POL-045",
     "name": "Company Loyalty",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Eligible resignation prevention",
     "source": "CONTENT_REGISTER POL-045",
     "reviewFlags": [],
@@ -452,7 +452,7 @@
   {
     "id": "POL-046",
     "name": "Golden Parachute",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Conditional severance relief without wage erasure",
     "source": "CONTENT_REGISTER POL-046",
     "reviewFlags": [],
@@ -462,7 +462,7 @@
   {
     "id": "POL-047",
     "name": "Legal Immunity",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Bounded eligible disciplinary prevention",
     "source": "CONTENT_REGISTER POL-047",
     "reviewFlags": [],
@@ -472,7 +472,7 @@
   {
     "id": "POL-048",
     "name": "Hostile Acquisition",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Conditional post-victory recruitment opportunity",
     "source": "CONTENT_REGISTER POL-048",
     "reviewFlags": [],
@@ -482,7 +482,7 @@
   {
     "id": "POL-049",
     "name": "Creative Accounting",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Limited explicit liability modification",
     "source": "CONTENT_REGISTER POL-049",
     "reviewFlags": [],
@@ -492,7 +492,7 @@
   {
     "id": "POL-050",
     "name": "Executive Override",
-    "stage": "seed",
+    "stage": "runnable",
     "direction": "Automatic priority prevention, not active player control",
     "source": "CONTENT_REGISTER POL-050",
     "reviewFlags": [],

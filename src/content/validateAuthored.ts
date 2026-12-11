@@ -8,6 +8,7 @@ import { STAT_KEYS } from '../sim/combat/stats';
 import { WEAPONS, UNARMED } from '../sim/combat/weapons';
 import { GEAR, LEVEL_TEMPLATES, MASTERY_UPGRADES, PERKS, SIGNATURES, TRAITS, UNIQUES, MASTERY_PATHS } from '../sim/company/content';
 import type { EffectSpec } from '../sim/company/effects';
+import { ASSETS, PASSIVES, POLICIES, SKILLS } from '../sim/company/corporate';
 
 const STATUS = z.enum(['burn', 'bleed', 'chill', 'shock', 'stun', 'poison', 'weakened', 'exposed', 'haste', 'barrier']);
 const FAMILY = z.enum(['BLUNT', 'BLADE', 'UNARMED', 'OFFICE', 'HEAVY', 'BALLISTIC', 'PRECISION', 'EXPLOSIVE', 'MECHANICAL', 'ELECTRONIC', 'ELEMENTAL', 'MEDICAL', 'DEFENSIVE', 'IMPROVISED', 'MAGICAL', 'ALIEN']);
@@ -37,6 +38,9 @@ const SnapCond = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ownsAssetTag'), tag: z.string().min(1), n: pos }),
   z.object({ type: z.literal('cashAtLeast'), major: pos }),
   z.object({ type: z.literal('rankAtLeast'), rank: z.enum(['intern', 'associate', 'manager', 'director']) }),
+  z.object({ type: z.literal('distinctDepartmentsAtLeast'), n: pos }),
+  z.object({ type: z.literal('deptCountAtLeast'), n: pos }),
+  z.object({ type: z.literal('topEmployee') }),
 ]);
 const Trigger = z.discriminatedUnion('type', [
   z.object({ type: z.literal('periodic'), cooldownMs: z.number().int().min(250), initialMs: int.nonnegative() }),
@@ -126,6 +130,26 @@ export function validateAuthored(): string[] {
     const r = WeaponProfileSchema.safeParse(u);
     if (!r.success) errors.push(`${u.id}: ${r.error.message}`);
   }
+  for (const a of ASSETS.values()) {
+    if (!a.effects.length) errors.push(`${a.id}: no authored effects`);
+    check(a.id, a.effects);
+    // Assets are numeric modifiers only — no rule-changing triggers (COR-001).
+    if (a.effects.some((e) => e.kind === 'trigger')) errors.push(`${a.id}: assets may not change rules (no triggers)`);
+  }
+  if (ASSETS.size !== 200) errors.push(`assets: ${ASSETS.size} != 200`);
+  for (const p of POLICIES.values()) {
+    if (!p.effects.length) errors.push(`${p.id}: no authored effects`);
+    check(p.id, p.effects);
+    for (const x of p.conflicts) if (!POLICIES.get(x)?.conflicts.includes(p.id)) errors.push(`${p.id}: conflict with ${x} not symmetric`);
+  }
+  if (POLICIES.size !== 50) errors.push(`policies: ${POLICIES.size} != 50`);
+  for (const s of SKILLS.values()) {
+    if (!s.effects.length) errors.push(`${s.id}: no authored effects`);
+    if (!(s.cost > 0)) errors.push(`${s.id}: cost must be positive`);
+    check(s.id, s.effects);
+  }
+  if (SKILLS.size !== 48) errors.push(`skills: ${SKILLS.size} != 48`);
+  for (const [k, v] of Object.entries(PASSIVES)) check(`passive ${k}`, v);
   const counts = { weapon: 0, outfit: 0, accessory: 0, mythic: 0 };
   for (const g of GEAR.values()) {
     if (g.rarity === 'mythic') counts.mythic++;

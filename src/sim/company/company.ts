@@ -10,6 +10,28 @@ import { compileCombat, type EffectSpec, type SnapContext } from './effects';
 import { GEAR, PROGRESSION, type GearSlot, type Rarity } from './content';
 import { gearEffects, personalEffects, meta, type Employee } from './employee';
 import { PROFICIENCY, type Department, type Family, type UnitSpec } from '../combat/types';
+import type { PayrollEntry } from '../economy/payroll';
+import { assetTags, companyMeta, corporateEffectLists, ECONOMY } from './corporate';
+
+export interface Debt {
+  debtId: string;
+  source: string;
+  principal: number;
+  repayment: number;
+  dueFloor: number;
+  status: 'active' | 'repaid' | 'defaulted';
+}
+
+export interface Liability {
+  id: string;
+  kind: 'payroll' | 'treatment';
+  amount: number;
+  floor: number;
+}
+
+export interface ShopOffer { slot: number; section: 'gear' | 'assets' | 'policies'; kind: 'gear' | 'asset' | 'policy' | 'none'; id: string | null; price: number; sold: boolean }
+export interface ShopState { shopId: string; vendor: 'general' | 'policy'; floor: number; offers: ShopOffer[]; rerolls: number }
+export interface AgencyState { agencyId: string; floor: number; candidates: Employee[]; hired: string[] }
 
 export interface GearInstance {
   instanceId: string;
@@ -33,9 +55,22 @@ export interface Company {
   rng: RngBank;
   seq: { employee: number; gear: number; offer: number; tx: number };
   uniquesConsumed: string[]; // recruited this run, even if later removed (EMP-003)
-  workforceCap: number; // hard cap (D-022: max 8)
-  assetTags: Record<string, number>; // filled by assets in M3
-  terminal: null | { reason: 'all_employees_removed' | 'bankrupt' | 'combat_defeat' };
+  workforceCap: number; // base hard cap from the start config (D-022: effective max 8)
+  assetTags: Record<string, number>; // derived from owned assets
+  terminal: null | { reason: 'all_employees_removed' | 'bankrupt' | 'loan_default' | 'combat_defeat' };
+  // ---- economy (M3)
+  payroll: PayrollEntry[];
+  payrollCapacityBase: number; // minor units per act, before act growth and modifiers
+  assets: string[];
+  policies: string[]; // collectible policies (incl. primary-plan policies once adopted)
+  skills: string[];
+  mp: { earned: number; spent: number; awarded: string[] };
+  debts: Debt[];
+  liabilities: Liability[]; // unresolved mandatory expenses → restricted emergency state
+  policyUses: Record<string, number>; // per-act / per-run limited charges, keyed `${id}:${scope}`
+  shop: ShopState | null;
+  agency: AgencyState | null;
+  workforceActBonus: number;
 }
 
 export const MAX_WORKFORCE = 8;
@@ -47,6 +82,7 @@ export function createCompany(opts: {
   seed: number;
   startFunds: number; // minor units
   workforceCap: number;
+  payrollCapacity?: number; // minor units per act
 }): Company {
   const ledger = post(createLedger(), { txKey: 'start', kind: 'start_funds', amount: opts.startFunds, floor: 0 });
   if (!ledger.ok) throw new Error('invalid start funds');
@@ -54,7 +90,22 @@ export function createCompany(opts: {
     name: opts.name, management: opts.management, healthPlan: opts.healthPlan, floor: 1, act: 1, employees: [], alumni: [],
     gear: [], ledger: ledger.ledger, rng: createRngBank(opts.seed), seq: { employee: 1, gear: 1, offer: 1, tx: 1 },
     uniquesConsumed: [], workforceCap: Math.min(MAX_WORKFORCE, opts.workforceCap), assetTags: {}, terminal: null,
+    payroll: [], payrollCapacityBase: opts.payrollCapacity ?? 100_000, assets: [], policies: [], skills: [],
+    mp: { earned: 0, spent: 0, awarded: [] }, debts: [], liabilities: [], policyUses: {}, shop: null, agency: null,
+    workforceActBonus: 0,
   };
+}
+
+/** Effective hard workforce cap: start + act bonuses + skill/asset bonuses, never above 8. */
+export function workforceCapOf(c: Company): number {
+  return Math.min(MAX_WORKFORCE, c.workforceCap + c.workforceActBonus + companyMeta(c, 'workforceCap'));
+}
+
+/** Payroll capacity soft cap for the current act (minor units per act). */
+export function payrollCapacityOf(c: Company): number {
+  const growth = ECONOMY.payrollCapacityGrowthByAct[Math.min(c.act, 10)] ?? ECONOMY.payrollCapacityGrowthByAct[10]!;
+  const mod = Math.max(2000, 10000 + companyMeta(c, 'payrollCapacityBp'));
+  return Math.floor((Math.floor((c.payrollCapacityBase * growth) / 10000) * mod) / 10000);
 }
 
 export const clone = <T>(x: T): T => structuredClone(x);
@@ -132,10 +183,20 @@ export function snapContextFor(c: Company, e: Employee): SnapContext {
     bestGearRarity: best,
     proficient: PROFICIENCY[e.department].includes(family),
     leadingDepartment: (deptCounts.get(e.department) ?? 0) === maxCount,
-    assetTags: { ...c.assetTags, any: Object.values(c.assetTags).reduce((s, n) => s + n, 0) },
+    assetTags: { ...assetTags(c.assets), any: c.assets.length },
     cashMajor: cashMajor(c),
     rank: e.rank,
+    distinctDepartments: deptCounts.size,
+    ownDeptCount: deptCounts.get(e.department) ?? 0,
+    topEmployee: topEmployeeId(c) === e.id,
   };
+}
+
+/** Highest level, then highest rank, then stable ID (Performance Standards). */
+export function topEmployeeId(c: Company): string | null {
+  const ranks = ['intern', 'associate', 'manager', 'director'];
+  const sorted = [...c.employees].sort((a, b) => b.level - a.level || ranks.indexOf(b.rank) - ranks.indexOf(a.rank) || (a.id < b.id ? -1 : 1));
+  return sorted[0]?.id ?? null;
 }
 
 /** Company roster → combat units. Snapshot conditions are evaluated here, once (COM-11). */
@@ -157,10 +218,22 @@ export function buildBattleTeam(c: Company): UnitSpec[] {
       });
     };
     addAll(personalEffects(e), `${e.id}:p`, 'trait');
+    for (const corp of corporateEffectLists(c)) {
+      const out = compileCombat(corp.effects, `${corp.source}:`, corp.layer, ctx);
+      mods.push(...out.modifiers);
+      dyn.push(...out.dynamicMods);
+      triggered.push(...out.triggered);
+      healReceived += out.healReceivedBp;
+    }
     const step = PROGRESSION.gear.upgradeOutputStepBp;
     if (g.weapon) addAll([g.weapon.def.mods], `${g.weapon.def.id}:`, 'gear');
     if (g.outfit) addAll([g.outfit.def.mods], `${g.outfit.def.id}:`, 'gear', BP + g.outfit.inst.upgrade * step);
     if (g.accessory) addAll([g.accessory.def.mods], `${g.accessory.def.id}:`, 'gear');
+    // Shared cap on cash-derived combat bonuses (D-017): scale them down together, never per source.
+    const cap = ECONOMY.cashCombatCapBp;
+    const cashMods = mods.filter((m) => m.source.endsWith(':snap:cash') && m.stat === 'damageBp');
+    const cashTotal = cashMods.reduce((s, m) => s + m.value, 0);
+    if (cashTotal > cap) for (const m of cashMods) m.value = Math.floor((m.value * cap) / cashTotal);
     const gearLists = gearEffects(e, (id) => gearById(c, id));
     const revive = meta(e, 'reviveOnceBp', gearLists);
     return {
@@ -181,4 +254,14 @@ export function buildBattleTeam(c: Company): UnitSpec[] {
       reviveOnce: revive > 0 ? { hpBp: revive } : null,
     };
   });
+}
+
+/** Player side of a battle setup: team plus company-wide combat hooks (policies) and cash snapshot. */
+export function buildPlayerSide(c: Company): { player: UnitSpec[]; playerCash: number; playerSharedKoPrevention: number; playerSharedReviveBp: number } {
+  return {
+    player: buildBattleTeam(c),
+    playerCash: c.ledger.balance,
+    playerSharedKoPrevention: companyMeta(c, 'sharedKoPrevention'),
+    playerSharedReviveBp: companyMeta(c, 'sharedReviveBp'),
+  };
 }
