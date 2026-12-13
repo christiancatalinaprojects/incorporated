@@ -1,5 +1,5 @@
 /**
- * Management panels (Personnel, Inventory, Corporate) and the always-visible dashboard.
+ * Management panels (Team: employees + equipment; Company: assets, policies, skills).
  * Pure HTML builders; actions are `data-act` buttons handled by the game controller.
  */
 import { BP } from '../../sim/core/fixed';
@@ -15,33 +15,8 @@ import { canPromote, masteryReady, nextRank } from '../../sim/company/progressio
 import { severanceFor, strikeLabel } from '../../sim/company/discipline';
 import { incidentChanceBp } from '../../sim/run/events';
 import type { RunState } from '../../sim/run/run';
+import { badges, gearDelta, rarityRank, sortRoster, type GearSort, type RosterSort } from './qol';
 import { assetName, deptName, effectText, esc, gearName, masteryName, money, pct, persName, planName, policyName, rankName, skillName, specName, traitName, traitPolarity } from './fmt';
-
-export function dashboard(run: RunState): string {
-  const c = run.company;
-  const f = forecast(c);
-  const util = f.utilizationBp;
-  const utilClass = util > 15000 ? 'bad' : util > 10000 ? 'warn' : 'ok';
-  const loan = c.debts.find((d) => d.status === 'active');
-  return `
-  <aside class="dash" aria-label="Company dashboard">
-    <div class="dash-title">${esc(c.name)}</div>
-    <div class="dash-sub">${specName(c.management)} · ${planName(c.healthPlan)}</div>
-    <dl class="kv">
-      <dt>Floor</dt><dd><strong>${Math.max(c.floor, 0)}</strong> / 50 · Act ${Math.max(1, c.act)}</dd>
-      <dt>Cash</dt><dd class="cash">${money(c.ledger.balance)}</dd>
-      <dt>Payroll owed</dt><dd>${money(f.accrued)} <span class="dim">+ ${money(f.projected)} projected</span></dd>
-      <dt>Capacity</dt><dd><span class="meter ${utilClass}" style="--v:${Math.min(100, util / 200)}%"></span> ${pct(util)} of ${money(payrollCapacityOf(c))}</dd>
-      <dt>Staff</dt><dd>${c.employees.length} / ${workforceCapOf(c)}</dd>
-      <dt>MP</dt><dd>${mpAvailable(c)}</dd>
-      <dt>Incident risk</dt><dd>${pct(incidentChanceBp(c))}/floor</dd>
-      ${loan ? `<dt>Loan</dt><dd class="warn-t">${money(loan.repayment)} due F${loan.dueFloor}</dd>` : ''}
-      ${inEmergency(c) ? `<dt>Status</dt><dd class="bad-t">EMERGENCY</dd>` : ''}
-    </dl>
-    ${run.buffs.length ? `<div class="buffs">${run.buffs.map((b) => `<span class="chip">${esc(b.stat.replace(/Bp$/, ''))} ${b.value >= 0 ? '+' : '−'}${Math.abs(b.value / 100)}% · ${b.battles} fight${b.battles > 1 ? 's' : ''}</span>`).join('')}</div>` : ''}
-    ${run.delayed.length ? `<div class="delayed"><strong>Coming up:</strong>${run.delayed.map((d) => `<div>F${d.dueFloor}: ${esc(d.text)}</div>`).join('')}</div>` : ''}
-  </aside>`;
-}
 
 const hpBar = (bp: number) => `<span class="hp"><span style="width:${Math.max(2, bp / 100)}%"></span></span>`;
 
@@ -49,16 +24,16 @@ function employeeCard(c: Company, e: Employee, canManage: boolean): string {
   const gearCell = (slot: 'weapon' | 'outfit' | 'accessory') => {
     const id = e.slots[slot];
     const inst = id ? c.gear.find((g) => g.instanceId === id) : null;
-    return `<div class="slot"><span class="slot-l">${slot}</span>${inst ? `${esc(gearName(inst.defId))}${inst.upgrade ? ` +${inst.upgrade}` : ''}${canManage ? ` <button class="mini" data-act="unequip" data-arg="${inst.instanceId}" title="Unequip (free)">✕</button>` : ''}` : '<span class="dim">empty</span>'}</div>`;
+    return `<div class="slot"><span class="slot-l">${slot}</span>${inst ? `${esc(gearName(inst.defId))}${inst.upgrade ? ` +${inst.upgrade}` : ''}${canManage ? ` <button class="mini" data-act="unequip" data-arg="${inst.instanceId}" data-tip="Unequip (free)">✕</button>` : ''}` : '<span class="dim">empty</span>'}</div>`;
   };
   const offers = e.pendingLevelOffers;
   const promo = canPromote(e) ? nextRank(e) : null;
   return `
   <article class="emp">
-    <header><strong>${esc(e.name)}</strong> <span class="dim">${e.uniqueId ? '★ Unique · ' : ''}${deptName(e.department)} · ${persName(e.personality)}</span></header>
+    <header><strong>${esc(e.name)}</strong> <span class="dim">${e.uniqueId ? '★ Unique · ' : ''}${deptName(e.department)} · ${persName(e.personality)}</span><div class="badges">${badges(c, e)}</div></header>
     <div class="emp-row">Lv ${e.level} ${rankName(e.rank)} ${e.mastery.path ? `· Mastery ${e.mastery.rank}` : ''} · ${money(salaryOf(e))}/act</div>
     <div class="emp-row">HP ${hpBar(e.hpBp)} ${pct(e.hpBp)} ${e.strikes ? `<span class="strike">${esc(strikeLabel(e.strikes))}</span>` : ''}</div>
-    <div class="traits">${e.traits.map((t) => `<span class="trait ${traitPolarity(t)}" title="${esc((TRAITS.get(t)?.effects ?? SIGNATURES.get(t)?.effects ?? []).map((x) => effectText(x as never)).join('; '))}">${esc(traitName(t))}</span>`).join('')}</div>
+    <div class="traits">${e.traits.map((t) => `<span class="trait ${traitPolarity(t)}" data-tip="${esc((TRAITS.get(t)?.effects ?? SIGNATURES.get(t)?.effects ?? []).map((x) => effectText(x as never)).join('; '))}">${esc(traitName(t))}</span>`).join('')}</div>
     <div class="slots">${gearCell('weapon')}${gearCell('outfit')}${gearCell('accessory')}</div>
     ${
       canManage && offers.length
@@ -77,16 +52,18 @@ function employeeCard(c: Company, e: Employee, canManage: boolean): string {
         ? `<div class="emp-actions">
       ${promo ? `<button data-act="promote" data-arg="${e.id}">Promote → ${rankName(promo)}</button>` : ''}
       ${masteryReady(e) && !e.mastery.pendingOffer ? `<button data-act="startMastery" data-arg="${e.id}">Mastery training</button>` : ''}
-      ${c.employees.length > 1 ? `<button class="danger" data-act="dismiss" data-arg="${e.id}" title="Severance ${money(severanceFor(c, e))}">Dismiss (${money(severanceFor(c, e))})</button>` : ''}
+      ${c.employees.length > 1 ? `<button class="danger" data-act="dismiss" data-arg="${e.id}" data-tip="Severance ${money(severanceFor(c, e))}">Dismiss (${money(severanceFor(c, e))})</button>` : ''}
     </div>`
         : ''
     }
   </article>`;
 }
 
-export function personnel(run: RunState, canManage: boolean): string {
+export function personnel(run: RunState, canManage: boolean, sort: RosterSort = 'default'): string {
   const c = run.company;
-  return `<div class="cards">${c.employees.map((e) => employeeCard(c, e, canManage)).join('')}</div>
+  const opts: Array<[RosterSort, string]> = [['default', 'Hire order'], ['level', 'Level'], ['salary', 'Salary'], ['department', 'Department'], ['damage', 'Damage (run)']];
+  return `<div class="sec-h"><h3>Employees</h3><label class="small">Sort <select data-ui="rosterSort">${opts.map(([v, l]) => `<option value="${v}" ${v === sort ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+  <div class="cards">${sortRoster(c.employees, sort).map((e) => employeeCard(c, e, canManage)).join('')}</div>
   ${c.alumni.length ? `<details class="alumni"><summary>Former employees (${c.alumni.length})</summary>${c.alumni.map((a) => `<div>${esc(a.name)} — ${a.status}</div>`).join('')}</details>` : ''}`;
 }
 
@@ -102,7 +79,11 @@ function gearRow(c: Company, g: GearInstance, canManage: boolean, maintenance: b
     <td>${holder ? esc(holder.name) : '<span class="dim">inventory</span>'}</td>
     <td class="actions">${
       canManage
-        ? `<select data-equip="${g.instanceId}" aria-label="Equip ${esc(def.name)}"><option value="">Equip to…</option>${eligible.map((e) => `<option value="${e.id}">${esc(e.name)} (${money(feeFor(g.defId, e, c))})</option>`).join('')}</select>
+        ? `<select data-equip="${g.instanceId}" aria-label="Equip ${esc(def.name)}"><option value="">Equip to…</option>${eligible
+            .map((e) => ({ e, d: gearDelta(c, e, g.defId) }))
+            .sort((a, b) => b.d.score - a.d.score)
+            .map(({ e, d }) => `<option value="${e.id}">${d.score > 0 ? '▲' : d.score < 0 ? '▼' : '•'} ${esc(e.name)}: ${esc(d.text)} (fee ${money(feeFor(g.defId, e, c))})</option>`)
+            .join('')}</select>
        ${maintenance && up !== null ? `<button data-act="upgrade" data-arg="${g.instanceId}">Upgrade ${money(up)}</button>` : ''}
        <button data-act="sell" data-arg="${g.instanceId}">Sell ${money(resaleValue(g, c))}</button>`
         : ''
@@ -118,11 +99,25 @@ export function weaponSummary(defId: string): string {
   return `${w.baseDamage} dmg / ${(w.intervalMs / 1000).toFixed(1)}s · ${reach}${extra ? ` · ${extra}` : ''} · ${w.scaling === 'power' ? 'Power' : 'Int'}<br>`;
 }
 
-export function inventory(run: RunState, canManage: boolean): string {
+export function inventory(run: RunState, canManage: boolean, sort: GearSort = 'slot'): string {
   const c = run.company;
   const maintenance = run.phase === 'maintenance';
-  const rows = [...c.gear].sort((a, b) => (a.location.kind === b.location.kind ? (a.defId < b.defId ? -1 : 1) : a.location.kind === 'inventory' ? -1 : 1));
-  return `${maintenance ? '<p class="note">Maintenance Closet: upgrades available on this floor.</p>' : '<p class="note dim">Upgrades are only available at the Maintenance Closet. Unequipping is always free; equipping charges a transfer fee.</p>'}
+  const slotOrder = ['weapon', 'outfit', 'accessory'];
+  const holderName = (g: GearInstance) => (g.location.kind === 'slot' ? findEmployee(c, g.location.employeeId)?.name ?? '' : '');
+  const rows = [...c.gear].sort((a, b) => {
+    const da = GEAR.get(a.defId)!;
+    const db = GEAR.get(b.defId)!;
+    const inv = (g: GearInstance) => (g.location.kind === 'inventory' ? 0 : 1);
+    switch (sort) {
+      case 'rarity': return rarityRank(db.rarity) - rarityRank(da.rarity) || da.name.localeCompare(db.name);
+      case 'price': return resaleValue(b, c) - resaleValue(a, c);
+      case 'holder': return inv(a) - inv(b) || holderName(a).localeCompare(holderName(b));
+      default: return inv(a) - inv(b) || slotOrder.indexOf(da.slot) - slotOrder.indexOf(db.slot) || da.name.localeCompare(db.name);
+    }
+  });
+  const opts: Array<[GearSort, string]> = [['slot', 'Slot (spares first)'], ['rarity', 'Rarity'], ['price', 'Resale value'], ['holder', 'Holder']];
+  return `<div class="sec-h"><h3>Equipment</h3><label class="small">Sort <select data-ui="gearSort">${opts.map(([v, l]) => `<option value="${v}" ${v === sort ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+  ${maintenance ? '<p class="note">Maintenance Closet: upgrades available on this floor.</p>' : '<p class="small dim">Upgrades only at the Maintenance Closet. Unequipping is free; equipping charges a transfer fee. The equip menu lists the best fit first.</p>'}
   <div class="scroll"><table class="grid"><thead><tr><th>Item</th><th>Slot</th><th>Effects</th><th>Holder</th><th></th></tr></thead>
   <tbody>${rows.map((g) => gearRow(c, g, canManage, maintenance)).join('') || '<tr><td colspan="5" class="dim">No equipment.</td></tr>'}</tbody></table></div>`;
 }
@@ -144,7 +139,7 @@ export function corporate(run: RunState, canManage: boolean): string {
             .map((s) => {
               const owned = c.skills.includes(s.id);
               const can = canBuySkill(c, s.id);
-              return `<button class="skill ${owned ? 'owned' : ''}" ${owned || !canManage || !can.ok ? 'disabled' : ''} data-act="skill" data-arg="${s.id}" title="${esc(s.effects.map((e) => effectText(e as never)).join('; '))}${!owned && !can.ok && can.reason ? ` — ${esc(can.reason)}` : ''}">${owned ? '✔ ' : ''}${esc(skillName(s.id))} <span class="dim">${s.cost} MP</span></button>`;
+              return `<button class="skill ${owned ? 'owned' : ''}" ${owned || !canManage || !can.ok ? 'disabled' : ''} data-act="skill" data-arg="${s.id}" data-tip="${esc(s.effects.map((e) => effectText(e as never)).join('; '))}${!owned && !can.ok && can.reason ? ` — ${esc(can.reason)}` : ''}">${owned ? '✔ ' : ''}${esc(skillName(s.id))} <span class="dim">${s.cost} MP</span></button>`;
             })
             .join('')}</div>`,
         )

@@ -13,9 +13,9 @@ function open(html: string, focus: string): HTMLElement {
   return wrap;
 }
 
-export function askConfirm(message: string, okLabel = 'Yes', danger = false): Promise<boolean> {
+export function askConfirm(message: string, okLabel = 'Yes', danger = false, items: string[] = [], title = 'Please confirm'): Promise<boolean> {
   return new Promise((resolve) => {
-    const w = open(`<div class="titlebar">Please confirm</div><div class="modal-body"><p>${esc(message)}</p>
+    const w = open(`<div class="titlebar">${esc(title)}</div><div class="modal-body"><p>${esc(message)}</p>${items.length ? `<ul class="remind">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
       <div class="row"><span class="grow"></span><button data-m="no">Cancel</button><button class="${danger ? 'danger' : 'primary'}" data-m="yes">${esc(okLabel)}</button></div></div>`, '[data-m="no"]');
     const done = (v: boolean) => {
       w.remove();

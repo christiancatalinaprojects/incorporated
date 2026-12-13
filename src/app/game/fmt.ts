@@ -82,3 +82,6 @@ export function effectText(e: { kind: string; [k: string]: unknown }): string {
       return e.kind;
   }
 }
+
+/** Raw catalog rows for the glossary (presentation only). */
+export const CATALOG = { specs: [...SPECS.values()], plans: [...PLANS.values()], personalities: [...PERS.values()] };

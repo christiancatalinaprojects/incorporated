@@ -15,9 +15,9 @@ export const HINTS: Record<string, Hint> = {
   encounter: { id: 'encounter', title: 'Hostile takeover', text: 'Combat is fully automatic. Durable melee goes front, ranged and support go back. You can override a row per employee; the choice sticks for later fights.' },
   battle: { id: 'battle', title: 'Watching the meeting', text: 'Pause with Space, speed up with 1/2/4, or press I for instant. Speed never changes the result — it is decided by the numbers, not your reflexes.' },
   report: { id: 'report', title: 'After the fight', text: "Knocked-out employees get a strike (four strikes and they're fired). Your health plan patches everyone up after a win. XP is shared." },
-  levelup: { id: 'levelup', title: 'Level-ups', text: "Someone leveled up. Open Personnel and pick one of the offered improvements. Level-ups never raise salary; promotions do." },
+  levelup: { id: 'levelup', title: 'Level-ups', text: "Someone leveled up. Open the Team tab and pick one of the offered improvements. Level-ups never raise salary; promotions do." },
   shop: { id: 'shop', title: 'Office Supply Store', text: "Six offers. Restocking gets pricier each time. Equipping costs a transfer fee; unequipping is always free. Don't spend next payday's money." },
-  event: { id: 'event', title: 'Workplace events', text: 'Every choice shows its exact odds. Some cost money up front, some come back to bite you a few floors later — those show up on your dashboard.' },
+  event: { id: 'event', title: 'Workplace events', text: 'Every choice shows its exact odds. Some cost money up front, some come back to bite you a few floors later — those show up in the status bar at the top.' },
   payday: { id: 'payday', title: 'Payday', text: "Payroll for the whole act is due now. If you can't cover it, you're in a financial emergency: sell gear or go bankrupt." },
   bossReveal: { id: 'bossReveal', title: "This act's boss", text: 'Each act reveals its boss and their tricks up front. Build for it: watch the threat list, then plan your hires and gear.' },
   boss: { id: 'boss', title: 'Boss meeting', text: "Red banners warn you before a big move lands. Gold banners mean a new phase. Losing a boss fight ends the run — no pressure." },
@@ -84,7 +84,7 @@ export function defeatExplanation(run: RunState): { headline: string; details: s
     if (mine.length <= 2) tips.push('Very small teams are fragile. Hiring a third employee early makes a big difference.');
   } else if (reason === 'bankrupt' || reason === 'loan_default') {
     details.push(reason === 'loan_default' ? 'A loan came due and could not be repaid — that is immediate bankruptcy.' : 'Mandatory bills could not be covered even after selling gear.');
-    tips.push('Keep enough cash for the next payday; the dashboard shows what is owed and projected.');
+    tips.push('Keep enough cash for the next payday; the status bar shows the next payday and how far away it is.');
     tips.push('Over-capacity payroll adds surcharges every floor.');
   } else if (reason === 'all_employees_removed') {
     details.push('Every employee was fired or left.');

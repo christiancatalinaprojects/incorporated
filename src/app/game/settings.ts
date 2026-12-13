@@ -13,6 +13,10 @@ export interface Settings {
   muted: boolean;
   hints: boolean;
   hintsSeen: string[];
+  /** M8 QoL (D-099): last battle speed, auto-continue after a win (off by default), leave-floor reminders. */
+  battleSpeed: 1 | 2 | 4;
+  autoContinue: boolean;
+  leaveCheck: boolean;
 }
 
 const KEY = 'incorporated:settings:v1';
@@ -28,6 +32,9 @@ export function defaultSettings(): Settings {
     muted: false,
     hints: true,
     hintsSeen: [],
+    battleSpeed: 1,
+    autoContinue: false,
+    leaveCheck: true,
   };
 }
 
@@ -46,6 +53,9 @@ export function loadSettings(): Settings {
       muted: !!raw.muted,
       hints: raw.hints !== false,
       hintsSeen: Array.isArray(raw.hintsSeen) ? raw.hintsSeen.filter((x): x is string => typeof x === 'string').slice(0, 100) : [],
+      battleSpeed: raw.battleSpeed === 2 || raw.battleSpeed === 4 ? raw.battleSpeed : 1,
+      autoContinue: raw.autoContinue === true,
+      leaveCheck: raw.leaveCheck !== false,
     };
   } catch {
     return d;

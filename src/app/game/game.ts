@@ -11,9 +11,9 @@ import { GEAR } from '../../sim/company/content';
 import { dismiss } from '../../sim/company/discipline';
 import { salaryOf, type Employee } from '../../sim/company/employee';
 import { emergencyOptions, forecast, inEmergency } from '../../sim/company/finance';
-import { equip, previewEquip, sell, unequip, upgrade } from '../../sim/company/gear';
+import { equip, previewEquip, sell, unequip, upgrade, upgradeCost } from '../../sim/company/gear';
 import { buySkill } from '../../sim/company/management';
-import { promote, resolveLevelOffer, resolveMastery, startMastery } from '../../sim/company/progression';
+import { canPromote, promote, resolveLevelOffer, resolveMastery, startMastery } from '../../sim/company/progression';
 import { agencyHireCost, buy, hireFromAgency, reroll, rerollCost } from '../../sim/company/shop';
 import { MANAGEMENT_SPECS, commitStart, startConfig, startingTeamOptions } from '../../sim/company/start';
 import { hireCost } from '../../sim/company/employee';
@@ -21,12 +21,18 @@ import { EVENTS, choiceAvailable, choiceCost } from '../../sim/run/events';
 import * as R from '../../sim/run/run';
 import { BOSS_DEFS, ELITE_DEFS, eliteFor, eliteName } from '../../sim/run/enemies';
 import type { RunState } from '../../sim/run/run';
+import type { FightLog } from '../../sim/meta/profile';
+import { ASSETS, POLICIES } from '../../sim/company/corporate';
+import { effectText } from './fmt';
+import { weaponSummary } from './panels';
 import { deserializeRun, serializeRun } from '../../sim/run/save';
 import { BattleRenderer, type RenderOptions } from '../battle/renderer';
 import {
   FLOOR_ICON, FLOOR_LABEL, archetypeName, assetName, bossBlurb, bossName, deptName, envName, esc, gearName, money, pct, persName, planBlurb, planName, policyName, rankName, specBlurb, specName, traitName, traitPolarity,
 } from './fmt';
-import { corporate, dashboard, inventory, personnel } from './panels';
+import { corporate, inventory, personnel } from './panels';
+import { gearFitBlock, glossaryDialog, leaveReminders, paydayInfo, primaryAction, reserveWarning, runTimeline, staffSummary, statusStrip, tip, type GearSort, type RosterSort } from './qol';
+import { installTooltips } from './tooltips';
 import { saves, slotSummary, type SlotId } from './store';
 import { askConfirm, askText } from './dialog';
 import { applyCosmetics, dailyCard, hqScreen, menuSlots, officeColors, rulesPanel, type HqTab } from './hq';
@@ -38,7 +44,8 @@ import { SoundBoard, sfxForEvent } from './sfx';
 import { defeatExplanation, hintFor } from './hints';
 import eventSeeds from '../../../content/seeds/events.json';
 
-type Tab = 'floor' | 'personnel' | 'inventory' | 'corporate' | 'log';
+type Tab = 'floor' | 'team' | 'company';
+type ShopSort = 'shelf' | 'price' | 'slot' | 'rarity';
 type Setup = { spec: string; seed: number; name: string; options: Employee[][]; company: Company; pick: number; tier: number; mods: string[]; daily: DailyConfig | null; slot: SlotId; rules: RunRules };
 
 const MANAGE_PHASES: R.Phase[] = ['elevator', 'shop', 'agency', 'maintenance', 'policyVendor', 'eventResult', 'encounter', 'report', 'eliteOffer'];
@@ -61,6 +68,9 @@ export class Game {
   private hq: HqTab | null = null;
   private settings: Settings = loadSettings();
   private settingsOpen = false;
+  /** M8 QoL view state (not saved with the run). */
+  private ui = { rosterSort: 'default' as RosterSort, gearSort: 'slot' as GearSort, shopSort: 'shelf' as ShopSort, hideUnaffordable: false, glossary: null as string | null };
+  private autoTimer = 0;
   private readonly sfx = new SoundBoard(() => this.settings);
   private get opts(): RenderOptions {
     return { showAllNumbers: this.settings.showAllNumbers, reducedMotion: this.settings.reducedMotion, office: officeColors(this.profile) };
@@ -70,7 +80,18 @@ export class Game {
     applySettings(this.settings);
     root.addEventListener('click', (e) => this.onClick(e));
     root.addEventListener('change', (e) => this.onChange(e));
+    root.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.id !== 'gloss-q') return;
+      this.ui.glossary = t.value;
+      const list = this.root.querySelector('.gloss-list');
+      const tmp = document.createElement('div');
+      tmp.innerHTML = glossaryDialog(t.value);
+      const fresh = tmp.querySelector('.gloss-list');
+      if (list && fresh) list.replaceWith(fresh);
+    });
     window.addEventListener('keydown', (e) => this.onKey(e));
+    installTooltips();
   }
 
   async start(): Promise<void> {
@@ -150,12 +171,36 @@ export class Game {
   // ------------------------------------------------------------------ input
 
   private onKey(e: KeyboardEvent): void {
-    if (!this.battle || (e.target as HTMLElement).tagName === 'INPUT') return;
-    if (e.key === ' ') {
+    const tag = (e.target as HTMLElement).tagName;
+    if (document.querySelector('.modal-bg')) return; // in-page dialogs handle their own keys
+    if (e.key === 'Escape' && (this.ui.glossary !== null || this.settingsOpen)) {
       e.preventDefault();
-      this.setSpeed(this.speed === 0 ? 1 : 0);
-    } else if (e.key === '1' || e.key === '2' || e.key === '4') this.setSpeed(Number(e.key));
-    else if (e.key.toLowerCase() === 'i') this.instant();
+      this.ui.glossary = null;
+      this.settingsOpen = false;
+      return this.battle ? void this.root.querySelectorAll('.settings-dlg').forEach((el) => el.remove()) : this.render();
+    }
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (this.battle) {
+      if (e.key === ' ') {
+        e.preventDefault();
+        this.setSpeed(this.speed === 0 ? this.settings.battleSpeed : 0);
+      } else if (e.key === '1') this.setSpeed(1);
+      else if (e.key === '2') this.setSpeed(2);
+      else if (e.key === '3' || e.key === '4') this.setSpeed(4);
+      else if (e.key.toLowerCase() === 'i') this.instant();
+      else if (e.key === 'Enter' && this.battle.done) {
+        e.preventDefault();
+        this.commitBattle();
+      }
+      return;
+    }
+    if (e.key === 'Enter' && this.ui.glossary === null && !this.settingsOpen) {
+      const btn = this.root.querySelector<HTMLButtonElement>('#primary-action');
+      if (btn && !btn.disabled && (tag === 'BODY' || tag === 'DIV' || (e.target as HTMLElement) === btn)) {
+        e.preventDefault();
+        btn.click();
+      }
+    }
   }
 
   private onChange(e: Event): void {
@@ -168,6 +213,12 @@ export class Game {
       if (setting === 'sfxVolume' || setting === 'masterVolume') this.sfx.play('hit');
       return;
     }
+    const uiKey = (t as HTMLElement).dataset.ui as keyof Game['ui'] | undefined;
+    if (uiKey) {
+      const input = t as unknown as HTMLInputElement;
+      (this.ui as Record<string, unknown>)[uiKey] = input.type === 'checkbox' ? input.checked : t.value;
+      return this.render();
+    }
     if (t.dataset.formation && this.run) {
       const id = t.dataset.formation;
       const row = t.value === 'auto' ? null : (t.value as 'front' | 'mid' | 'back');
@@ -177,7 +228,8 @@ export class Game {
       const inst = t.dataset.equip;
       const pv = previewEquip(this.run.company, inst, t.value);
       if (!pv.ok) return this.flash(humanReason(pv.reason));
-      this.company((c) => equip(c, inst, t.value), `Equipped (${money(pv.fee)} fee).`);
+      const target = t.value;
+      return void this.guardSpend(pv.fee).then((ok) => (ok ? this.company((c) => equip(c, inst, target), `Equipped (${money(pv.fee)} fee).`) : this.render()));
     }
     if (t.id === 'setup-spec' && this.setup) this.newSetup({ ...this.setup, spec: t.value, name: this.readName() });
     if (t.id === 'setup-tier' && this.setup) this.newSetup({ ...this.setup, tier: Number(t.value), name: this.readName() });
@@ -242,6 +294,8 @@ export class Game {
       case 'pick-team': if (this.setup) { this.setup.pick = Number(arg); this.render(); } return;
       case 'begin': return this.beginRun();
       case 'tab': this.tab = arg as Tab; return this.render();
+      case 'glossary': this.ui.glossary = ''; this.render(); return void this.root.querySelector<HTMLInputElement>('#gloss-q')?.focus();
+      case 'glossary-close': this.ui.glossary = null; return this.battle ? void this.root.querySelectorAll('.settings-dlg').forEach((el) => el.remove()) : this.render();
     }
     if (!run) return;
     switch (act) {
@@ -253,7 +307,7 @@ export class Game {
           this.flash('Note saved. It goes into your next export.');
         });
       }
-      case 'ride': return this.apply(R.enterFloor(run));
+      case 'ride': return void this.leaveCheck().then((ok) => ok && this.run && this.apply(R.enterFloor(this.run)));
       case 'ack-incident': return this.apply(R.acknowledgeIncident(run));
       case 'start-battle': return this.startBattle();
       case 'speed': return this.setSpeed(Number(arg));
@@ -261,12 +315,32 @@ export class Game {
       case 'commit-battle': return this.commitBattle();
       case 'continue-report': return this.apply(R.continueFromReport(run));
       case 'claim': return this.apply(R.claimReward(run, arg));
-      case 'choose-event': return this.apply(R.chooseEvent(run, arg));
+      case 'choose-event': {
+        const ch = EVENTS.get(run.eventId!)?.choices.find((x) => x.id === arg);
+        return void this.guardSpend(ch ? choiceCost(run.company, ch) : 0).then((ok) => ok && this.run && this.apply(R.chooseEvent(this.run, arg)));
+      }
       case 'hire-event': return this.apply(R.hireEventCandidate(run));
-      case 'leave': this.tab = 'floor'; return this.apply(R.leaveActivity(run));
-      case 'buy': this.sfx.play('buy'); return this.company((c) => buy(c, Number(arg)), 'Purchased.');
-      case 'reroll-shop': return this.company((c) => reroll(c), 'Shelves restocked.');
-      case 'hire-agency': return this.company((c) => hireFromAgency(c, arg), 'Hired!');
+      case 'leave': {
+        const check = run.phase === 'eventResult' ? Promise.resolve(true) : this.leaveCheck();
+        return void check.then((ok) => {
+          if (!ok || !this.run) return;
+          this.tab = 'floor';
+          this.apply(R.leaveActivity(this.run));
+        });
+      }
+      case 'buy': {
+        const offer = run.company.shop?.offers.find((o) => o.slot === Number(arg));
+        return void this.guardSpend(offer?.price ?? 0).then((ok) => {
+          if (!ok) return;
+          this.sfx.play('buy');
+          this.company((c) => buy(c, Number(arg)), 'Purchased.');
+        });
+      }
+      case 'reroll-shop': return void this.guardSpend(rerollCost(run.company)).then((ok) => ok && this.company((c) => reroll(c), 'Shelves restocked.'));
+      case 'hire-agency': {
+        const cand = run.company.agency?.candidates.find((x) => x.id === arg);
+        return void this.guardSpend(cand ? agencyHireCost(run.company, cand) : 0).then((ok) => ok && this.company((c) => hireFromAgency(c, arg), 'Hired!'));
+      }
       case 'elite-yes': return this.apply(R.answerEliteOffer(run, true));
       case 'elite-no': return this.apply(R.answerEliteOffer(run, false));
       case 'payday': this.sfx.play('payday'); return this.apply(R.settlePayday(run));
@@ -276,7 +350,12 @@ export class Game {
       // management
       case 'unequip': return this.company((c) => unequip(c, arg), 'Unequipped.');
       case 'sell': return this.company((c) => sell(c, arg), 'Sold.');
-      case 'upgrade': return this.company((c) => upgrade(c, arg, 'maintenance'), 'Upgraded!');
+      case 'upgrade': {
+        const g = run.company.gear.find((x) => x.instanceId === arg);
+        const holder = g && g.location.kind === 'slot' ? findEmployee(run.company, g.location.employeeId) ?? undefined : undefined;
+        const cost = g ? (upgradeCost(g, holder, run.company) ?? 0) : 0;
+        return void this.guardSpend(cost).then((ok) => ok && this.company((c) => upgrade(c, arg, 'maintenance'), 'Upgraded!'));
+      }
       case 'level': { const [id, offer, i] = arg.split('|'); this.sfx.play('levelup'); return this.company((c) => resolveLevelOffer(c, id!, offer!, Number(i))); }
       case 'promote': return this.company((c) => promote(c, arg), 'Promoted! Their salary went up.');
       case 'startMastery': return this.company((c) => startMastery(c, arg));
@@ -291,6 +370,22 @@ export class Game {
   }
 
   // ------------------------------------------------------------------ menu / setup
+
+  /** Payday reserve warning (D-100): confirm spending that would leave too little for the next payday. */
+  private guardSpend(cost: number): Promise<boolean> {
+    if (!this.run) return Promise.resolve(false);
+    const w = reserveWarning(this.run, cost);
+    if (!w || cost > this.run.company.ledger.balance) return Promise.resolve(true); // unaffordable: the sim refuses with its own message
+    return askConfirm(w, 'Spend it anyway', false, [], 'Payday check');
+  }
+
+  /** Leave-floor reminders (D-100). Off in Settings → Gameplay. */
+  private leaveCheck(): Promise<boolean> {
+    if (!this.run || !this.settings.leaveCheck) return Promise.resolve(true);
+    const items = leaveReminders(this.run);
+    if (!items.length) return Promise.resolve(true);
+    return askConfirm('Before you go:', 'Go anyway', false, items, 'Anything else on this floor?');
+  }
 
   private toMenu(): void {
     this.stopBattle();
@@ -423,7 +518,7 @@ export class Game {
     this.renderer.reset();
     this.acc = 0;
     this.last = performance.now();
-    this.setSpeed(1);
+    this.setSpeed(this.settings.battleSpeed);
     const frame = (now: number) => {
       if (!this.battle || !this.renderer) return;
       const dt = Math.min(100, now - this.last);
@@ -446,8 +541,14 @@ export class Game {
       const done = this.root.querySelector<HTMLButtonElement>('#battle-done');
       if (done && this.battle.done && done.hidden) {
         done.hidden = false;
-        done.textContent = this.battle.result().outcome === 'victory' ? 'Victory! See report ▸' : 'Defeat… ▸';
+        const won = this.battle.result().outcome === 'victory';
+        done.textContent = won ? 'Victory! See report ▸' : 'Defeat… ▸';
         done.focus();
+        if (won && this.settings.autoContinue) {
+          const b = this.battle;
+          done.textContent = 'Victory! Continuing…';
+          this.autoTimer = window.setTimeout(() => this.battle === b && this.commitBattle(), 1200);
+        }
       }
       this.raf = requestAnimationFrame(frame);
     };
@@ -475,6 +576,7 @@ export class Game {
 
   /** Settings dialog + Janet's tip card, layered over whichever screen is showing. */
   private overlays(screen: 'setup' | 'game' | 'battle'): string {
+    if (this.ui.glossary !== null) return glossaryDialog(this.ui.glossary);
     if (this.settingsOpen) return settingsDialog(this.settings);
     if (!this.settings.hints) return '';
     const h = hintFor(this.run, screen, this.settings.hintsSeen);
@@ -485,6 +587,10 @@ export class Game {
 
   private setSpeed(s: number): void {
     this.speed = s;
+    if ((s === 1 || s === 2 || s === 4) && s !== this.settings.battleSpeed) {
+      this.settings = { ...this.settings, battleSpeed: s };
+      saveSettings(this.settings);
+    }
     this.root.querySelectorAll<HTMLButtonElement>('[data-act="speed"]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.arg) === s)));
   }
 
@@ -503,6 +609,7 @@ export class Game {
   }
 
   private stopBattle(): void {
+    clearTimeout(this.autoTimer);
     cancelAnimationFrame(this.raf);
     this.battle = null;
     this.renderer = null;
@@ -521,20 +628,27 @@ export class Game {
     if (!this.run) return this.renderMenu();
     const run = this.run;
     const manage = MANAGE_PHASES.includes(run.phase) && !inEmergency(run.company);
-    const tabs: Array<[Tab, string]> = [['floor', `${FLOOR_ICON[floorType(run)] ?? '🏢'} Floor`], ['personnel', `👥 Personnel${pendingCount(run.company) ? ` (${pendingCount(run.company)})` : ''}`], ['inventory', '📦 Inventory'], ['corporate', '🏛 Corporate'], ['log', '🗒 Log']];
+    const attention = pendingCount(run.company) + run.company.employees.filter((e) => canPromote(e)).length;
+    const tabs: Array<[Tab, string]> = [['floor', `${FLOOR_ICON[floorType(run)] ?? '🏢'} Floor`], ['team', `👥 Team${attention ? ` <span class="tab-badge">${attention}</span>` : ''}`], ['company', '🏛 Company']];
+    if (!tabs.some(([id]) => id === this.tab)) this.tab = 'floor';
     const body =
-      this.tab === 'personnel' ? personnel(run, manage) : this.tab === 'inventory' ? inventory(run, manage) : this.tab === 'corporate' ? corporate(run, manage) : this.tab === 'log' ? logView(run) : this.floorScreen(run);
+      this.tab === 'team'
+        ? `${personnel(run, manage, this.ui.rosterSort)}${inventory(run, manage, this.ui.gearSort)}`
+        : this.tab === 'company'
+          ? `${corporate(run, manage)}<details class="logbox"><summary>Company log</summary>${logView(run)}</details>`
+          : this.floorScreen(run);
+    const primary = this.tab === 'floor' ? primaryAction(run) : null;
     this.root.innerHTML = `
     <div class="win game">
-      <div class="titlebar">Incorporated.exe — ${esc(run.company.name)} <span class="tag-dim">playtest build M8 · placeholder art</span><button class="tb-btn" data-act="menu" type="button">☰ Menu</button><button class="tb-btn" data-act="settings" type="button" aria-label="Settings">⚙</button><button class="tb-btn" data-act="note" type="button" title="Write a playtest note">📝 Note</button></div>
-      <div class="game-body">
-        ${dashboard(run)}
-        <section class="main">
-          <nav class="tabs" role="tablist">${tabs.map(([id, label]) => `<button role="tab" aria-selected="${this.tab === id}" data-act="tab" data-arg="${id}">${label}</button>`).join('')}</nav>
-          <div class="pane">${body}</div>
-        </section>
-      </div>
-      <div id="toast" class="toast" role="status" aria-live="polite">${esc(this.toast)}</div>
+      <div class="titlebar">Incorporated.exe <span class="tag-dim">playtest M8</span><button class="tb-btn" data-act="menu" type="button" data-tip="Save and return to the main menu">☰ Menu</button><button class="tb-btn" data-act="settings" type="button" aria-label="Settings">⚙</button><button class="tb-btn" data-act="glossary" type="button" aria-label="Glossary" data-tip="Glossary: every rule, trait and term">📖</button><button class="tb-btn" data-act="note" type="button" data-tip="Write a playtest note">📝 Note</button></div>
+      ${statusStrip(run)}
+      <section class="main">
+        <nav class="tabs" role="tablist">${tabs.map(([id, label]) => `<button role="tab" aria-selected="${this.tab === id}" data-act="tab" data-arg="${id}">${label}</button>`).join('')}</nav>
+        <div class="pane">${body}</div>
+        <div class="actionbar"><div id="toast" class="toast" role="status" aria-live="polite">${esc(this.toast)}</div>${
+          primary ? `<button id="primary-action" class="primary big" data-act="${primary.act}"${primary.arg ? ` data-arg="${primary.arg}"` : ''} aria-keyshortcuts="Enter">${esc(primary.label)}</button>` : this.tab !== 'floor' ? `<button data-act="tab" data-arg="floor">◂ Back to floor</button>` : ''
+        }</div>
+      </section>
     </div>${this.overlays('game')}`;
     this.toast = '';
   }
@@ -552,12 +666,13 @@ export class Game {
         <div class="menu-buttons row-buttons">
           <button data-act="hq">🏢 Corporate HQ <span class="dim small">(${reputationAvailable(this.profile)} rep)</span></button>
           <button data-act="settings">⚙ Settings</button>
+          <button data-act="glossary">📖 Glossary</button>
           <button data-act="lab">🧪 Combat Lab (internal)</button>
         </div>
         <p class="dim small">Playtest build (M8): placeholder stick figures and copy. Works offline once loaded. Everything saves on this device.</p>
       </div>
       <div id="toast" class="toast" role="status">${esc(this.toast)}</div>
-    </div>${this.settingsOpen ? settingsDialog(this.settings) : ''}`;
+    </div>${this.ui.glossary !== null ? glossaryDialog(this.ui.glossary) : this.settingsOpen ? settingsDialog(this.settings) : ''}`;
     this.toast = '';
   }
 
@@ -593,11 +708,11 @@ export class Game {
     <div class="win battle">
       <div class="titlebar">${FLOOR_ICON[b.kind === 'standard' ? 'combat' : b.kind]} Floor ${b.floor} — ${b.kind === 'boss' ? esc(bossName(b.bossId!)) : esc(archetypeName(b.archetypeId))}${b.kind === 'elite' ? ' (Elite)' : ''}</div>
       <div class="toolbar">
-        <button data-act="speed" data-arg="0" title="Pause (Space)">❚❚</button>
-        <button data-act="speed" data-arg="1" title="1× (1)">1×</button>
-        <button data-act="speed" data-arg="2" title="2× (2)">2×</button>
-        <button data-act="speed" data-arg="4" title="4× (4)">4×</button>
-        <button data-act="instant" title="Instant resolution (I)">Instant</button>
+        <button data-act="speed" data-arg="0" data-tip="Pause (Space)">❚❚</button>
+        <button data-act="speed" data-arg="1" data-tip="1× (1)">1×</button>
+        <button data-act="speed" data-arg="2" data-tip="2× (2)">2×</button>
+        <button data-act="speed" data-arg="4" data-tip="4× (3)">4×</button>
+        <button data-act="instant" data-tip="Instant resolution (I)">Instant</button>
         <span class="grow"></span>
         <button id="battle-done" class="primary" data-act="commit-battle" hidden>Continue ▸</button>
       </div>
@@ -625,12 +740,11 @@ export class Game {
             ${p.plan?.optionalElite ? `<div class="dim">An optional elite challenge will be offered on this floor.</div>` : ''}
             <div class="dim small">Incident risk this floor: ${pct(p.incidentRiskBp)}. Payroll for this floor accrues when you arrive.</div></div>
           </div>
-          ${pendingCount(c) ? `<p class="note">You have ${pendingCount(c)} pending level-up/mastery choice(s) in <button class="linkish" data-act="tab" data-arg="personnel">Personnel</button>.</p>` : ''}
-          <button class="primary big" data-act="ride">Ride to floor ${p.floor} ▸</button>
+          ${pendingCount(c) ? `<p class="note">You have ${pendingCount(c)} pending level-up/mastery choice(s) in <button class="linkish" data-act="tab" data-arg="team">Team</button>.</p>` : ''}
         </div>`;
       }
       case 'incident':
-        return `<div class="floor"><h2>⚠ Workplace Incident</h2><p class="incident">${esc(run.incidentText ?? '')}</p><button class="primary" data-act="ack-incident">Noted ▸</button></div>`;
+        return `<div class="floor"><h2>⚠ Workplace Incident</h2><p class="incident">${esc(run.incidentText ?? '')}</p></div>`;
       case 'encounter':
       case 'eliteOffer': {
         const b = run.phase === 'encounter' ? run.battle! : R.eliteOfferBattle(run)!;
@@ -650,15 +764,15 @@ export class Game {
             <div class="vs">VS</div>
             <div><h3>Opponents</h3>${rosterList(enemy.map((u) => ({ name: u.name, dept: u.department, level: u.level, rank: u.rank, hp: 10000, weapon: u.weaponId ? gearName(u.weaponId) : 'Unarmed' })))}</div>
           </div>
-          <p class="dim small">Rows are chosen automatically unless you set one (your choice is kept for later fights). Combat is fully automatic and deterministic; speed and instant resolution never change the result.</p>
-          ${run.phase === 'encounter' ? '<button class="primary big" data-act="start-battle">Start meeting ▸</button>' : `<p>Win for a premium reward choice. You can decline safely.</p><button class="primary" data-act="elite-yes">Accept the challenge</button> <button data-act="elite-no">Decline</button>`}
+          <p class="dim small">Rows are automatic unless you set one. Combat plays itself; speed never changes the result.</p>
+          ${run.phase === 'encounter' ? '' : `<p>Win for a premium reward choice. You can decline safely.</p><button class="primary" data-act="elite-yes">Accept the challenge</button> <button data-act="elite-no">Decline</button>`}
         </div>`;
       }
       case 'report':
         return reportView(run);
       case 'rewards':
         return `<div class="floor"><h2>🏆 Choose a reward</h2><div class="choices">${run.rewardChoices
-          .map((ch) => `<button class="choice" data-act="claim" data-arg="${ch.awardId}"><div class="choice-h">${ch.kind === 'gear' ? `<span class="rarity ${GEAR.get(ch.id!)?.rarity}">${GEAR.get(ch.id!)?.rarity}</span> ${esc(gearName(ch.id!))}` : ch.kind === 'asset' ? 'Random company asset' : 'Random company policy'}</div><div class="dim small">${ch.kind === 'gear' ? GEAR.get(ch.id!)?.slot : 'Corporate upgrade'}</div></button>`)
+          .map((ch) => `<div class="choice-wrap"><button class="choice" data-act="claim" data-arg="${ch.awardId}"><div class="choice-h">${ch.kind === 'gear' ? `<span class="rarity ${GEAR.get(ch.id!)?.rarity}">${GEAR.get(ch.id!)?.rarity}</span> ${esc(gearName(ch.id!))}` : ch.kind === 'asset' ? 'Random company asset' : 'Random company policy'}</div><div class="dim small">${ch.kind === 'gear' ? GEAR.get(ch.id!)?.slot : 'Corporate upgrade'}</div></button>${ch.kind === 'gear' ? `<div class="cmp-box">${gearFitBlock(c, ch.id!)}</div>` : ''}</div>`)
           .join('')}</div></div>`;
       case 'event': {
         const def = EVENTS.get(run.eventId!)!;
@@ -675,25 +789,40 @@ export class Game {
       case 'eventResult': {
         const cand = run.eventCandidate;
         return `<div class="floor"><h2>Outcome</h2><p class="outcome">${esc(run.eventOutcome?.text ?? '')}</p>${(run.eventOutcome?.log ?? []).map((l) => `<p class="dim">${esc(l)}</p>`).join('')}
-          ${cand ? `<div class="cand">${candidateCard(cand)}<button data-act="hire-event" ${c.employees.length >= workforceCapOf(c) ? 'disabled' : ''}>Hire for ${money(hireCost(cand))}</button></div>` : ''}
-          <button class="primary" data-act="leave">Continue ▸</button></div>`;
+          ${cand ? `<div class="cand">${candidateCard(cand)}<button data-act="hire-event" ${c.employees.length >= workforceCapOf(c) ? 'disabled' : ''}>Hire for ${money(hireCost(cand))}</button></div>` : ''}</div>`;
       }
       case 'shop':
       case 'policyVendor': {
         const shop = c.shop!;
+        const pay = paydayInfo(run);
+        const sortKey = this.ui.shopSort;
+        const offers = shop.offers
+          .filter((o) => !this.ui.hideUnaffordable || o.sold || o.kind === 'none' || o.price <= c.ledger.balance)
+          .slice()
+          .sort((a, b) => {
+            if (sortKey === 'price') return a.price - b.price;
+            if (sortKey === 'slot') return String(a.id ? GEAR.get(a.id)?.slot ?? a.kind : a.kind).localeCompare(String(b.id ? GEAR.get(b.id)?.slot ?? b.kind : b.kind));
+            if (sortKey === 'rarity') return rarityIdx(b.id) - rarityIdx(a.id);
+            return a.slot - b.slot;
+          });
         return `<div class="floor shop"><h2>${run.phase === 'shop' ? '🛒 Office Supply Store' : '📜 Policy Consultant'}</h2>
-          <div class="offers">${shop.offers
+          <div class="shop-tools small"><label>Sort <select data-ui="shopSort">${(['shelf', 'price', 'slot', 'rarity'] as const).map((v) => `<option value="${v}" ${v === sortKey ? 'selected' : ''}>${v === 'shelf' ? 'Shelf order' : v[0]!.toUpperCase() + v.slice(1)}</option>`).join('')}</select></label>
+          <label><input type="checkbox" data-ui="hideUnaffordable" ${this.ui.hideUnaffordable ? 'checked' : ''}> Hide what I can't afford</label>
+          <span class="grow"></span><span${tip('Cash you can spend while still covering the next payday.')} tabindex="0">Safe to spend: <b class="${pay.short ? 'bad-t' : 'ok-t'}">${money(Math.max(0, c.ledger.balance - pay.amount))}</b></span></div>
+          <div class="offers">${offers
             .map((o) => {
               if (o.kind === 'none' || !o.id) return `<div class="offer-card empty">Sold out</div>`;
               const name = o.kind === 'gear' ? gearName(o.id) : o.kind === 'asset' ? assetName(o.id) : policyName(o.id);
               const r = o.kind === 'gear' ? GEAR.get(o.id)?.rarity : '';
+              const eats = !o.sold && o.price <= c.ledger.balance && c.ledger.balance - o.price < pay.amount;
+              const fx = o.kind === 'asset' ? ASSETS.get(o.id)?.effects : o.kind === 'policy' ? POLICIES.get(o.id)?.effects : null;
               return `<div class="offer-card ${o.sold ? 'sold' : ''}"><div class="offer-kind">${o.kind}${o.kind === 'gear' ? ` · ${GEAR.get(o.id)?.slot}` : ''}</div><div class="offer-name">${r ? `<span class="rarity ${r}">${r}</span> ` : ''}${esc(name)}</div>
-                <button data-act="buy" data-arg="${o.slot}" ${o.sold || o.price > c.ledger.balance ? 'disabled' : ''}>${o.sold ? 'Sold' : money(o.price)}</button></div>`;
+                ${o.kind === 'gear' && !o.sold ? `<div class="small">${weaponSummary(o.id)}${(GEAR.get(o.id)?.mods ?? []).slice(0, 3).map((m) => esc(effectText(m as never))).join(' · ')}</div>${gearFitBlock(c, o.id)}` : fx ? `<div class="small dim">${fx.slice(0, 3).map((m) => esc(effectText(m as never))).join(' · ')}</div>` : ''}
+                <button data-act="buy" data-arg="${o.slot}" ${o.sold || o.price > c.ledger.balance ? 'disabled' : ''}${eats ? tip('Buying this leaves less than the next payday needs.') : ''}>${o.sold ? 'Sold' : `${eats ? '⚠ ' : ''}${money(o.price)}`}</button></div>`;
             })
             .join('')}</div>
           <div class="row">${run.phase === 'shop' ? `<button data-act="reroll-shop" ${rerollCost(c) > c.ledger.balance ? 'disabled' : ''}>↻ Restock (${money(rerollCost(c))})</button>` : ''}
-          <span class="dim small">Payroll still owed this act: ${money(forecast(c).accrued + forecast(c).projected)}</span>
-          <span class="grow"></span><button class="primary" data-act="leave">Leave ▸</button></div></div>`;
+</div></div>`;
       }
       case 'agency': {
         const ag = c.agency!;
@@ -701,15 +830,15 @@ export class Game {
           <div class="cands">${ag.candidates
             .map((cand) => `<div class="cand">${candidateCard(cand)}${ag.hired.includes(cand.id) ? '<span class="ok-t">Hired</span>' : `<button data-act="hire-agency" data-arg="${cand.id}" ${c.employees.length >= workforceCapOf(c) || agencyHireCost(c, cand) > c.ledger.balance ? 'disabled' : ''}>Hire for ${money(agencyHireCost(c, cand))}</button>`}</div>`)
             .join('')}</div>
-          <div class="row"><span class="grow"></span><button class="primary" data-act="leave">Leave ▸</button></div></div>`;
+</div>`;
       }
       case 'maintenance':
-        return `<div class="floor"><h2>🔧 Maintenance Closet</h2><p>Upgrade equipment here (also available from the Inventory tab while on this floor).</p>${inventory(run, true)}<div class="row"><span class="grow"></span><button class="primary" data-act="leave">Leave ▸</button></div></div>`;
+        return `<div class="floor"><h2>🔧 Maintenance Closet</h2><p>Upgrade equipment here (also from the Team tab while you're on this floor).</p>${inventory(run, true, this.ui.gearSort)}</div>`;
       case 'payday': {
         const f = forecast(c);
         return `<div class="floor payday"><h2>💰 Payday</h2><p>The act's payroll is due: <strong>${money(f.accrued)}</strong>. Cash on hand: ${money(c.ledger.balance)}.</p>
           ${c.debts.some((d) => d.status === 'active' && d.dueFloor <= c.floor) ? '<p class="warn-t">A loan repayment is also due now.</p>' : ''}
-          <button class="primary big" data-act="payday">Run payroll ▸</button></div>`;
+</div>`;
       }
       case 'emergency': {
         const opts = emergencyOptions(c);
@@ -720,7 +849,7 @@ export class Game {
       }
       case 'gameOver':
       case 'victory':
-        return endView(run);
+        return endView(run, (this.profile.playtest?.fights ?? []).filter((f) => f.runId === run.runId));
     }
   }
 }
@@ -743,17 +872,30 @@ function candidateCard(e: Employee): string {
 }
 function reportView(run: RunState): string {
   const r = run.lastResult!;
-  const rows = r.units
-    .filter((u) => u.side === 'player')
-    .map((u) => `<tr><td>${esc(u.name)}</td><td>${u.endHp}/${u.maxHp}</td><td>${u.damageDealt}</td><td>${u.healingDone}</td><td>${u.prevented}</td><td>${u.kills}</td><td>${u.knockedOut ? (u.revived ? 'KO (rehired)' : '<span class="bad-t">KO — strike</span>') : '—'}</td></tr>`)
+  const mine = r.units.filter((u) => u.side === 'player');
+  const maxDmg = Math.max(1, ...mine.map((u) => u.damageDealt));
+  const best = (k: 'damageDealt' | 'healingDone' | 'prevented') => mine.reduce((a, b) => (b[k] > a[k] ? b : a), mine[0]!);
+  const mvp = best('damageDealt');
+  const healer = best('healingDone');
+  const wall = best('prevented');
+  const highlights = [
+    mvp && mvp.damageDealt > 0 ? `💥 <b>${esc(mvp.name)}</b> dealt the most damage (${mvp.damageDealt}${mvp.kills ? `, ${mvp.kills} takedown${mvp.kills > 1 ? 's' : ''}` : ''}).` : '',
+    healer && healer.healingDone > 0 ? `💚 <b>${esc(healer.name)}</b> healed ${healer.healingDone}.` : '',
+    wall && wall.prevented > 0 ? `🛡 <b>${esc(wall.name)}</b> blocked ${wall.prevented}.` : '',
+  ].filter(Boolean);
+  const kos = mine.filter((u) => u.knockedOut);
+  const rows = mine
+    .map((u) => `<tr class="${u.knockedOut ? 'ko' : ''}"><td>${esc(u.name)}</td><td><span class="hp"><span style="width:${Math.max(2, Math.round((u.endHp / Math.max(1, u.maxHp)) * 100))}%"></span></span> ${u.endHp}/${u.maxHp}</td><td><span class="bar" style="--w:${Math.round((u.damageDealt / maxDmg) * 100)}%"></span> ${u.damageDealt}</td><td>${u.healingDone || '—'}</td><td>${u.prevented || '—'}</td><td>${u.kills || '—'}</td><td>${u.knockedOut ? (u.revived ? 'KO (rehired)' : '<span class="bad-t">KO · strike</span>') : '—'}</td></tr>`)
     .join('');
   const recent = run.log.filter((l) => l.floor === run.company.floor).slice(-6);
-  return `<div class="floor report"><h2>${r.outcome === 'victory' ? '✅ Meeting adjourned — victory' : '❌ Defeat'}</h2>
-    <p class="dim">${(r.timeMs / 1000).toFixed(1)}s · ${r.reason.replace(/_/g, ' ')}</p>
-    <div class="scroll"><table class="grid"><thead><tr><th>Employee</th><th>HP</th><th>Damage</th><th>Healing</th><th>Prevented</th><th>Kills</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
-    ${recent.length ? `<ul class="plain">${recent.map((l) => `<li>${esc(l.text)}</li>`).join('')}</ul>` : ''}
-    <p class="small dim">Rewards, healthcare and XP have been applied. Check Personnel for level-ups.</p>
-    <button class="primary" data-act="continue-report">Continue ▸</button></div>`;
+  const levelUps = pendingCount(run.company);
+  return `<div class="floor report"><h2>${r.outcome === 'victory' ? '✅ Meeting adjourned — victory' : '❌ Defeat'} <span class="dim small">${(r.timeMs / 1000).toFixed(1)}s</span></h2>
+    ${highlights.length ? `<div class="highlights">${highlights.map((h) => `<div>${h}</div>`).join('')}</div>` : ''}
+    ${kos.length ? `<p class="warn-t small">Knocked out: ${kos.map((u) => esc(u.name)).join(', ')}.</p>` : ''}
+    <div class="scroll"><table class="grid recap"><thead><tr><th>Employee</th><th>HP left</th><th>Damage</th><th>Healing</th><th>Blocked</th><th>Takedowns</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${recent.length ? `<ul class="plain small">${recent.map((l) => `<li>${esc(l.text)}</li>`).join('')}</ul>` : ''}
+    ${levelUps ? `<p class="note">${levelUps} level-up choice${levelUps > 1 ? 's' : ''} waiting in <button class="linkish" data-act="tab" data-arg="team">Team</button>.</p>` : ''}
+</div>`;
 }
 function logView(run: RunState): string {
   return `<div class="log">${[...run.log].reverse().map((l) => `<div><span class="dim">F${l.floor}</span> ${esc(l.text)}</div>`).join('') || '<p class="dim">Nothing yet.</p>'}</div>`;
@@ -788,6 +930,11 @@ function settingsDialog(s: Settings): string {
         ${chk('muted', 'Mute everything')}
         <button data-act="sound-test">Test sound</button> <span class="dim small">Music: coming later.</span>
       </fieldset>
+      <fieldset><legend>Gameplay</legend>
+        ${chk('autoContinue', 'Auto-continue after a win (skip the "See report" click)')}
+        ${chk('leaveCheck', 'Remind me about unspent upgrades and payday before leaving a floor')}
+        <p class="dim small">Battle shortcuts: Space pause · 1 / 2 / 3 speed · I instant · Enter continue. Your last speed is remembered.</p>
+      </fieldset>
       <fieldset><legend>Janet's tips</legend>
         ${chk('hints', 'Show tips the first time something new happens')}
         <button data-act="hints-reset">Show all tips again</button>
@@ -796,7 +943,11 @@ function settingsDialog(s: Settings): string {
     </div></div></div>`;
 }
 
-function endView(run: RunState): string {
+function rarityIdx(id: string | null | undefined): number {
+  return ['common', 'uncommon', 'rare', 'legendary', 'mythic'].indexOf(id ? GEAR.get(id)?.rarity ?? '' : '');
+}
+
+function endView(run: RunState, fights: FightLog[]): string {
   const s = run.stats;
   const won = run.phase === 'victory';
   const why = won ? null : defeatExplanation(run);
@@ -804,8 +955,10 @@ function endView(run: RunState): string {
     <p>${won ? 'You overruled the Board of Directors on floor 50.' : esc(why!.headline)}</p>
     ${why && why.details.length ? `<div class="explain"><strong>What happened</strong><ul>${why.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
     ${why && why.tips.length ? `<div class="explain tips"><strong>Janet's notes for next time</strong><ul>${why.tips.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
+    <div class="end-grid"><div>
     <dl class="kv"><dt>Floor reached</dt><dd>${run.company.floor}</dd><dt>Fights won</dt><dd>${s.battlesWon} (${s.elitesWon} elite, ${s.bossesWon} boss)</dd><dt>Final cash</dt><dd>${money(run.company.ledger.balance)}</dd><dt>Staff</dt><dd>${run.company.employees.length} employed, ${run.company.alumni.length} former</dd></dl>
-    ${won && !run.endless ? `<p>Your win is recorded. Retire as a legend, or keep the company going in <strong>Corporate Expansion</strong> (floor 51+, no end, caps unchanged).</p><button class="primary" data-act="expand">Corporate Expansion ▸</button> <button data-act="retire">Retire</button>` : `<button class="primary" data-act="menu">Back to menu</button>`}
+    ${staffSummary(run)}</div>${runTimeline(run, fights)}</div>
+    ${won && !run.endless ? `<p>Your win is recorded. Retire as a legend, or keep the company going in <strong>Corporate Expansion</strong> (floor 51+, no end, caps unchanged).</p><button class="primary" data-act="expand">Corporate Expansion ▸</button> <button data-act="retire">Retire</button>` : (run.phase === 'victory' ? `<button class="primary" data-act="menu">Back to menu</button>` : '')}
     ${run.endless && run.phase === 'gameOver' ? '<p class="ok-t">Your standard victory stays on the record.</p>' : ''}</div>`;
 }
 function humanReason(r?: string): string {
