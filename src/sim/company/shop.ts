@@ -15,6 +15,8 @@ import { ASSETS, companyMeta, ECONOMY, POLICIES, policyConflicts, assetTags } fr
 import { addGear } from './gear';
 import { actScaleBp, canSpendOptional } from './finance';
 import { generateProcedural, generateUnique, hireCost, type Employee } from './employee';
+import { isAvailable } from './availability';
+import { availableTraits } from './recruit';
 import { hire } from './recruit';
 import { DEPARTMENTS } from './employee';
 
@@ -73,7 +75,7 @@ function pickGear(rng: Rng, c: Company, taken: Set<string>, unlock: UnlockFilter
   const owned = new Set(c.gear.map((g) => g.defId));
   const eligible = (r: R4) =>
     [...GEAR.values()]
-      .filter((g) => g.rarity === r && !owned.has(g.id) && !taken.has(g.id) && (unlock.gear?.(g.id) ?? true))
+      .filter((g) => g.rarity === r && !owned.has(g.id) && !taken.has(g.id) && (unlock.gear?.(g.id) ?? true) && isAvailable(c, g.id))
       .map((g) => g.id)
       .sort();
   const rarity = rng.weighted([...RARITIES].filter((r) => eligible(r).length > 0), (r) => weights[r]);
@@ -84,7 +86,7 @@ function pickGear(rng: Rng, c: Company, taken: Set<string>, unlock: UnlockFilter
 function pickAsset(rng: Rng, c: Company, taken: Set<string>, unlock: UnlockFilter): string | null {
   const weights = rarityWeights(c);
   const eligible = (r: R4) =>
-    [...ASSETS.values()].filter((a) => a.rarity === r && !c.assets.includes(a.id) && !taken.has(a.id) && (unlock.assets?.(a.id) ?? true)).map((a) => a.id).sort();
+    [...ASSETS.values()].filter((a) => a.rarity === r && !c.assets.includes(a.id) && !taken.has(a.id) && (unlock.assets?.(a.id) ?? true) && isAvailable(c, a.id)).map((a) => a.id).sort();
   const rarity = rng.weighted([...RARITIES].filter((r) => eligible(r).length > 0), (r) => weights[r]);
   return rarity ? rng.pick(eligible(rarity)) : null;
 }
@@ -118,7 +120,7 @@ export function openPolicyVendor(c: Company, shopId: string, unlock: UnlockFilte
   if (c.shop?.shopId === shopId) return c;
   const r = withStream(c.rng, 'shop', (rng) => {
     const eligible = [...POLICIES.values()]
-      .filter((p) => !p.primaryHealthPlan && !policyConflicts(c.policies, p.id) && (unlock.policies?.(p.id) ?? true))
+      .filter((p) => !p.primaryHealthPlan && !policyConflicts(c.policies, p.id) && (unlock.policies?.(p.id) ?? true) && isAvailable(c, p.id))
       .map((p) => p.id)
       .sort();
     return rng.sample(eligible, 2);
@@ -203,7 +205,7 @@ export function grantPolicy(c: Company, policyId: string, unlock: UnlockFilter =
   const def = POLICIES.get(policyId);
   if (!def || def.primaryHealthPlan || policyConflicts(c.policies, policyId)) {
     const r = withStream(c.rng, 'events', (rng) => {
-      const pool = [...POLICIES.values()].filter((p) => !p.primaryHealthPlan && !policyConflicts(c.policies, p.id) && (unlock.policies?.(p.id) ?? true)).map((p) => p.id).sort();
+      const pool = [...POLICIES.values()].filter((p) => !p.primaryHealthPlan && !policyConflicts(c.policies, p.id) && (unlock.policies?.(p.id) ?? true) && isAvailable(c, p.id)).map((p) => p.id).sort();
       return pool.length ? rng.pick(pool) : null;
     });
     next = { ...c, rng: r.bank };
@@ -250,8 +252,8 @@ export function openAgency(c: Company, agencyId: string): Company {
     const seq = next.seq.employee;
     const r = withStream(next.rng, 'recruitment', (rng) => {
       const cos = withStream(next.rng, 'cosmetic', (cosmetic) => {
-        const ctx = { rng, cosmetic, act: Math.min(10, next.act + Math.ceil(developed / 2)), floor: next.floor, idSeq: seq } as Parameters<typeof generateProcedural>[0];
-        const uniques = [...UNIQUES.keys()].filter((u) => !next.uniquesConsumed.includes(u) && !candidates.some((x) => x.uniqueId === u)).sort();
+        const ctx = { rng, cosmetic, act: Math.min(10, next.act + Math.ceil(developed / 2)), floor: next.floor, idSeq: seq, traitPool: availableTraits(next) } as Parameters<typeof generateProcedural>[0];
+        const uniques = [...UNIQUES.keys()].filter((u) => !next.uniquesConsumed.includes(u) && !candidates.some((x) => x.uniqueId === u) && isAvailable(next, u)).sort();
         if (uniques.length && rng.chanceBp(uniqueChanceBp(next))) return generateUnique(rng.pick(uniques), ctx);
         if (diverse) {
           const free = DEPARTMENTS.filter((d) => !usedDepts.has(d));

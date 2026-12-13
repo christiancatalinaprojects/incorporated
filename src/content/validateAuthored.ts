@@ -11,6 +11,8 @@ import eliteData from '../../content/authored/elites.v1.json';
 import eliteSeeds from '../../content/seeds/elites.json';
 import artManifest from '../../content/art/manifest.v1.json';
 import artProvenance from '../../content/art/provenance.v1.json';
+import metaConfig from '../../content/config/meta.v1.json';
+import achievementList from '../../content/authored/achievements.v1.json';
 import { z } from 'zod';
 import { STAT_KEYS } from '../sim/combat/stats';
 import { WEAPONS, UNARMED } from '../sim/combat/weapons';
@@ -169,6 +171,7 @@ export function validateAuthored(): string[] {
   errors.push(...validateEvents());
   errors.push(...validateBossesAndElites());
   errors.push(...validateArtManifest());
+  errors.push(...validateMeta());
   for (const b of BOSSES) if (!GEAR.get(b.mythic) || GEAR.get(b.mythic)!.rarity !== 'mythic') errors.push(`${b.id}: mythic ${b.mythic} missing`);
   return errors;
 }
@@ -315,5 +318,33 @@ export function validateArtManifest(manifest = artManifest as { parts: Record<st
     if (!prov) errors.push(`art ${key}: no provenance record for ${part.file}`);
     else if (!prov.author || !['original', 'licensed', 'commissioned'].includes(prov.license)) errors.push(`art ${key}: provenance must name an author and an original/licensed/commissioned license`);
   }
+  return errors;
+}
+
+// ---------------------------------------------------------------- meta (M7)
+
+const SUMMARY_FIELDS = new Set(['floor', 'cleared', 'victory', 'endlessFloor', 'tier', 'modifiers', 'daily', 'spec', 'bossesWon', 'elitesWon', 'battlesWon', 'incidents', 'staffEnd', 'peakStaff', 'hires', 'uniquesRecruited', 'fired', 'loans', 'directors', 'masteryV', 'mythics', 'departmentsEnd', 'cash', 'skills', 'policies', 'assets', 'maxedItems', 'profile.runs', 'profile.bosses', 'profile.alumni', 'profile.research']);
+
+/** Achievements reference real summary fields and cosmetics; research gates name real achievements; tiers are 1..10. */
+export function validateMeta(): string[] {
+  const errors: string[] = [];
+  const cos = new Set((metaConfig.cosmetics as Array<{ id: string }>).map((c) => c.id));
+  const ach = achievementList.achievements as Array<{ id: string; when: Array<{ field: string; op: string }>; cosmetic?: string; reputation: number }>;
+  const ids = new Set<string>();
+  for (const a of ach) {
+    if (ids.has(a.id)) errors.push(`achievement ${a.id}: duplicate`);
+    ids.add(a.id);
+    if (!a.when.length) errors.push(`achievement ${a.id}: no condition`);
+    for (const w of a.when) {
+      if (!SUMMARY_FIELDS.has(w.field)) errors.push(`achievement ${a.id}: unknown field ${w.field}`);
+      if (!['gte', 'lte', 'eq'].includes(w.op)) errors.push(`achievement ${a.id}: bad op ${w.op}`);
+    }
+    if (a.cosmetic && !cos.has(a.cosmetic)) errors.push(`achievement ${a.id}: unknown cosmetic ${a.cosmetic}`);
+    if (!Number.isInteger(a.reputation) || a.reputation <= 0) errors.push(`achievement ${a.id}: reputation must be positive`);
+  }
+  for (const [node, a] of Object.entries(metaConfig.researchAchievementGates as Record<string, string>)) if (!ids.has(a)) errors.push(`research gate ${node}: unknown achievement ${a}`);
+  const tiers = (metaConfig.tiers as Array<{ tier: number }>).map((t) => t.tier);
+  if (tiers.join(',') !== '1,2,3,4,5,6,7,8,9,10') errors.push('difficulty tiers must be 1..10');
+  for (const id of metaConfig.initialCosmetics) if (!cos.has(id)) errors.push(`initial cosmetic ${id} unknown`);
   return errors;
 }

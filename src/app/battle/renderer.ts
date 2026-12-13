@@ -50,6 +50,8 @@ interface Floater {
 export interface RenderOptions {
   showAllNumbers: boolean;
   reducedMotion: boolean;
+  /** Office theme cosmetic (wall, floor colours); presentation only. */
+  office?: [string, string];
 }
 
 export class BattleRenderer {
@@ -154,16 +156,19 @@ export class BattleRenderer {
     if (this.floaters.length > 60) this.floaters.shift();
   }
 
+  private office: [string, string] | undefined;
+
   draw(b: Battle, opts: RenderOptions): void {
+    this.office = opts.office;
     const c = this.ctx;
     // Backdrop: placeholder "Startup Incubator" office.
-    c.fillStyle = '#d8dee6';
+    c.fillStyle = this.office?.[0] ?? '#d8dee6';
     c.fillRect(0, 0, VIEW_W, VIEW_H);
     c.fillStyle = '#c3ccd6';
     for (let i = 0; i < 9; i++) c.fillRect(40 + i * 140, 60, 90, 120); // windows
     c.fillStyle = '#a6b1bd';
     c.fillRect(0, GROUND_TOP - 30, VIEW_W, 30); // back wall trim
-    c.fillStyle = '#9aa5a1';
+    c.fillStyle = this.office?.[1] ?? '#9aa5a1';
     c.fillRect(0, GROUND_TOP - 10, VIEW_W, VIEW_H - GROUND_TOP + 10); // carpet
     c.strokeStyle = 'rgba(0,0,0,0.06)';
     for (let x = 0; x < VIEW_W; x += 40) {

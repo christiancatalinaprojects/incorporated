@@ -7,6 +7,9 @@ import { Rng, withStream } from '../core/rng';
 import { GEAR } from './content';
 import { createCompany, type Company } from './company';
 import { ECONOMY, companyMeta } from './corporate';
+import { isAvailable, type RunRulesOnCompany } from './availability';
+import { workforceCapOf } from './company';
+import { applyBp } from '../core/fixed';
 import { PROGRESSION } from './content';
 import { applyXp } from './progression';
 import { addGear, equip } from './gear';
@@ -28,17 +31,19 @@ export function startConfig(spec: string): StartCfg {
   return cfg;
 }
 
-export function emptyStart(spec: string, seed: number, name = 'New Company'): Company {
+export function emptyStart(spec: string, seed: number, name = 'New Company', rules?: { company: RunRulesOnCompany; startFundsBp: number }): Company {
   const cfg = startConfig(spec);
-  return createCompany({
-    name, management: spec, healthPlan: cfg.healthPlan, seed, startFunds: cfg.funds * 100,
+  const funds = rules ? Math.max(0, applyBp(cfg.funds * 100, 10000 + rules.startFundsBp)) : cfg.funds * 100;
+  const c = createCompany({
+    name, management: spec, healthPlan: cfg.healthPlan, seed, startFunds: funds,
     workforceCap: cfg.workforceCap, payrollCapacity: cfg.payrollCapacity * 100,
   });
+  return rules ? { ...c, rules: rules.company } : c;
 }
 
 /** Three randomized starting team options (each a list of candidates); a unique can rarely appear. */
-export function startingTeamOptions(spec: string, seed: number): { company: Company; options: Employee[][] } {
-  let c = emptyStart(spec, seed);
+export function startingTeamOptions(spec: string, seed: number, rules?: { company: RunRulesOnCompany; startFundsBp: number }): { company: Company; options: Employee[][] } {
+  let c = emptyStart(spec, seed, 'New Company', rules);
   const cfg = startConfig(spec);
   const options: Employee[][] = [];
   for (let o = 0; o < ECONOMY.startingTeamOptions; o++) {
@@ -53,11 +58,13 @@ export function startingTeamOptions(spec: string, seed: number): { company: Comp
       return order;
     });
     c = { ...c, rng: plan.bank };
-    for (let i = 0; i < cfg.employees; i++) {
+    // A start never exceeds the run's workforce cap (challenge modifiers can lower it).
+    const teamSize = Math.min(cfg.employees, workforceCapOf(c));
+    for (let i = 0; i < teamSize; i++) {
       const roll = withStream(c.rng, 'recruitment', (rng) => rng.chanceBp(Math.floor(uniqueChanceBp(c) / 2)));
       c = { ...c, rng: roll.bank };
       const taken = new Set([...options.flat(), ...team].map((e) => e.uniqueId).filter(Boolean));
-      const uniques = [...UNIQUES.keys()].filter((u) => !taken.has(u)).sort();
+      const uniques = [...UNIQUES.keys()].filter((u) => !taken.has(u) && isAvailable(c, u)).sort();
       // D-070 Nepotist: one starting option always includes a unique (option A's first seat).
       const guaranteed = o === 0 && i === 0 && companyMeta(c, 'startUniqueGuaranteed') > 0;
       if ((roll.value || guaranteed) && uniques.length && i === 0) {
@@ -81,7 +88,7 @@ export function startingTeamOptions(spec: string, seed: number): { company: Comp
 /** Commit a starting team: hire for free and give each employee a common starter weapon. */
 export function commitStart(c: Company, team: Employee[]): Company {
   let next = c;
-  const commons = [...GEAR.values()].filter((g) => g.slot === 'weapon' && g.rarity === ECONOMY.starterWeaponRarity).map((g) => g.id).sort();
+  const commons = [...GEAR.values()].filter((g) => g.slot === 'weapon' && g.rarity === ECONOMY.starterWeaponRarity && isAvailable(c, g.id)).map((g) => g.id).sort();
   for (const e of team) {
     const h = hire(next, e, { free: true });
     if (!h.ok) throw new Error(`starting hire failed: ${h.reason}`);
@@ -107,7 +114,7 @@ export function commitStart(c: Company, team: Employee[]): Company {
   return next;
 }
 
-export function quickStart(spec: string, seed: number, option = 0): Company {
-  const { company, options } = startingTeamOptions(spec, seed);
+export function quickStart(spec: string, seed: number, option = 0, rules?: { company: RunRulesOnCompany; startFundsBp: number }): Company {
+  const { company, options } = startingTeamOptions(spec, seed, rules);
   return commitStart(company, options[option]!);
 }

@@ -8,6 +8,7 @@
 import { Rng } from '../core/rng';
 import envSeeds from '../../../content/seeds/environments.json';
 import { ARCHETYPES, BOSSES, RUN } from './enemies';
+import { META } from '../meta/catalog';
 
 export type FloorType = 'combat' | 'elite' | 'shop' | 'event' | 'agency' | 'maintenance' | 'policyVendor' | 'boss';
 
@@ -23,6 +24,8 @@ export interface ActPlan {
   environment: string;
   bossId: string;
   repeat: number; // how many times this boss concept appeared before (rematch enhancement, M5)
+  /** Endless (META-003): a second boss concept joining this act's boss meeting. */
+  comboBossId?: string | null;
   floors: FloorPlan[];
 }
 
@@ -37,13 +40,15 @@ export function environmentForAct(act: number): string {
 /** Boss for an act: the Board at 50; otherwise prefer concepts not yet seen this run (all 13 reachable, OPEN-09). */
 export function chooseBoss(rng: Rng, act: number, seen: readonly string[]): { bossId: string; repeat: number } {
   if (act === 10) return { bossId: FINAL_BOSS, repeat: seen.filter((s) => s === FINAL_BOSS).length };
-  const fresh = REGULAR_BOSSES.filter((b) => !seen.includes(b));
-  const pool = fresh.length ? fresh : REGULAR_BOSSES;
+  // Endless (act 11+): every concept, the Board included, can return as a rematch.
+  const roster = act > 10 ? [...REGULAR_BOSSES, FINAL_BOSS].sort() : REGULAR_BOSSES;
+  const fresh = roster.filter((b) => !seen.includes(b));
+  const pool = fresh.length ? fresh : roster;
   const bossId = rng.pick(pool);
   return { bossId, repeat: seen.filter((s) => s === bossId).length };
 }
 
-export function generateAct(rng: Rng, act: number, seenBosses: readonly string[]): ActPlan {
+export function generateAct(rng: Rng, act: number, seenBosses: readonly string[], eliteBonusBp = 0): ActPlan {
   const L = RUN.layout;
   const env = environmentForAct(act);
   const archetypes = [...ARCHETYPES.values()].filter((a) => a.environment === env).map((a) => a.id).sort();
@@ -71,7 +76,7 @@ export function generateAct(rng: Rng, act: number, seenBosses: readonly string[]
   types[flexSlot] = rng.weighted(Object.keys(fw).sort() as FloorType[], (t) => fw[t]!)!;
   // Mandatory elite replaces one required combat from the configured act onward.
   const combatSlots = types.map((t, i) => (t === 'combat' ? i : -1)).filter((i) => i >= 0);
-  if (act >= L.mandatoryEliteFromAct && rng.chanceBp(L.mandatoryEliteChanceBp)) types[combatSlots[combatSlots.length - 1]!] = 'elite';
+  if (act >= L.mandatoryEliteFromAct && rng.chanceBp(L.mandatoryEliteChanceBp + eliteBonusBp)) types[combatSlots[combatSlots.length - 1]!] = 'elite';
   return finish(types);
 
   function finish(types: FloorType[]): ActPlan {
@@ -84,13 +89,17 @@ export function generateAct(rng: Rng, act: number, seenBosses: readonly string[]
       optionalElite: null,
     }));
     // Optional elite (D-058: roughly every other act) attached to a non-boss floor.
-    if (act >= L.optionalEliteFromAct && rng.chanceBp(L.optionalEliteChanceBp)) {
+    if (act >= L.optionalEliteFromAct && rng.chanceBp(L.optionalEliteChanceBp + eliteBonusBp)) {
       const host = floors[1 + rng.int(3)]!;
       host.optionalElite = pickArch(used);
-  }
-  const boss = chooseBoss(rng, act, seenBosses);
-  floors.push({ floor: firstFloor + 4, type: 'boss', archetypeId: pickArch(used), optionalElite: null });
-  return { act, environment: env, bossId: boss.bossId, repeat: boss.repeat, floors };
+    }
+    const boss = chooseBoss(rng, act, seenBosses);
+    floors.push({ floor: firstFloor + 4, type: 'boss', archetypeId: pickArch(used), optionalElite: null });
+    // Endless boss combinations (META-003): from the configured act, every other boss meeting adds a second concept.
+    const E = META.endless;
+    let comboBossId: string | null = null;
+    if (act >= E.comboFromAct && (act - E.comboFromAct) % E.comboEveryActs === 0) comboBossId = rng.pick(REGULAR_BOSSES.filter((b) => b !== boss.bossId));
+    return { act, environment: env, bossId: boss.bossId, repeat: boss.repeat, floors, comboBossId };
   }
 }
 
@@ -102,6 +111,6 @@ export function validateAct(plan: ActPlan): string[] {
   if (pre.filter((f) => f.type === 'combat' || f.type === 'elite').length < 2) errors.push('needs ≥2 combat floors before the boss');
   if (!pre.some((f) => f.type === 'shop')) errors.push('needs ≥1 shop');
   if (plan.act === 10 && plan.bossId !== FINAL_BOSS) errors.push('act 10 boss must be the Board of Directors');
-  if (plan.act !== 10 && plan.bossId === FINAL_BOSS) errors.push('Board of Directors only at floor 50 in a standard run');
+  if (plan.act < 10 && plan.bossId === FINAL_BOSS) errors.push('Board of Directors only at floor 50 in a standard run');
   return errors;
 }

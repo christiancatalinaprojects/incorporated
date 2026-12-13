@@ -1,0 +1,865 @@
+{
+ "version": "achievements-1",
+ "status": "M7 first pass (D-086). Names/copy placeholder for director review; rewards TUNABLE.",
+ "achievements": [
+  {
+   "id": "ACH-FLOOR-5",
+   "name": "First Promotion",
+   "text": "Clear the first boss (floor 5).",
+   "when": [
+    {
+     "field": "floor",
+     "op": "gte",
+     "value": 6
+    }
+   ],
+   "reputation": 10,
+   "hidden": false
+  },
+  {
+   "id": "ACH-FLOOR-10",
+   "name": "Corner Office",
+   "text": "Reach floor 10.",
+   "when": [
+    {
+     "field": "floor",
+     "op": "gte",
+     "value": 10
+    }
+   ],
+   "reputation": 15,
+   "hidden": false
+  },
+  {
+   "id": "ACH-FLOOR-25",
+   "name": "Middle Management",
+   "text": "Reach floor 25.",
+   "when": [
+    {
+     "field": "floor",
+     "op": "gte",
+     "value": 25
+    }
+   ],
+   "reputation": 25,
+   "hidden": false
+  },
+  {
+   "id": "ACH-FLOOR-40",
+   "name": "Executive Track",
+   "text": "Reach floor 40.",
+   "when": [
+    {
+     "field": "floor",
+     "op": "gte",
+     "value": 40
+    }
+   ],
+   "reputation": 35,
+   "hidden": false
+  },
+  {
+   "id": "ACH-VICTORY",
+   "name": "Hostile Takeover Complete",
+   "text": "Defeat the Board of Directors.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    }
+   ],
+   "reputation": 60,
+   "hidden": false,
+   "cosmetic": "COS-PLATE-06"
+  },
+  {
+   "id": "ACH-ENDLESS-60",
+   "name": "Corporate Expansion",
+   "text": "Reach floor 60 in Corporate Expansion.",
+   "when": [
+    {
+     "field": "endlessFloor",
+     "op": "gte",
+     "value": 60
+    }
+   ],
+   "reputation": 40,
+   "hidden": false
+  },
+  {
+   "id": "ACH-ENDLESS-75",
+   "name": "Conglomerate",
+   "text": "Reach floor 75 in Corporate Expansion.",
+   "when": [
+    {
+     "field": "endlessFloor",
+     "op": "gte",
+     "value": 75
+    }
+   ],
+   "reputation": 60,
+   "hidden": false
+  },
+  {
+   "id": "ACH-ENDLESS-100",
+   "name": "Too Big to Fail",
+   "text": "Reach floor 100 in Corporate Expansion.",
+   "when": [
+    {
+     "field": "endlessFloor",
+     "op": "gte",
+     "value": 100
+    }
+   ],
+   "reputation": 100,
+   "hidden": true,
+   "cosmetic": "COS-COLOR-08"
+  },
+  {
+   "id": "ACH-BOSSES-5",
+   "name": "Boss Fight Club",
+   "text": "Defeat 5 bosses in one run.",
+   "when": [
+    {
+     "field": "bossesWon",
+     "op": "gte",
+     "value": 5
+    }
+   ],
+   "reputation": 25,
+   "hidden": false
+  },
+  {
+   "id": "ACH-ELITES-3",
+   "name": "Elite Performer",
+   "text": "Defeat 3 elite squads in one run.",
+   "when": [
+    {
+     "field": "elitesWon",
+     "op": "gte",
+     "value": 3
+    }
+   ],
+   "reputation": 25,
+   "hidden": false
+  },
+  {
+   "id": "ACH-ELITES-6",
+   "name": "Headhunter",
+   "text": "Defeat 6 elite squads in one run.",
+   "when": [
+    {
+     "field": "elitesWon",
+     "op": "gte",
+     "value": 6
+    }
+   ],
+   "reputation": 40,
+   "hidden": false
+  },
+  {
+   "id": "ACH-BATTLES-30",
+   "name": "Seasoned Negotiator",
+   "text": "Win 30 fights in one run.",
+   "when": [
+    {
+     "field": "battlesWon",
+     "op": "gte",
+     "value": 30
+    }
+   ],
+   "reputation": 30,
+   "hidden": false
+  },
+  {
+   "id": "ACH-TIER-2",
+   "name": "Off Probation",
+   "text": "Win a run on difficulty tier 2 or higher.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "tier",
+     "op": "gte",
+     "value": 2
+    }
+   ],
+   "reputation": 36,
+   "hidden": false
+  },
+  {
+   "id": "ACH-TIER-4",
+   "name": "Overtime Survivor",
+   "text": "Win a run on difficulty tier 4 or higher.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "tier",
+     "op": "gte",
+     "value": 4
+    }
+   ],
+   "reputation": 52,
+   "hidden": false,
+   "cosmetic": "COS-COLOR-04"
+  },
+  {
+   "id": "ACH-TIER-6",
+   "name": "Budget Hawk",
+   "text": "Win a run on difficulty tier 6 or higher.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "tier",
+     "op": "gte",
+     "value": 6
+    }
+   ],
+   "reputation": 68,
+   "hidden": false,
+   "cosmetic": "COS-OFFICE-05"
+  },
+  {
+   "id": "ACH-TIER-8",
+   "name": "Raider",
+   "text": "Win a run on difficulty tier 8 or higher.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "tier",
+     "op": "gte",
+     "value": 8
+    }
+   ],
+   "reputation": 84,
+   "hidden": false,
+   "cosmetic": "COS-COLOR-02"
+  },
+  {
+   "id": "ACH-TIER-10",
+   "name": "Maximum Liability",
+   "text": "Win a run on difficulty tier 10 or higher.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "tier",
+     "op": "gte",
+     "value": 10
+    }
+   ],
+   "reputation": 100,
+   "hidden": false,
+   "cosmetic": "COS-COLOR-05"
+  },
+  {
+   "id": "ACH-SKELETON",
+   "name": "Skeleton Crew",
+   "text": "Win with 3 or fewer employees.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "staffEnd",
+     "op": "lte",
+     "value": 3
+    }
+   ],
+   "reputation": 50,
+   "hidden": false
+  },
+  {
+   "id": "ACH-FULL-HOUSE",
+   "name": "Full House",
+   "text": "Employ 8 people at once.",
+   "when": [
+    {
+     "field": "peakStaff",
+     "op": "gte",
+     "value": 8
+    }
+   ],
+   "reputation": 20,
+   "hidden": false
+  },
+  {
+   "id": "ACH-MONO",
+   "name": "Department Store",
+   "text": "Reach floor 15 with every employee in the same department.",
+   "when": [
+    {
+     "field": "floor",
+     "op": "gte",
+     "value": 15
+    },
+    {
+     "field": "departmentsEnd",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "staffEnd",
+     "op": "gte",
+     "value": 3
+    }
+   ],
+   "reputation": 40,
+   "hidden": true
+  },
+  {
+   "id": "ACH-DIVERSE",
+   "name": "Cross-Functional",
+   "text": "Have all six departments on staff at once.",
+   "when": [
+    {
+     "field": "departmentsEnd",
+     "op": "eq",
+     "value": 6
+    }
+   ],
+   "reputation": 20,
+   "hidden": false
+  },
+  {
+   "id": "ACH-DIRECTORS-3",
+   "name": "C-Suite",
+   "text": "Have 3 Directors at once.",
+   "when": [
+    {
+     "field": "directors",
+     "op": "gte",
+     "value": 3
+    }
+   ],
+   "reputation": 30,
+   "hidden": false
+  },
+  {
+   "id": "ACH-MASTERY",
+   "name": "Mastery V",
+   "text": "Raise an employee to Mastery V.",
+   "when": [
+    {
+     "field": "masteryV",
+     "op": "gte",
+     "value": 1
+    }
+   ],
+   "reputation": 40,
+   "hidden": false
+  },
+  {
+   "id": "ACH-MYTHIC",
+   "name": "Spoils of War",
+   "text": "Own a Mythic item.",
+   "when": [
+    {
+     "field": "mythics",
+     "op": "gte",
+     "value": 1
+    }
+   ],
+   "reputation": 25,
+   "hidden": false
+  },
+  {
+   "id": "ACH-MYTHIC-3",
+   "name": "Trophy Case",
+   "text": "Own 3 Mythic items in one run.",
+   "when": [
+    {
+     "field": "mythics",
+     "op": "gte",
+     "value": 3
+    }
+   ],
+   "reputation": 50,
+   "hidden": true
+  },
+  {
+   "id": "ACH-UNIQUE-1",
+   "name": "Famous Hire",
+   "text": "Recruit a unique employee.",
+   "when": [
+    {
+     "field": "uniquesRecruited",
+     "op": "gte",
+     "value": 1
+    }
+   ],
+   "reputation": 15,
+   "hidden": false
+  },
+  {
+   "id": "ACH-UNIQUE-5",
+   "name": "Star-Studded",
+   "text": "Recruit 5 unique employees in one run.",
+   "when": [
+    {
+     "field": "uniquesRecruited",
+     "op": "gte",
+     "value": 5
+    }
+   ],
+   "reputation": 40,
+   "hidden": false
+  },
+  {
+   "id": "ACH-RICH",
+   "name": "Cash Reserves",
+   "text": "End a run with $5,000 or more.",
+   "when": [
+    {
+     "field": "cash",
+     "op": "gte",
+     "value": 5000
+    }
+   ],
+   "reputation": 25,
+   "hidden": false
+  },
+  {
+   "id": "ACH-BROKE-WIN",
+   "name": "Running on Fumes",
+   "text": "Win with less than $50 left.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "cash",
+     "op": "lte",
+     "value": 50
+    }
+   ],
+   "reputation": 40,
+   "hidden": true
+  },
+  {
+   "id": "ACH-NO-FIRE",
+   "name": "People Person",
+   "text": "Win without firing anyone.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "fired",
+     "op": "eq",
+     "value": 0
+    }
+   ],
+   "reputation": 30,
+   "hidden": false
+  },
+  {
+   "id": "ACH-LOANS",
+   "name": "Leveraged",
+   "text": "Take 3 loans in one run.",
+   "when": [
+    {
+     "field": "loans",
+     "op": "gte",
+     "value": 3
+    }
+   ],
+   "reputation": 15,
+   "hidden": true
+  },
+  {
+   "id": "ACH-POLICIES-8",
+   "name": "Red Tape",
+   "text": "Hold 8 policies at once.",
+   "when": [
+    {
+     "field": "policies",
+     "op": "gte",
+     "value": 8
+    }
+   ],
+   "reputation": 20,
+   "hidden": false
+  },
+  {
+   "id": "ACH-ASSETS-15",
+   "name": "Real Estate Mogul",
+   "text": "Own 15 assets at once.",
+   "when": [
+    {
+     "field": "assets",
+     "op": "gte",
+     "value": 15
+    }
+   ],
+   "reputation": 20,
+   "hidden": false
+  },
+  {
+   "id": "ACH-SKILLS-20",
+   "name": "MBA",
+   "text": "Learn 20 management skills in one run.",
+   "when": [
+    {
+     "field": "skills",
+     "op": "gte",
+     "value": 20
+    }
+   ],
+   "reputation": 25,
+   "hidden": false
+  },
+  {
+   "id": "ACH-UPGRADES",
+   "name": "Fully Loaded",
+   "text": "Own 3 items upgraded to +3.",
+   "when": [
+    {
+     "field": "maxedItems",
+     "op": "gte",
+     "value": 3
+    }
+   ],
+   "reputation": 25,
+   "hidden": false
+  },
+  {
+   "id": "ACH-INCIDENTS-5",
+   "name": "Lawsuit Magnet",
+   "text": "Survive 5 incidents in one run.",
+   "when": [
+    {
+     "field": "incidents",
+     "op": "gte",
+     "value": 5
+    }
+   ],
+   "reputation": 15,
+   "hidden": true
+  },
+  {
+   "id": "ACH-NO-HIRE",
+   "name": "Founders Only",
+   "text": "Reach floor 20 without hiring anyone.",
+   "when": [
+    {
+     "field": "floor",
+     "op": "gte",
+     "value": 20
+    },
+    {
+     "field": "hires",
+     "op": "eq",
+     "value": 0
+    }
+   ],
+   "reputation": 40,
+   "hidden": true
+  },
+  {
+   "id": "ACH-MODIFIED",
+   "name": "Challenge Accepted",
+   "text": "Clear floor 10 with a challenge modifier on.",
+   "when": [
+    {
+     "field": "floor",
+     "op": "gte",
+     "value": 11
+    },
+    {
+     "field": "modifiers",
+     "op": "gte",
+     "value": 1
+    }
+   ],
+   "reputation": 15,
+   "hidden": false
+  },
+  {
+   "id": "ACH-MODIFIED-WIN",
+   "name": "Against the Odds",
+   "text": "Win with 2 or more challenge modifiers.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "modifiers",
+     "op": "gte",
+     "value": 2
+    }
+   ],
+   "reputation": 60,
+   "hidden": false
+  },
+  {
+   "id": "ACH-DAILY",
+   "name": "Daily Grind",
+   "text": "Finish a daily challenge run (any result).",
+   "when": [
+    {
+     "field": "daily",
+     "op": "eq",
+     "value": 1
+    }
+   ],
+   "reputation": 10,
+   "hidden": false
+  },
+  {
+   "id": "ACH-DAILY-15",
+   "name": "Daily Standup",
+   "text": "Reach floor 15 in a daily challenge.",
+   "when": [
+    {
+     "field": "daily",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "floor",
+     "op": "gte",
+     "value": 15
+    }
+   ],
+   "reputation": 25,
+   "hidden": false
+  },
+  {
+   "id": "ACH-WIN-ENTREPRENEUR",
+   "name": "Serial Founder",
+   "text": "Win as the Entrepreneur.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "spec",
+     "op": "eq",
+     "value": "SPEC-ENTREPRENEUR"
+    }
+   ],
+   "reputation": 40,
+   "hidden": false,
+   "cosmetic": "COS-OFFICE-03"
+  },
+  {
+   "id": "ACH-WIN-PEOPLE-PERSON",
+   "name": "Culture Fit",
+   "text": "Win as the People Person.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "spec",
+     "op": "eq",
+     "value": "SPEC-PEOPLE-PERSON"
+    }
+   ],
+   "reputation": 40,
+   "hidden": false,
+   "cosmetic": "COS-PLATE-05"
+  },
+  {
+   "id": "ACH-WIN-CAPITALIST",
+   "name": "Shareholder Value",
+   "text": "Win as the Capitalist.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "spec",
+     "op": "eq",
+     "value": "SPEC-CAPITALIST"
+    }
+   ],
+   "reputation": 40,
+   "hidden": false,
+   "cosmetic": "COS-COLOR-07"
+  },
+  {
+   "id": "ACH-WIN-MICROMANAGER",
+   "name": "Per My Last Email",
+   "text": "Win as the Micromanager.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "spec",
+     "op": "eq",
+     "value": "SPEC-MICROMANAGER"
+    }
+   ],
+   "reputation": 40,
+   "hidden": false,
+   "cosmetic": "COS-PLATE-02"
+  },
+  {
+   "id": "ACH-WIN-NEPOTIST",
+   "name": "Family Business",
+   "text": "Win as the Nepotist.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "spec",
+     "op": "eq",
+     "value": "SPEC-NEPOTIST"
+    }
+   ],
+   "reputation": 40,
+   "hidden": false,
+   "cosmetic": "COS-PLATE-04"
+  },
+  {
+   "id": "ACH-WIN-INNOVATOR",
+   "name": "Disruptor",
+   "text": "Win as the Innovator.",
+   "when": [
+    {
+     "field": "victory",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "spec",
+     "op": "eq",
+     "value": "SPEC-INNOVATOR"
+    }
+   ],
+   "reputation": 40,
+   "hidden": false,
+   "cosmetic": "COS-OFFICE-04"
+  },
+  {
+   "id": "ACH-RUNS-10",
+   "name": "Ten Fiscal Years",
+   "text": "Play 10 runs.",
+   "when": [
+    {
+     "field": "profile.runs",
+     "op": "gte",
+     "value": 10
+    }
+   ],
+   "reputation": 20,
+   "hidden": false,
+   "cosmetic": "COS-COLOR-03"
+  },
+  {
+   "id": "ACH-RUNS-25",
+   "name": "Lifer",
+   "text": "Play 25 runs.",
+   "when": [
+    {
+     "field": "profile.runs",
+     "op": "gte",
+     "value": 25
+    }
+   ],
+   "reputation": 40,
+   "hidden": false,
+   "cosmetic": "COS-OFFICE-06"
+  },
+  {
+   "id": "ACH-BOSSES-TOTAL-25",
+   "name": "Boss Whisperer",
+   "text": "Defeat 25 bosses in total.",
+   "when": [
+    {
+     "field": "profile.bosses",
+     "op": "gte",
+     "value": 25
+    }
+   ],
+   "reputation": 30,
+   "hidden": false,
+   "cosmetic": "COS-COLOR-06"
+  },
+  {
+   "id": "ACH-ALUMNI-15",
+   "name": "Rolodex",
+   "text": "Discover 15 unique employees across all runs.",
+   "when": [
+    {
+     "field": "profile.alumni",
+     "op": "gte",
+     "value": 15
+    }
+   ],
+   "reputation": 30,
+   "hidden": false,
+   "cosmetic": "COS-PLATE-03"
+  },
+  {
+   "id": "ACH-RESEARCH-10",
+   "name": "Innovation Lab",
+   "text": "Complete 10 research projects.",
+   "when": [
+    {
+     "field": "profile.research",
+     "op": "gte",
+     "value": 10
+    }
+   ],
+   "reputation": 25,
+   "hidden": false,
+   "cosmetic": "COS-OFFICE-02"
+  },
+  {
+   "id": "ACH-RESEARCH-ALL",
+   "name": "Fully Funded",
+   "text": "Complete every research project.",
+   "when": [
+    {
+     "field": "profile.research",
+     "op": "gte",
+     "value": 34
+    }
+   ],
+   "reputation": 80,
+   "hidden": true
+  }
+ ]
+}

@@ -1,0 +1,670 @@
+{
+ "version": "meta-1",
+ "status": "M7 first pass. Structure DELEGATED (D-084..D-087); values TUNABLE toward 25\u201335 runs to unlock everything (D-085).",
+ "initialShareBp": 4000,
+ "reputation": {
+  "perFloor": 3,
+  "perElite": 10,
+  "perBoss": 20,
+  "victory": 100,
+  "perEndlessFloor": 4,
+  "tierBonusBpPerTier": 1000,
+  "dailyCompletion": 10
+ },
+ "researchCosts": [
+  60,
+  90,
+  130,
+  180,
+  240,
+  310,
+  390
+ ],
+ "researchAchievementGates": {
+  "RES-TALENT:7": "ACH-ELITES-3",
+  "RES-RND:6": "ACH-BOSSES-5",
+  "RES-PROCUREMENT:6": "ACH-FLOOR-25",
+  "RES-EXPANSION:6": "ACH-VICTORY"
+ },
+ "research": [
+  {
+   "id": "RES-TALENT",
+   "name": "Talent Acquisition",
+   "text": "New traits and unique recruits.",
+   "categories": [
+    "traits",
+    "uniques"
+   ],
+   "nodes": 7
+  },
+  {
+   "id": "RES-RND",
+   "name": "Research & Development",
+   "text": "New weapons.",
+   "categories": [
+    "weapons"
+   ],
+   "nodes": 6
+  },
+  {
+   "id": "RES-PROCUREMENT",
+   "name": "Procurement",
+   "text": "New outfits and accessories.",
+   "categories": [
+    "outfits",
+    "accessories"
+   ],
+   "nodes": 6
+  },
+  {
+   "id": "RES-GOVERNANCE",
+   "name": "Corporate Governance",
+   "text": "New policies.",
+   "categories": [
+    "policies"
+   ],
+   "nodes": 4
+  },
+  {
+   "id": "RES-EXPANSION",
+   "name": "Business Expansion",
+   "text": "New corporate assets.",
+   "categories": [
+    "assets"
+   ],
+   "nodes": 6
+  },
+  {
+   "id": "RES-BRAND",
+   "name": "Brand Management",
+   "text": "Company colors, nameplates and office themes.",
+   "categories": [
+    "cosmetics"
+   ],
+   "nodes": 5
+  }
+ ],
+ "tiers": [
+  {
+   "tier": 1,
+   "id": "TIER-ORIENTATION",
+   "name": "Orientation",
+   "text": "The standard experience.",
+   "adds": []
+  },
+  {
+   "tier": 2,
+   "id": "TIER-PROBATION",
+   "name": "Probation",
+   "text": "Rivals are 8% tougher and hit 8% harder.",
+   "adds": [
+    {
+     "kind": "enemy",
+     "hpBp": 800,
+     "dmgBp": 800
+    }
+   ]
+  },
+  {
+   "tier": 3,
+   "id": "TIER-PERFORMANCE-REVIEW",
+   "name": "Performance Review",
+   "text": "Shop and vendor prices +10%.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": 1000
+    }
+   ]
+  },
+  {
+   "tier": 4,
+   "id": "TIER-OVERTIME",
+   "name": "Overtime",
+   "text": "Payroll capacity \u221210%.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "payrollCapacityBp",
+     "value": -1000
+    }
+   ]
+  },
+  {
+   "tier": 5,
+   "id": "TIER-CORPORATE-RESTRUCTURING",
+   "name": "Corporate Restructuring",
+   "text": "Rivals another 8% tougher; elites appear more often.",
+   "adds": [
+    {
+     "kind": "enemy",
+     "hpBp": 800,
+     "dmgBp": 800
+    },
+    {
+     "kind": "eliteChance",
+     "bp": 1500
+    }
+   ]
+  },
+  {
+   "tier": 6,
+   "id": "TIER-BUDGET-CUTS",
+   "name": "Budget Cuts",
+   "text": "Battle revenue \u221215%.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": -1500
+    }
+   ]
+  },
+  {
+   "tier": 7,
+   "id": "TIER-HOSTILE-ENVIRONMENT",
+   "name": "Hostile Environment",
+   "text": "Incidents 50% more likely; post-battle recovery \u221220%.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "incidentRiskBp",
+     "value": 5000
+    },
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": -2000
+    }
+   ]
+  },
+  {
+   "tier": 8,
+   "id": "TIER-HOSTILE-TAKEOVER",
+   "name": "Hostile Takeover",
+   "text": "Rivals another 10% tougher; bosses bring one more escort.",
+   "adds": [
+    {
+     "kind": "enemy",
+     "hpBp": 1000,
+     "dmgBp": 1000
+    },
+    {
+     "kind": "escorts",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "tier": 9,
+   "id": "TIER-CORPORATE-CRISIS",
+   "name": "Corporate Crisis",
+   "text": "Starting funds \u221225%; hiring costs +15%.",
+   "adds": [
+    {
+     "kind": "startFunds",
+     "bp": -2500
+    },
+    {
+     "kind": "meta",
+     "key": "hireCostBp",
+     "value": 1500
+    }
+   ]
+  },
+  {
+   "tier": 10,
+   "id": "TIER-MAXIMUM-LIABILITY",
+   "name": "Maximum Liability",
+   "text": "Rivals another 12% tougher; salaries +10%.",
+   "adds": [
+    {
+     "kind": "enemy",
+     "hpBp": 1200,
+     "dmgBp": 1200
+    },
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": 1000
+    }
+   ]
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "MOD-GLASS-CANNON",
+   "name": "Glass Cannon",
+   "sign": "mixed",
+   "text": "Your employees deal +30% damage but have \u221230% max HP.",
+   "adds": [
+    {
+     "kind": "stat",
+     "stat": "damageBp",
+     "op": "flat",
+     "value": 3000
+    },
+    {
+     "kind": "stat",
+     "stat": "maxHp",
+     "op": "pct",
+     "value": -3000
+    }
+   ]
+  },
+  {
+   "id": "MOD-SKELETON-CREW",
+   "name": "Skeleton Crew",
+   "sign": "negative",
+   "text": "Workforce cap \u22122 (minimum 2).",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "workforceCap",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "MOD-TRUST-FUND",
+   "name": "Trust Fund",
+   "sign": "positive",
+   "text": "Starting funds +50%.",
+   "adds": [
+    {
+     "kind": "startFunds",
+     "bp": 5000
+    }
+   ]
+  },
+  {
+   "id": "MOD-HOSTILE-MARKET",
+   "name": "Hostile Market",
+   "sign": "negative",
+   "text": "Rivals +20% HP and damage.",
+   "adds": [
+    {
+     "kind": "enemy",
+     "hpBp": 2000,
+     "dmgBp": 2000
+    }
+   ]
+  },
+  {
+   "id": "MOD-INFLATION",
+   "name": "Inflation",
+   "sign": "negative",
+   "text": "Shop prices +25%.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "shopPriceBp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "id": "MOD-NO-INSURANCE",
+   "name": "No Insurance",
+   "sign": "negative",
+   "text": "Post-battle recovery \u221240%.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "recoveryBp",
+     "value": -4000
+    }
+   ]
+  },
+  {
+   "id": "MOD-OPEN-BAR",
+   "name": "Open Bar",
+   "sign": "positive",
+   "text": "Shared XP +30%.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "xpBp",
+     "value": 3000
+    }
+   ]
+  },
+  {
+   "id": "MOD-ELITE-ONLY",
+   "name": "Elite Circuit",
+   "sign": "negative",
+   "text": "Elites appear far more often.",
+   "adds": [
+    {
+     "kind": "eliteChance",
+     "bp": 4000
+    }
+   ]
+  },
+  {
+   "id": "MOD-SPEED-RUN",
+   "name": "Caffeinated",
+   "sign": "mixed",
+   "text": "Everyone (both sides) attacks 25% faster.",
+   "adds": [
+    {
+     "kind": "stat",
+     "stat": "attackSpeedBp",
+     "op": "flat",
+     "value": 2500
+    },
+    {
+     "kind": "enemyStat",
+     "stat": "attackSpeedBp",
+     "value": 2500
+    }
+   ]
+  },
+  {
+   "id": "MOD-AUSTERITY",
+   "name": "Austerity",
+   "sign": "negative",
+   "text": "Battle revenue \u221230%.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": -3000
+    }
+   ]
+  },
+  {
+   "id": "MOD-MERIT-PAY",
+   "name": "Merit Pay",
+   "sign": "mixed",
+   "text": "Salaries +20%, battle revenue +20%.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "salaryCostBp",
+     "value": 2000
+    },
+    {
+     "kind": "meta",
+     "key": "revenueBp",
+     "value": 2000
+    }
+   ]
+  },
+  {
+   "id": "MOD-CHAOS",
+   "name": "Office Chaos",
+   "sign": "negative",
+   "text": "Incidents three times as likely.",
+   "adds": [
+    {
+     "kind": "meta",
+     "key": "incidentRiskBp",
+     "value": 20000
+    }
+   ]
+  }
+ ],
+ "cosmetics": [
+  {
+   "id": "COS-COLOR-01",
+   "type": "color",
+   "name": "Corporate Blue",
+   "colors": [
+    "#1f3a6b",
+    "#3a6ea5"
+   ]
+  },
+  {
+   "id": "COS-COLOR-02",
+   "type": "color",
+   "name": "Boardroom Burgundy",
+   "colors": [
+    "#5a1a2a",
+    "#8a2a3a"
+   ]
+  },
+  {
+   "id": "COS-COLOR-03",
+   "type": "color",
+   "name": "Startup Teal",
+   "colors": [
+    "#0f5c5c",
+    "#1f8a8a"
+   ]
+  },
+  {
+   "id": "COS-COLOR-04",
+   "type": "color",
+   "name": "Money Green",
+   "colors": [
+    "#1e4d2b",
+    "#2f7a42"
+   ]
+  },
+  {
+   "id": "COS-COLOR-05",
+   "type": "color",
+   "name": "Executive Black",
+   "colors": [
+    "#1a1a1a",
+    "#444444"
+   ]
+  },
+  {
+   "id": "COS-COLOR-06",
+   "type": "color",
+   "name": "Marketing Magenta",
+   "colors": [
+    "#6b1f5c",
+    "#a33a8a"
+   ]
+  },
+  {
+   "id": "COS-COLOR-07",
+   "type": "color",
+   "name": "Safety Orange",
+   "colors": [
+    "#8a4a00",
+    "#c26a10"
+   ]
+  },
+  {
+   "id": "COS-COLOR-08",
+   "type": "color",
+   "name": "Silly Goose Gold",
+   "colors": [
+    "#6b5200",
+    "#b08a10"
+   ]
+  },
+  {
+   "id": "COS-PLATE-01",
+   "type": "nameplate",
+   "name": "Plain Text",
+   "style": "plain"
+  },
+  {
+   "id": "COS-PLATE-02",
+   "type": "nameplate",
+   "name": "Brass Plaque",
+   "style": "brass"
+  },
+  {
+   "id": "COS-PLATE-03",
+   "type": "nameplate",
+   "name": "Neon Sign",
+   "style": "neon"
+  },
+  {
+   "id": "COS-PLATE-04",
+   "type": "nameplate",
+   "name": "Engraved Marble",
+   "style": "marble"
+  },
+  {
+   "id": "COS-PLATE-05",
+   "type": "nameplate",
+   "name": "Sticky Note",
+   "style": "sticky"
+  },
+  {
+   "id": "COS-PLATE-06",
+   "type": "nameplate",
+   "name": "Gold Leaf",
+   "style": "gold"
+  },
+  {
+   "id": "COS-OFFICE-01",
+   "type": "office",
+   "name": "Default Office",
+   "colors": [
+    "#cfe0ea",
+    "#b7a98c"
+   ]
+  },
+  {
+   "id": "COS-OFFICE-02",
+   "type": "office",
+   "name": "Night Shift",
+   "colors": [
+    "#1d2433",
+    "#3a3f4a"
+   ]
+  },
+  {
+   "id": "COS-OFFICE-03",
+   "type": "office",
+   "name": "Beach Casual Friday",
+   "colors": [
+    "#bfe6f5",
+    "#e8d39a"
+   ]
+  },
+  {
+   "id": "COS-OFFICE-04",
+   "type": "office",
+   "name": "Server Room",
+   "colors": [
+    "#1b2b22",
+    "#2e3b33"
+   ]
+  },
+  {
+   "id": "COS-OFFICE-05",
+   "type": "office",
+   "name": "Penthouse",
+   "colors": [
+    "#efe6d2",
+    "#8a6d4b"
+   ]
+  },
+  {
+   "id": "COS-OFFICE-06",
+   "type": "office",
+   "name": "Retro Arcade",
+   "colors": [
+    "#2a1640",
+    "#3c2b5c"
+   ]
+  },
+  {
+   "id": "COS-COLOR-09",
+   "type": "color",
+   "name": "Midnight Navy",
+   "colors": [
+    "#0e1a33",
+    "#24345a"
+   ]
+  },
+  {
+   "id": "COS-COLOR-10",
+   "type": "color",
+   "name": "Highlighter Yellow",
+   "colors": [
+    "#6b6b00",
+    "#b5b51a"
+   ]
+  },
+  {
+   "id": "COS-COLOR-11",
+   "type": "color",
+   "name": "Cubicle Beige",
+   "colors": [
+    "#6b5e45",
+    "#9c8b68"
+   ]
+  },
+  {
+   "id": "COS-COLOR-12",
+   "type": "color",
+   "name": "Quarterly Red",
+   "colors": [
+    "#6b1010",
+    "#a32020"
+   ]
+  },
+  {
+   "id": "COS-PLATE-07",
+   "type": "nameplate",
+   "name": "Pixel Font",
+   "style": "pixel"
+  },
+  {
+   "id": "COS-PLATE-08",
+   "type": "nameplate",
+   "name": "Comic Sans (Ironically)",
+   "style": "comic"
+  },
+  {
+   "id": "COS-PLATE-09",
+   "type": "nameplate",
+   "name": "Embossed Leather",
+   "style": "leather"
+  },
+  {
+   "id": "COS-OFFICE-07",
+   "type": "office",
+   "name": "Rooftop Garden",
+   "colors": [
+    "#d7f0d0",
+    "#7a9a5a"
+   ]
+  },
+  {
+   "id": "COS-OFFICE-08",
+   "type": "office",
+   "name": "Basement Archives",
+   "colors": [
+    "#3a3226",
+    "#5a4c38"
+   ]
+  },
+  {
+   "id": "COS-OFFICE-09",
+   "type": "office",
+   "name": "Holiday Party",
+   "colors": [
+    "#f4e1e1",
+    "#8a2a2a"
+   ]
+  }
+ ],
+ "initialCosmetics": [
+  "COS-COLOR-01",
+  "COS-PLATE-01",
+  "COS-OFFICE-01"
+ ],
+ "endless": {
+  "comboFromAct": 12,
+  "comboEveryActs": 2,
+  "comboHpBp": 6000,
+  "mpPerExtraBoss": 2
+ },
+ "daily": {
+  "tier": 3,
+  "modifierCount": 2,
+  "epoch": "2026-01-01"
+ }
+}

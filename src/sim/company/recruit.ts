@@ -2,6 +2,8 @@
  * Candidate generation and hiring (EMP-002/003, ECO-003, QA EMP-10/11, ECO-10),
  * plus the post-battle employee pipeline (TECH-003 steps 4–7 for the employee side).
  */
+import { TRAITS } from './content';
+import { isAvailable } from './availability';
 import { withStream } from '../core/rng';
 import { post } from '../economy/ledger';
 import type { BattleResult, Department } from '../combat/types';
@@ -12,14 +14,21 @@ import { companyMeta } from './corporate';
 import { applyBattleDiscipline, applyRecovery, recordCareer } from './discipline';
 import { applyXp, computeXp, type EncounterKind } from './progression';
 
+/** Regular traits this run may roll (locked traits excluded; never empty). */
+export function availableTraits(c: Company): string[] {
+  const all = [...TRAITS.keys()].sort();
+  const open = all.filter((t) => isAvailable(c, t));
+  return open.length ? open : all;
+}
+
 export function generateCandidate(c: Company, opts: { department?: Department; uniqueId?: string } = {}): { company: Company; candidate: Employee } {
   let next = clone(c);
   const seq = next.seq.employee;
   let candidate: Employee | null = null;
   const r = withStream(next.rng, 'recruitment', (rng) => {
     const cos = withStream(next.rng, 'cosmetic', (cosmetic) => {
-      const ctx = { rng, cosmetic, act: next.act, floor: next.floor, idSeq: seq, ...(opts.department ? { department: opts.department } : {}) };
-      const eligibleUnique = opts.uniqueId && UNIQUES.has(opts.uniqueId) && !next.uniquesConsumed.includes(opts.uniqueId);
+      const ctx = { rng, cosmetic, act: next.act, floor: next.floor, idSeq: seq, traitPool: availableTraits(next), ...(opts.department ? { department: opts.department } : {}) };
+      const eligibleUnique = opts.uniqueId && UNIQUES.has(opts.uniqueId) && !next.uniquesConsumed.includes(opts.uniqueId) && isAvailable(next, opts.uniqueId);
       // Unique already recruited this run → explicit procedural fallback (GEN-02).
       return eligibleUnique ? generateUnique(opts.uniqueId!, ctx) : generateProcedural(ctx);
     });

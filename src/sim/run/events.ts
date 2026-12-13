@@ -17,6 +17,7 @@ import { acquireTrait, removeEmployee, severanceFor, strikeLabel } from '../comp
 import { meta, salaryOf } from '../company/employee';
 import { acceptLoan, actScaleBp, forecast, payMandatory } from '../company/finance';
 import { addGear, duplicateCompensation } from '../company/gear';
+import { isAvailable } from '../company/availability';
 import { applyXp } from '../company/progression';
 import { grantAsset, grantPolicy, replacePrimaryPlan } from '../company/shop';
 import { RUN } from './enemies';
@@ -171,7 +172,7 @@ export function applyEffects(c0: Company, effects: readonly EventEffect[], rng: 
         if (!withNeg.length) break;
         const e = rng.pick(withNeg);
         const neg = e.traits.find((t) => TRAITS.get(t)?.polarity === 'negative')!;
-        const positives = [...TRAITS.values()].filter((t) => t.polarity === 'positive').map((t) => t.id).sort();
+        const positives = [...TRAITS.values()].filter((t) => t.polarity === 'positive' && isAvailable(c, t.id)).map((t) => t.id).sort();
         for (const p of rng.shuffle(positives)) {
           const r = acquireTrait(c, e.id, p, neg);
           if (r.ok) {
@@ -184,7 +185,7 @@ export function applyEffects(c0: Company, effects: readonly EventEffect[], rng: 
       }
       case 'gear': {
         const rarities = fx.rarity === 'any' ? ['common', 'uncommon', 'rare'] : [fx.rarity];
-        const pool = [...GEAR.values()].filter((g) => rarities.includes(g.rarity)).map((g) => g.id).sort();
+        const pool = [...GEAR.values()].filter((g) => rarities.includes(g.rarity) && isAvailable(c, g.id)).map((g) => g.id).sort();
         const id = rng.pick(pool);
         const a = addGear(c, id, source, null);
         if (a.ok) {
@@ -206,7 +207,7 @@ export function applyEffects(c0: Company, effects: readonly EventEffect[], rng: 
       case 'candidate': {
         side.candidateDeveloped = fx.developed;
         if (fx.unique) {
-          const open = [...UNIQUES.keys()].filter((u) => !c.uniquesConsumed.includes(u)).sort();
+          const open = [...UNIQUES.keys()].filter((u) => !c.uniquesConsumed.includes(u) && isAvailable(c, u)).sort();
           side.candidateUnique = open.length ? rng.pick(open) : null; // exhausted → procedural fallback (GEN-02)
         }
         break;

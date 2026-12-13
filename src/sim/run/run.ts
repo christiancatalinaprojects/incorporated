@@ -22,12 +22,15 @@ import {
   commitFloor, completeFloor, emergencySell, inEmergency, payMandatory, payday, postBattleReward, resolveEmergency, treatmentLiability,
 } from '../company/finance';
 import { addGear, duplicateCompensation } from '../company/gear';
+import { isAvailable } from '../company/availability';
 import { afterVictory, hire, generateCandidate } from '../company/recruit';
 import { grantAsset, grantPolicy, openAgency, openPolicyVendor, openShop, rarityWeights } from '../company/shop';
 import { post } from '../economy/ledger';
 import { BOSSES, RUN, buildEnemy, type EnemyKind } from './enemies';
 import { applyEffects, incidentChanceBp, pickEvent, resolveEventChoice, rollIncident, type Delayed, type TempBuff } from './events';
 import { generateAct, type ActPlan, type FloorPlan } from './generator';
+import { noRules, type RunRules } from '../meta/rules';
+import { META } from '../meta/catalog';
 
 export const RUN_SAVE_VERSION = 1;
 export const STANDARD_FLOORS = 50;
@@ -50,7 +53,7 @@ export type Phase =
   | 'gameOver'
   | 'victory';
 
-export interface PendingBattle { key: string; floor: number; kind: EnemyKind; archetypeId: string; bossId: string | null; seed: number; optional: boolean; repeat?: number }
+export interface PendingBattle { key: string; floor: number; kind: EnemyKind; archetypeId: string; bossId: string | null; seed: number; optional: boolean; repeat?: number; comboBossId?: string | null }
 export interface RewardChoice { awardId: string; kind: 'gear' | 'asset' | 'policy' | 'cash'; id: string | null; amount?: number }
 export interface LogEntry { floor: number; text: string }
 
@@ -79,8 +82,13 @@ export interface RunState {
   completedEncounters: string[];
   claimedAwards: string[];
   log: LogEntry[];
-  stats: { battlesWon: number; elitesWon: number; bossesWon: number; incidents: number; events: number };
+  stats: { battlesWon: number; elitesWon: number; bossesWon: number; incidents: number; events: number; peakStaff?: number; startStaff?: number };
   outcome: null | { result: 'victory' | 'defeat'; reason: string; floor: number };
+  /** M7: stable run identity for idempotent profile awards; difficulty/challenge rules; endless state. */
+  runId?: string;
+  rules?: RunRules;
+  endless?: boolean;
+  standardVictory?: boolean;
 }
 
 function floorPlan(run: RunState): FloorPlan | null {
@@ -89,12 +97,16 @@ function floorPlan(run: RunState): FloorPlan | null {
 }
 const addLog = (run: RunState, text: string): RunState => ({ ...run, log: [...run.log, { floor: run.company.floor, text }].slice(-200) });
 
-export function newRun(company: Company, seed: number, difficulty = 1): RunState {
+export function newRun(company: Company, seed: number, difficulty = 1, opts: { rules?: RunRules; runId?: string } = {}): RunState {
   return {
+    runId: opts.runId ?? `run-${seed}`,
+    rules: opts.rules ?? noRules(),
+    endless: false,
+    standardVictory: false,
     version: RUN_SAVE_VERSION, seed, difficulty, company: { ...company, floor: 0, act: 1 }, phase: 'elevator', resumePhase: null, plan: null,
     seenBosses: [], usedMajorEvents: [], battle: null, lastResult: null, lastBattleKind: null, rewardChoices: [], eventId: null, eventOutcome: null,
     eventCandidate: null, incidentText: null, eliteOfferArchetype: null, eliteOfferResolved: [], buffs: [], delayed: [], completedEncounters: [],
-    claimedAwards: [], log: [], stats: { battlesWon: 0, elitesWon: 0, bossesWon: 0, incidents: 0, events: 0 }, outcome: null,
+    claimedAwards: [], log: [], stats: { battlesWon: 0, elitesWon: 0, bossesWon: 0, incidents: 0, events: 0, peakStaff: company.employees.length, startStaff: company.employees.length }, outcome: null,
   };
 }
 
@@ -110,7 +122,7 @@ export function nextFloorPreview(run: RunState): { floor: number; plan: FloorPla
 function ensurePlan(run: RunState, floor: number): RunState {
   const act = Math.ceil(floor / 5);
   if (run.plan?.act === act) return run;
-  const r = withStream(run.company.rng, 'encounters', (rng) => generateAct(rng, act, run.seenBosses));
+  const r = withStream(run.company.rng, 'encounters', (rng) => generateAct(rng, act, run.seenBosses, run.rules?.enemy.eliteChanceBp ?? 0));
   return { ...run, plan: r.value, seenBosses: [...run.seenBosses, r.value.bossId], company: { ...run.company, rng: r.bank } };
 }
 
@@ -118,11 +130,23 @@ function terminal(run: RunState, reason: string): RunState {
   return addLog({ ...run, phase: 'gameOver', outcome: { result: 'defeat', reason, floor: run.company.floor } }, `Run over: ${reason}`);
 }
 
+/**
+ * Corporate Expansion (META-003): after a recorded standard victory, keep the whole company
+ * and continue from floor 51. Caps don't change; there is no endpoint.
+ */
+export function continueEndless(run: RunState): RunState {
+  if (run.phase !== 'victory' || !run.standardVictory) throw new Error('endless requires a standard victory');
+  return addLog({ ...run, endless: true, outcome: null, phase: 'elevator' }, 'Corporate Expansion: the tower keeps going.');
+}
+
 /** After any company mutation: detect terminal states and restricted emergencies. */
-function settle(run: RunState, next: Phase): RunState {
+function settle(run0: RunState, next: Phase): RunState {
+  let run = run0;
   const c = run.company;
   if (c.terminal) return terminal(run, c.terminal.reason);
   if (!c.employees.length) return terminal({ ...run, company: { ...c, terminal: { reason: 'all_employees_removed' } } }, 'all_employees_removed');
+  const peak = Math.max(run.stats.peakStaff ?? 0, c.employees.length);
+  if (peak !== run.stats.peakStaff) run = { ...run, stats: { ...run.stats, peakStaff: peak } };
   if (inEmergency(c)) return { ...run, phase: 'emergency', resumePhase: next };
   return { ...run, phase: next };
 }
@@ -172,7 +196,7 @@ function floorPhase(run: RunState): RunState {
     case 'boss': {
       const kind: EnemyKind = p.type === 'combat' ? 'standard' : p.type;
       const battle = pendingBattle(run, p.floor, kind, p.archetypeId!, kind === 'boss' ? run.plan!.bossId : null, false);
-      return { ...run, phase: 'encounter', battle: kind === 'boss' ? { ...battle, repeat: run.plan!.repeat } : battle };
+      return { ...run, phase: 'encounter', battle: kind === 'boss' ? { ...battle, repeat: run.plan!.repeat, comboBossId: run.plan!.comboBossId ?? null } : battle };
     }
     case 'shop':
       return { ...run, phase: 'shop', company: openShop(c, `shop:F${p.floor}`) };
@@ -206,7 +230,7 @@ function pendingBattle(run: RunState, floor: number, kind: EnemyKind, archetypeI
 const BUFF_STATS: ReadonlySet<string> = new Set(['attackSpeedBp', 'damageBp', 'cooldownBp', 'damageTakenBp', 'critChanceBp', 'healingBp']);
 
 export function enemyFor(run: RunState, b: PendingBattle): UnitSpec[] {
-  return buildEnemy({ seed: b.seed, act: Math.ceil(b.floor / 5), archetypeId: b.archetypeId, kind: b.kind, bossId: b.bossId ?? undefined, difficulty: run.difficulty, prefix: b.kind === 'boss' ? 'B' : 'E', floorInAct: ((b.floor - 1) % 5) + 1, repeat: b.repeat ?? 0 });
+  return buildEnemy({ seed: b.seed, act: Math.ceil(b.floor / 5), archetypeId: b.archetypeId, kind: b.kind, bossId: b.bossId ?? undefined, difficulty: run.difficulty, prefix: b.kind === 'boss' ? 'B' : 'E', floorInAct: ((b.floor - 1) % 5) + 1, repeat: b.repeat ?? 0, rules: run.rules?.enemy, comboBossId: b.kind === 'boss' ? (b.comboBossId ?? null) : null });
 }
 
 /** Battle setup for the pending encounter. The UI replays exactly this; the sim commits it. */
@@ -266,7 +290,7 @@ export function fight(run0: RunState, replayed?: BattleResult): RunState {
 function randomGear(rng: Rng, c: Company): string | null {
   const w = rarityWeights(c);
   const rarity = rng.weighted(Object.keys(w).sort() as Array<keyof typeof w>, (r) => w[r])!;
-  const pool = [...GEAR.values()].filter((g) => g.rarity === rarity).map((g) => g.id).sort();
+  const pool = [...GEAR.values()].filter((g) => g.rarity === rarity && isAvailable(c, g.id)).map((g) => g.id).sort();
   return pool.length ? rng.pick(pool) : null;
 }
 
@@ -283,7 +307,7 @@ function rollRewardChoices(run: RunState, b: PendingBattle): RewardChoice[] {
     const owned = new Set(run.company.gear.map((g) => g.defId));
     const choices: RewardChoice[] = [];
     const minRarity = b.kind === 'boss' ? ['legendary', 'rare'] : ['rare', 'uncommon'];
-    const gearPool = [...GEAR.values()].filter((g) => minRarity.includes(g.rarity) && !owned.has(g.id)).map((g) => g.id).sort();
+    const gearPool = [...GEAR.values()].filter((g) => minRarity.includes(g.rarity) && !owned.has(g.id) && isAvailable(run.company, g.id)).map((g) => g.id).sort();
     if (gearPool.length) choices.push({ awardId: `${b.key}:r0`, kind: 'gear', id: rng.pick(gearPool) });
     choices.push({ awardId: `${b.key}:r1`, kind: 'asset', id: null });
     choices.push({ awardId: `${b.key}:r2`, kind: 'policy', id: null });
@@ -370,8 +394,10 @@ function finishFloor(run0: RunState): RunState {
   const floor = run0.company.floor;
   const isBoss = floorPlan(run0)?.type === 'boss';
   let run: RunState = { ...run0, company: completeFloor(run0.company, floor, isBoss), battle: null };
-  if (floor >= STANDARD_FLOORS && isBoss) {
-    return addLog({ ...run, phase: 'victory', outcome: { result: 'victory', reason: 'board_defeated', floor } }, 'The Board of Directors has been overruled. You won!');
+  // Endless boss combinations award the extra boss's MP too (OPEN-04 default: 2 per boss).
+  if (isBoss && run.plan?.comboBossId) run = { ...run, company: { ...run.company, mp: { ...run.company.mp, earned: run.company.mp.earned + META.endless.mpPerExtraBoss } } };
+  if (floor >= STANDARD_FLOORS && isBoss && !run.endless) {
+    return addLog({ ...run, phase: 'victory', standardVictory: true, outcome: { result: 'victory', reason: 'board_defeated', floor } }, 'The Board of Directors has been overruled. You won!');
   }
   return settle(run, 'elevator');
 }

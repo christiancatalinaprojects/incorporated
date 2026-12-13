@@ -13,6 +13,8 @@ import bossTuning from '../../../content/config/boss-tuning.v1.json';
 import eliteData from '../../../content/authored/elites.v1.json';
 import eliteSeeds from '../../../content/seeds/elites.json';
 import type { AbilityDef } from '../combat/abilities';
+import type { EnemyRules } from '../meta/rules';
+import { META } from '../meta/catalog';
 import type { Department, Family, Modifier, UnitSpec } from '../combat/types';
 import { GEAR, type GearSlot } from '../company/content';
 import { buildBattleTeam, createCompany, type Company } from '../company/company';
@@ -59,7 +61,7 @@ function actIndex(act: number): number {
 }
 
 /** Build an enemy squad as a real company (procedural employees, gear, ranks) and convert to combat units. */
-export function buildEnemy(opts: { seed: number; act: number; archetypeId: string; kind: EnemyKind; bossId?: string; difficulty?: number; prefix: string; floorInAct?: number; repeat?: number }): UnitSpec[] {
+export function buildEnemy(opts: { seed: number; act: number; archetypeId: string; kind: EnemyKind; bossId?: string; difficulty?: number; prefix: string; floorInAct?: number; repeat?: number; rules?: EnemyRules; comboBossId?: string | null }): UnitSpec[] {
   const arch = ARCHETYPES.get(opts.archetypeId)!;
   const a = actIndex(opts.act);
   const endlessActs = Math.max(0, opts.act - 10);
@@ -74,6 +76,11 @@ export function buildEnemy(opts: { seed: number; act: number; archetypeId: strin
   let dmgBp = (EN.dmgBpByAct[a] ?? BP) + endlessActs * EN.endlessDmgStepBp + (diff - 1) * 300 - sizeMod * EN.archetypeSizeStatBp;
   hpBp = applyBp(hpBp, ramp);
   dmgBp = applyBp(dmgBp, ramp);
+  // Difficulty tier / challenge modifiers (META-002/004).
+  if (opts.rules) {
+    hpBp = applyBp(hpBp, BP + opts.rules.hpBp);
+    dmgBp = applyBp(dmgBp, BP + opts.rules.dmgBp);
+  }
   let rarityCap = EN.gearRarityByAct[a] ?? 4;
   if (opts.kind === 'elite') {
     size += EN.elite.extraSize;
@@ -83,7 +90,7 @@ export function buildEnemy(opts: { seed: number; act: number; archetypeId: strin
     rarityCap += EN.elite.gearRarityBonus;
   }
   if (opts.kind === 'boss') {
-    size = BOSS_DEFS[opts.bossId ?? '']?.members ? 6 : (EN.boss.escortsByAct[a] ?? 4) + 1;
+    size = BOSS_DEFS[opts.bossId ?? '']?.members ? 6 : Math.min(7, (EN.boss.escortsByAct[a] ?? 4) + 1 + (opts.rules?.extraEscorts ?? 0));
     dmgBp = applyBp(dmgBp, EN.boss.dmgBp);
     rarityCap += EN.boss.gearRarityBonus;
   }
@@ -126,7 +133,18 @@ export function buildEnemy(opts: { seed: number; act: number; archetypeId: strin
     modifiers: [...u.modifiers, { stat: 'maxHp' as const, op: 'mult' as const, value: Math.max(1000, hpBp), layer: 'base' as const, source: 'act-scaling' }, { stat: 'damageBp' as const, op: 'flat' as const, value: Math.max(1000, dmgBp) - BP, layer: 'base' as const, source: 'act-scaling' }],
   }));
   if (opts.kind === 'elite') team = eliteTeam(team, eliteFor(opts.archetypeId, opts.seed));
-  if (opts.kind === 'boss') team = bossTeam(team, opts.bossId ?? BOSSES[0]!.id, a, opts.prefix, opts.repeat ?? 0);
+  if (opts.kind === 'boss') {
+    team = bossTeam(team, opts.bossId ?? BOSSES[0]!.id, a, opts.prefix, opts.repeat ?? 0, endlessActs);
+    if (opts.comboBossId) {
+      // Endless combination: a second concept's champion joins at reduced HP (META-003).
+      const second = bossTeam([team[team.length - 1]!], opts.comboBossId, a, `${opts.prefix}C`, opts.repeat ?? 0, endlessActs)[0]!;
+      const combo: UnitSpec = { ...second, modifiers: [...second.modifiers, { stat: 'maxHp', op: 'mult', value: META.endless.comboHpBp, layer: 'base', source: 'boss' }], tags: [...(second.tags ?? []), 'combo'] };
+      team = [...team.slice(0, -1), combo];
+    }
+  }
+  if (opts.rules?.stats.length) {
+    team = team.map((u) => ({ ...u, modifiers: [...u.modifiers, ...opts.rules!.stats.map((s) => ({ stat: s.stat, op: 'flat' as const, value: s.value, layer: 'base' as const, source: 'difficulty' }))] }));
+  }
   return team;
 }
 
@@ -152,13 +170,15 @@ export const BOSS_DEFS = bossData.bosses as unknown as Record<string, BossDef>;
 const REMATCH = bossData.rematch;
 
 /** The boss's champion (and, for the Board, its five directors) built on top of real generated units. */
-function bossTeam(team0: UnitSpec[], bossId: string, a: number, prefix: string, repeat: number): UnitSpec[] {
+function bossTeam(team0: UnitSpec[], bossId: string, a: number, prefix: string, repeat: number, endlessActs = 0): UnitSpec[] {
   let team = team0;
   const seed = BOSSES.find((b) => b.id === bossId) ?? BOSSES[0]!;
   const def = BOSS_DEFS[seed.id]!;
   const r = clamp(repeat, 0, REMATCH.maxRepeat);
   const tune = (bossTuning.bosses as Record<string, { hpBp: number; dmgBp: number }>)[seed.id] ?? { hpBp: BP, dmgBp: BP };
-  const hpMult = applyBp(applyBp(EN.boss.hpBpByAct[a] ?? 30000, BP + r * REMATCH.hpBpPerRepeat), tune.hpBp);
+  // Endless bosses scale from the Act 9 curve (Act 10's is sized for the six-person Board) by +10% per act.
+  const actHp = endlessActs > 0 ? applyBp(EN.boss.hpBpByAct[9] ?? 100000, BP + endlessActs * 1000) : (EN.boss.hpBpByAct[a] ?? 30000);
+  const hpMult = applyBp(applyBp(actHp, BP + r * REMATCH.hpBpPerRepeat), tune.hpBp);
   const bossMods = (hp: number): Modifier[] => [
     { stat: 'maxHp', op: 'mult', value: hp, layer: 'base', source: 'boss' },
     { stat: 'power', op: 'flat', value: EN.boss.powerBonus, layer: 'base', source: 'boss' },

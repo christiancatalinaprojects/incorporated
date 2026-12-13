@@ -52,6 +52,7 @@ const COMPANY_SCOPE_FROM_EMPLOYEES = new Set([
 ]);
 
 export interface CorporateHolder {
+  rules?: import('./availability').RunRulesOnCompany;
   management: string;
   assets: readonly string[];
   policies: readonly string[];
@@ -62,6 +63,8 @@ export interface CorporateHolder {
 /** Company-wide effect lists (combat + meta) in a stable order: passive, skills, policies, assets. */
 export function corporateEffectLists(c: CorporateHolder): Array<{ source: string; layer: 'corporate' | 'management'; effects: EffectSpec[] }> {
   const out: Array<{ source: string; layer: 'corporate' | 'management'; effects: EffectSpec[] }> = [];
+  // Difficulty tier and challenge modifiers (META-002/004) act like one more corporate source.
+  if (c.rules?.effects.length) out.push({ source: 'run-rules', layer: 'corporate', effects: c.rules.effects });
   if (PASSIVES[c.management]) out.push({ source: c.management, layer: 'management', effects: PASSIVES[c.management]! });
   for (const s of [...c.skills].sort()) out.push({ source: s, layer: 'management', effects: SKILLS.get(s)!.effects });
   for (const p of [...c.policies].sort()) out.push({ source: p, layer: 'corporate', effects: POLICIES.get(p)!.effects });

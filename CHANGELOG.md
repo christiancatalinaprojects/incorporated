@@ -41,3 +41,8 @@ Rows are appended in the same column order. Versions are internal engineering bu
 | 0.7.0 | 2026-12-12 | M6 | Code-generated sound effects (hits, crits, KOs, telegraphs, phases, reinforcements, shop, payday, level-ups, win/lose) | D-080 | Playwright smoke |
 | 0.7.0 | 2026-12-12 | M6 | Body-part PNG art pipeline (manifest, provenance validation, image rig with vector fallback), template kit and ART_SPEC | PRE-001, D-078 | app/presentation.test.ts, pipeline-test.png |
 | 0.7.0 | 2026-12-12 | M6 | Offline: generated service worker precache + web app manifest + icon | SAV-06 (partial), D-081 | Playwright offline reload |
+| 0.8.0 | 2026-12-12 | M7 | Unlockable catalog (~40% initial), 34 research projects, availability filtering for every player-facing pool | META-001, D-088, D-089 | meta/meta.test.ts |
+| 0.8.0 | 2026-12-12 | M7 | Corporate Reputation (idempotent per run), 53 achievements, 30 cosmetics, Company Alumni, local records | META-001, D-086, D-090 | meta/meta.test.ts |
+| 0.8.0 | 2026-12-12 | M7 | Ten cumulative difficulty tiers, 12 challenge modifiers, date-seeded daily challenge | META-002, META-004, D-091, D-092 | meta/meta.test.ts |
+| 0.8.0 | 2026-12-12 | M7 | Corporate Expansion endless mode from floor 51 with boss rematches and combinations | META-003, D-093 | meta/meta.test.ts |
+| 0.8.0 | 2026-12-12 | M7 | Save slots, profile backup, export/import bundle; Corporate HQ screens; unlock pacing tool | SAV-02/06 (partial), D-094 | Playwright (run, HQ, export, import) |

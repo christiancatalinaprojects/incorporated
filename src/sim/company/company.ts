@@ -4,6 +4,7 @@
  * Company and return a new Company or a rejection, never a half-applied state.
  */
 import { salaryOf } from './employee';
+import type { RunRulesOnCompany } from './availability';
 import { BP } from '../core/fixed';
 import { createRngBank, type RngBank } from '../core/rng';
 import { createLedger, post, type Ledger } from '../economy/ledger';
@@ -74,6 +75,8 @@ export interface Company {
   workforceActBonus: number;
   /** Manual formation override per employee (COM-001); absent = automatic. Retained between fights. */
   formation?: Record<string, 'front' | 'mid' | 'back'>;
+  /** Run rules: locked content and difficulty/challenge effects (M7). Absent = everything available, no modifiers. */
+  rules?: RunRulesOnCompany;
 }
 
 export const MAX_WORKFORCE = 8;
@@ -101,7 +104,8 @@ export function createCompany(opts: {
 
 /** Effective hard workforce cap: start + act bonuses + skill/asset bonuses, never above 8. */
 export function workforceCapOf(c: Company): number {
-  return Math.min(MAX_WORKFORCE, c.workforceCap + c.workforceActBonus + companyMeta(c, 'workforceCap'));
+  // Never below 2 (Skeleton Crew modifier, D-088), never above the hard cap.
+  return Math.max(2, Math.min(MAX_WORKFORCE, c.workforceCap + c.workforceActBonus + companyMeta(c, 'workforceCap')));
 }
 
 /** Payroll capacity soft cap for the current act (minor units per act). */

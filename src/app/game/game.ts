@@ -27,14 +27,18 @@ import {
   FLOOR_ICON, FLOOR_LABEL, archetypeName, assetName, bossBlurb, bossName, deptName, envName, esc, gearName, money, pct, persName, planBlurb, planName, policyName, rankName, specBlurb, specName, traitName, traitPolarity,
 } from './fmt';
 import { corporate, dashboard, inventory, personnel } from './panels';
-import { saves } from './store';
+import { SLOTS, saves, slotSummary, type SlotId } from './store';
+import { applyCosmetics, dailyCard, hqScreen, menuSlots, officeColors, rulesPanel, type HqTab } from './hq';
+import { ACHIEVEMENTS, buyResearch, deserializeProfile, equipCosmetic, newProfile, reputationAvailable, serializeProfile, syncRun, type Profile } from '../../sim/meta/profile';
+import { TIERS, buildRules, type RunRules } from '../../sim/meta/rules';
+import { dailyConfig, localDate, type DailyConfig } from '../../sim/meta/daily';
 import { applySettings, loadSettings, saveSettings, type Settings } from './settings';
 import { SoundBoard, sfxForEvent } from './sfx';
 import { defeatExplanation, hintFor } from './hints';
 import eventSeeds from '../../../content/seeds/events.json';
 
 type Tab = 'floor' | 'personnel' | 'inventory' | 'corporate' | 'log';
-type Setup = { spec: string; seed: number; name: string; options: Employee[][]; company: Company; pick: number };
+type Setup = { spec: string; seed: number; name: string; options: Employee[][]; company: Company; pick: number; tier: number; mods: string[]; daily: DailyConfig | null; slot: SlotId; rules: RunRules };
 
 const MANAGE_PHASES: R.Phase[] = ['elevator', 'shop', 'agency', 'maintenance', 'policyVendor', 'eventResult', 'encounter', 'report', 'eliteOffer'];
 const EVENT_TEXT = new Map((eventSeeds as Array<{ id: string; direction: string }>).map((e) => [e.id, e.direction]));
@@ -50,12 +54,15 @@ export class Game {
   private acc = 0;
   private last = 0;
   private raf = 0;
-  private hasSave = false;
+  private profile: Profile = newProfile();
+  private slot: SlotId = '1';
+  private slotInfo: Record<SlotId, ReturnType<typeof slotSummary>> = { '1': null, '2': null, '3': null, daily: null };
+  private hq: HqTab | null = null;
   private settings: Settings = loadSettings();
   private settingsOpen = false;
   private readonly sfx = new SoundBoard(() => this.settings);
   private get opts(): RenderOptions {
-    return { showAllNumbers: this.settings.showAllNumbers, reducedMotion: this.settings.reducedMotion };
+    return { showAllNumbers: this.settings.showAllNumbers, reducedMotion: this.settings.reducedMotion, office: officeColors(this.profile) };
   }
 
   constructor(private readonly root: HTMLElement, private readonly openLab: () => void) {
@@ -66,7 +73,47 @@ export class Game {
   }
 
   async start(): Promise<void> {
-    this.hasSave = !!(await saves.load());
+    await saves.migrate();
+    const text = await saves.loadProfile();
+    if (text) {
+      const r = deserializeProfile(text);
+      if (r.ok) this.profile = r.profile;
+      else {
+        const b = await saves.loadProfileBackup();
+        const rb = b ? deserializeProfile(b) : null;
+        if (rb?.ok) {
+          this.profile = rb.profile;
+          this.toast = 'Your profile was damaged; restored the previous copy.';
+        } else this.toast = `Profile could not be loaded (${r.errors.join('; ')}). Starting fresh; the damaged copy was kept.`;
+      }
+    }
+    applyCosmetics(this.profile);
+    await this.refreshSlots();
+    this.render();
+  }
+
+  private async refreshSlots(): Promise<void> {
+    for (const id of ['1', '2', '3', 'daily'] as SlotId[]) this.slotInfo[id] = slotSummary(await saves.load(id));
+  }
+
+  /** Pay reputation/achievements for the run so far (idempotent) and persist the profile. */
+  private syncProfile(run: RunState): void {
+    const r = syncRun(this.profile, run, localDate(new Date()));
+    if (r.profile === this.profile) return;
+    this.profile = r.profile;
+    void saves.saveProfile(serializeProfile(this.profile));
+    for (const id of r.achievements) {
+      const a = ACHIEVEMENTS.find((x) => x.id === id)!;
+      this.toast = `🏆 Achievement unlocked: ${a.name} (+${a.reputation} reputation)`;
+      this.sfx.play('levelup');
+    }
+    if (r.tierUnlocked) this.toast = `New difficulty tier unlocked: ${TIERS[r.tierUnlocked - 1]!.name}!`;
+  }
+
+  private saveProfileNow(msg = ''): void {
+    void saves.saveProfile(serializeProfile(this.profile));
+    applyCosmetics(this.profile);
+    this.toast = msg;
     this.render();
   }
 
@@ -79,7 +126,8 @@ export class Game {
     }
     this.run = next;
     this.toast = msg;
-    void saves.save(serializeRun(next)).then((ok) => {
+    this.syncProfile(next);
+    void saves.save(this.slot, serializeRun(next)).then((ok) => {
       if (!ok) this.flash('Warning: the game could not be saved on this device.');
     });
     this.render();
@@ -130,7 +178,14 @@ export class Game {
       if (!pv.ok) return this.flash(humanReason(pv.reason));
       this.company((c) => equip(c, inst, t.value), `Equipped (${money(pv.fee)} fee).`);
     }
-    if (t.id === 'setup-spec' && this.setup) this.newSetup(t.value, this.setup.seed, this.setup.name);
+    if (t.id === 'setup-spec' && this.setup) this.newSetup({ ...this.setup, spec: t.value, name: this.readName() });
+    if (t.id === 'setup-tier' && this.setup) this.newSetup({ ...this.setup, tier: Number(t.value), name: this.readName() });
+    if ((t as HTMLElement).dataset.mod && this.setup) {
+      const id = (t as HTMLElement).dataset.mod!;
+      const on = (t as unknown as HTMLInputElement).checked;
+      this.newSetup({ ...this.setup, mods: on ? [...this.setup.mods, id] : this.setup.mods.filter((m) => m !== id), name: this.readName() });
+    }
+    if (t.id === 'import-file') void this.importBundle((t as unknown as HTMLInputElement).files?.[0]);
   }
 
   private onClick(e: Event): void {
@@ -150,12 +205,37 @@ export class Game {
       case 'sound-test': return this.sfx.play('payday');
       // menu & setup
       case 'menu': return this.toMenu();
-      case 'continue': return void this.continueRun();
-      case 'new':
-        if (this.hasSave && !confirm('Start a new run? Your saved run will be replaced once the new company is incorporated.')) return;
-        return this.newSetup(MANAGEMENT_SPECS.includes('SPEC-ENTREPRENEUR') ? 'SPEC-ENTREPRENEUR' : MANAGEMENT_SPECS[0]!, (Date.now() % 1_000_000) + 1, 'Silly Goose Inc.');
+      case 'continue': return void this.continueRun((arg || '1') as SlotId);
+      case 'new': {
+        const slot = (arg || '1') as SlotId;
+        const info = this.slotInfo[slot];
+        if (info && info.phase !== 'gameOver' && info.phase !== 'victory' && !confirm(`Start a new run in this slot? "${info.name}" will be replaced once the new company is incorporated.`)) return;
+        return this.newSetup({ spec: 'SPEC-ENTREPRENEUR', seed: (Date.now() % 1_000_000) + 1, name: 'Silly Goose Inc.', tier: this.profile.tierUnlocked, mods: [], daily: null, slot });
+      }
+      case 'daily': {
+        const d = dailyConfig(localDate(new Date()));
+        return this.newSetup({ spec: d.spec, seed: d.seed, name: 'Daily Grind LLC', tier: d.tier, mods: d.modifiers, daily: d, slot: 'daily' });
+      }
+      case 'delete-slot': {
+        const slot = arg as SlotId;
+        if (!confirm(`Delete the run in ${slot === 'daily' ? 'the daily slot' : 'slot ' + slot}? Progress already earned (reputation, records) is kept.`)) return;
+        return void saves.clear(slot).then(() => this.refreshSlots()).then(() => this.render());
+      }
+      case 'hq': this.hq = 'research'; return this.render();
+      case 'hq-tab': this.hq = arg as HqTab; return this.render();
+      case 'research': {
+        const r = buyResearch(this.profile, arg);
+        if (!r.ok) return this.flash(humanReason(r.reason));
+        this.profile = r.profile;
+        this.sfx.play('buy');
+        return this.saveProfileNow('Research complete. New content will appear in future runs.');
+      }
+      case 'equip-cos': this.profile = equipCosmetic(this.profile, arg); return this.saveProfileNow('Cosmetic equipped.');
+      case 'export': return void this.exportBundle();
+      case 'retire': return this.toMenu();
+      case 'expand': if (this.run) { this.tab = 'floor'; return this.apply(R.continueEndless(this.run), 'Corporate Expansion: floor 51 and beyond. Caps stay the same; the tower does not.'); } return;
       case 'lab': this.stopBattle(); return this.openLab();
-      case 'reroll-seed': return this.setup ? this.newSetup(this.setup.spec, this.setup.seed + 1, this.readName()) : undefined;
+      case 'reroll-seed': return this.setup && !this.setup.daily ? this.newSetup({ ...this.setup, seed: this.setup.seed + 1, name: this.readName() }) : undefined;
       case 'pick-team': if (this.setup) { this.setup.pick = Number(arg); this.render(); } return;
       case 'begin': return this.beginRun();
       case 'tab': this.tab = arg as Tab; return this.render();
@@ -205,18 +285,17 @@ export class Game {
     this.stopBattle();
     this.run = null;
     this.setup = null;
-    void saves.load().then((s) => {
-      this.hasSave = !!s;
-      this.render();
-    });
+    this.hq = null;
+    void this.refreshSlots().then(() => this.render());
   }
 
-  private async continueRun(): Promise<void> {
-    const text = await saves.load();
-    if (!text) return this.flash('No saved run.');
+  private async continueRun(slot: SlotId): Promise<void> {
+    const text = await saves.load(slot);
+    if (!text) return this.flash('No saved run in that slot.');
     const r = deserializeRun(text);
+    this.slot = slot;
     if (!r.ok) {
-      const backup = await saves.loadBackup();
+      const backup = await saves.loadBackup(slot);
       const b = backup ? deserializeRun(backup) : null;
       if (b?.ok) {
         this.run = b.run;
@@ -226,7 +305,55 @@ export class Game {
       return this.flash(`Save could not be loaded: ${r.errors.join('; ')}`);
     }
     this.run = r.run;
+    this.syncProfile(r.run);
     this.tab = 'floor';
+    this.render();
+  }
+
+  private async exportBundle(): Promise<void> {
+    const slots: Record<string, string | null> = {};
+    for (const id of ['1', '2', '3', 'daily'] as SlotId[]) slots[id] = await saves.load(id);
+    const bundle = JSON.stringify({ format: 'incorporated-bundle', version: 1, exported: localDate(new Date()), profile: serializeProfile(this.profile), slots });
+    const url = URL.createObjectURL(new Blob([bundle], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `incorporated-backup-${localDate(new Date())}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    this.flash('Exported. Keep that file somewhere safe.');
+  }
+
+  /** Import replaces everything only after every part validates (no partial application). */
+  private async importBundle(file: File | undefined): Promise<void> {
+    if (!file) return;
+    let bundle: { format?: string; profile?: string; slots?: Record<string, string | null> };
+    try {
+      bundle = JSON.parse(await file.text());
+    } catch {
+      return this.flash('That file is not a valid Incorporated backup.');
+    }
+    if (bundle.format !== 'incorporated-bundle' || typeof bundle.profile !== 'string') return this.flash('That file is not an Incorporated backup.');
+    const prof = deserializeProfile(bundle.profile);
+    if (!prof.ok) return this.flash(`Import rejected: ${prof.errors.join('; ')}`);
+    const slots: Array<[SlotId, string | null]> = [];
+    for (const id of ['1', '2', '3', 'daily'] as SlotId[]) {
+      const t = bundle.slots?.[id] ?? null;
+      if (t) {
+        const r = deserializeRun(t);
+        if (!r.ok) return this.flash(`Import rejected: slot ${id}: ${r.errors.join('; ')}`);
+      }
+      slots.push([id, t]);
+    }
+    if (!confirm('Replace your profile and all run slots on this device with this backup?')) return;
+    for (const [id, t] of slots) {
+      if (t) await saves.save(id, t);
+      else await saves.clear(id);
+    }
+    this.profile = prof.profile;
+    await saves.saveProfile(serializeProfile(this.profile));
+    applyCosmetics(this.profile);
+    await this.refreshSlots();
+    this.toast = 'Backup imported.';
     this.render();
   }
 
@@ -234,9 +361,12 @@ export class Game {
     return (this.root.querySelector<HTMLInputElement>('#setup-name')?.value ?? 'Silly Goose Inc.').slice(0, 28) || 'Silly Goose Inc.';
   }
 
-  private newSetup(spec: string, seed: number, name: string): void {
-    const s = startingTeamOptions(spec, seed);
-    this.setup = { spec, seed, name, options: s.options, company: s.company, pick: 0 };
+  private newSetup(o: { spec: string; seed: number; name: string; tier: number; mods: string[]; daily: DailyConfig | null; slot: SlotId }): void {
+    const tier = Math.min(o.tier, o.daily ? o.tier : this.profile.tierUnlocked);
+    const rules = buildRules({ tier, modifiers: o.mods, daily: o.daily?.date ?? null, unlocked: this.profile.unlocked });
+    const st = startingTeamOptions(o.spec, o.seed, rules);
+    this.hq = null;
+    this.setup = { spec: o.spec, seed: o.seed, name: o.name, options: st.options, company: st.company, pick: 0, tier, mods: rules.modifiers, daily: o.daily, slot: o.slot, rules };
     this.render();
   }
 
@@ -246,7 +376,9 @@ export class Game {
     const company = { ...commitStart(s.company, s.options[s.pick]!), name: this.readName() };
     this.setup = null;
     this.tab = 'floor';
-    this.apply(R.newRun(company, s.seed), 'Welcome aboard. Your first stop: the Staffing Agency.');
+    this.slot = s.slot;
+    const runId = `${s.daily ? `daily-${s.daily.date}` : `slot${s.slot}`}-${s.seed}-${Date.now().toString(36)}`;
+    this.apply(R.newRun(company, s.seed, 1, { rules: s.rules, runId }), 'Welcome aboard. Your first stop: the Staffing Agency.');
   }
 
   // ------------------------------------------------------------------ battle presentation
@@ -350,6 +482,11 @@ export class Game {
   private render(): void {
     if (this.battle) return this.renderBattle();
     if (this.setup) return this.renderSetup();
+    if (this.hq) {
+      this.root.innerHTML = hqScreen(this.profile, this.hq, this.toast) + (this.settingsOpen ? settingsDialog(this.settings) : '');
+      this.toast = '';
+      return;
+    }
     if (!this.run) return this.renderMenu();
     const run = this.run;
     const manage = MANAGE_PHASES.includes(run.phase) && !inEmergency(run.company);
@@ -372,22 +509,25 @@ export class Game {
   }
 
   private renderMenu(): void {
+    const today = dailyConfig(localDate(new Date()));
     this.root.innerHTML = `
     <div class="win menu">
       <div class="titlebar">Incorporated.exe</div>
       <div class="menu-body">
         <h1>INCORPORATED</h1>
         <p class="tagline">Fifty floors. One company. Zero work–life balance.</p>
-        <div class="menu-buttons">
-          ${this.hasSave ? '<button class="primary" data-act="continue">▶ Continue run</button>' : ''}
-          <button class="${this.hasSave ? '' : 'primary'}" data-act="new">＋ New run</button>
+        ${menuSlots(this.slotInfo)}
+        ${dailyCard(today, this.profile.records.daily[today.date])}
+        <div class="menu-buttons row-buttons">
+          <button data-act="hq">🏢 Corporate HQ <span class="dim small">(${reputationAvailable(this.profile)} rep)</span></button>
           <button data-act="settings">⚙ Settings</button>
           <button data-act="lab">🧪 Combat Lab (internal)</button>
         </div>
-        <p class="dim small">Internal build (M6): placeholder stick figures and copy. Works offline once loaded. Your run saves automatically on this device.</p>
+        <p class="dim small">Internal build (M7): placeholder stick figures and copy. Works offline once loaded. Everything saves on this device.</p>
       </div>
       <div id="toast" class="toast" role="status">${esc(this.toast)}</div>
     </div>${this.settingsOpen ? settingsDialog(this.settings) : ''}`;
+    this.toast = '';
   }
 
   private renderSetup(): void {
@@ -400,15 +540,16 @@ export class Game {
       <div class="setup-body">
         <fieldset><legend>1. Company</legend>
           <label>Name <input id="setup-name" maxlength="28" value="${esc(s.name)}"></label>
-          <label>Management style <select id="setup-spec">${MANAGEMENT_SPECS.map((id) => `<option value="${id}" ${id === s.spec ? 'selected' : ''}>${specName(id)}</option>`).join('')}</select></label>
+          <label>Management style <select id="setup-spec" ${s.daily ? 'disabled' : ''}>${MANAGEMENT_SPECS.map((id) => `<option value="${id}" ${id === s.spec ? 'selected' : ''}>${specName(id)}</option>`).join('')}</select></label>
           <p class="note"><strong>${specName(s.spec)}:</strong> ${esc(specBlurb(s.spec))}. ${cfg.employees} employees, up to ${cfg.workforceCap}, ${money(cfg.funds * 100)} starting cash, ${money(cfg.payrollCapacity * 100)}/act payroll capacity, <strong>${planName(cfg.healthPlan)}</strong> (${esc(planBlurb(cfg.healthPlan))}).</p>
         </fieldset>
         <fieldset><legend>2. Founding team</legend>
           <div class="team-options">${s.options
             .map((team, i) => `<button class="team ${s.pick === i ? 'sel' : ''}" aria-pressed="${s.pick === i}" data-act="pick-team" data-arg="${i}"><div class="team-h">Option ${String.fromCharCode(65 + i)}</div><ul>${team.map(emp).join('')}</ul></button>`)
             .join('')}</div>
-          <button data-act="reroll-seed">↻ Different candidates</button> <span class="dim small">seed ${s.seed}</span>
+          ${s.daily ? '<span class="dim small">Daily challenge: same teams for everyone today.</span>' : `<button data-act="reroll-seed">↻ Different candidates</button> <span class="dim small">seed ${s.seed}</span>`}
         </fieldset>
+        ${rulesPanel(this.profile, s.tier, s.mods, s.daily, s.rules)}
         <div class="setup-go"><button class="primary" data-act="begin">Incorporate! ▸</button></div>
       </div>
     </div>${this.settingsOpen ? settingsDialog(this.settings) : this.overlays('setup')}`;
@@ -628,17 +769,19 @@ function endView(run: RunState): string {
   const s = run.stats;
   const won = run.phase === 'victory';
   const why = won ? null : defeatExplanation(run);
-  return `<div class="floor end"><h2>${won ? '🏆 Corporate domination achieved!' : '📉 Company dissolved'}</h2>
+  return `<div class="floor end"><h2>${won ? '🏆 Corporate domination achieved!' : run.endless ? `📉 Corporate Expansion ended on floor ${run.company.floor}` : '📉 Company dissolved'}</h2>
     <p>${won ? 'You overruled the Board of Directors on floor 50.' : esc(why!.headline)}</p>
     ${why && why.details.length ? `<div class="explain"><strong>What happened</strong><ul>${why.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
     ${why && why.tips.length ? `<div class="explain tips"><strong>Janet's notes for next time</strong><ul>${why.tips.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
     <dl class="kv"><dt>Floor reached</dt><dd>${run.company.floor}</dd><dt>Fights won</dt><dd>${s.battlesWon} (${s.elitesWon} elite, ${s.bossesWon} boss)</dd><dt>Final cash</dt><dd>${money(run.company.ledger.balance)}</dd><dt>Staff</dt><dd>${run.company.employees.length} employed, ${run.company.alumni.length} former</dd></dl>
-    <button class="primary" data-act="menu">Back to menu</button></div>`;
+    ${won && !run.endless ? `<p>Your win is recorded. Retire as a legend, or keep the company going in <strong>Corporate Expansion</strong> (floor 51+, no end, caps unchanged).</p><button class="primary" data-act="expand">Corporate Expansion ▸</button> <button data-act="retire">Retire</button>` : `<button class="primary" data-act="menu">Back to menu</button>`}
+    ${run.endless && run.phase === 'gameOver' ? '<p class="ok-t">Your standard victory stays on the record.</p>' : ''}</div>`;
 }
 function humanReason(r?: string): string {
   const map: Record<string, string> = {
     insufficient_funds: 'Not enough cash.', financial_emergency: 'Not allowed during a financial emergency.', workforce_cap: 'No open positions (workforce cap reached).',
-    already_owned: 'You already own that.', last_employee: "You can't dismiss your last employee.", no_offer: 'That offer is gone.',
+    already_owned: 'You already own that.', not_enough_reputation: 'Not enough reputation yet.', previous_project_first: 'Finish the previous project in that department first.',
+    achievement_required: 'That project needs an achievement first.', already_done: 'Already researched.', last_employee: "You can't dismiss your last employee.", no_offer: 'That offer is gone.',
   };
   return r ? (map[r] ?? r.replace(/_/g, ' ')) : 'That action is not available.';
 }
