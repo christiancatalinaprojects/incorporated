@@ -24,7 +24,12 @@ export interface RunRecord {
 export interface AlumniEntry { uniqueId: string; name: string; timesRecruited: number; bestLevel: number; bestRank: string; bestFloor: number }
 export interface Bests { bestFloor: number; wins: number; runs: number }
 
+/** Playtest data (M8, D-095/D-097): notes written during runs and a compact log of every fight. Local only. */
+export interface PlaytestNote { runId: string; date: string; floor: number; phase: string; tier: number; spec: string; text: string }
+export interface FightLog { key: string; runId: string; floor: number; kind: string; outcome: string; reason: string; timeMs: number; staff: number; kos: number; cash: number; tier: number; spec: string }
+
 export interface Profile {
+  playtest?: { notes: PlaytestNote[]; fights: FightLog[] };
   version: number;
   reputation: { earned: number; spent: number };
   payouts: Record<string, RunPayout>;
@@ -213,6 +218,7 @@ export function syncRun(p0: Profile, run: RunState, date: string): SyncResult {
     p = updateHistoryEndless(p, id, run.company.floor);
   }
 
+  p = logFight(p, run, id);
   const ach = grantAchievements(p, summarize(run, p));
   rep += ach.profile.reputation.earned - p.reputation.earned;
   return { profile: ach.profile, reputation: rep, achievements: ach.earned, tierUnlocked, finalized };
@@ -356,4 +362,33 @@ export function validateProfile(p: Profile): string[] {
   if ((p.achievements ?? []).some((a) => !ACHIEVEMENTS.some((x) => x.id === a))) e.push('unknown achievement');
   if (!p.records || !Array.isArray(p.records.history)) e.push('records missing');
   return e;
+}
+
+// ---------------------------------------------------------------- playtest log (M8)
+
+const MAX_FIGHTS = 2000;
+const MAX_NOTES = 500;
+
+/** Record the run's latest committed fight once (keyed by run + encounter). */
+function logFight(p: Profile, run: RunState, runId: string): Profile {
+  const r = run.lastResult;
+  const enc = run.completedEncounters[run.completedEncounters.length - 1];
+  if (!r || !enc) return p;
+  const key = `${runId}:${enc}`;
+  const log = p.playtest ?? { notes: [], fights: [] };
+  if (log.fights.some((f) => f.key === key)) return p;
+  const mine = r.units.filter((u) => u.side === 'player');
+  const entry: FightLog = {
+    key, runId, floor: run.company.floor, kind: run.lastBattleKind ?? 'standard', outcome: r.outcome, reason: r.reason, timeMs: r.timeMs,
+    staff: mine.length, kos: mine.filter((u) => u.knockedOut).length, cash: Math.floor(run.company.ledger.balance / 100), tier: run.rules?.tier ?? 1, spec: run.company.management,
+  };
+  return { ...p, playtest: { ...log, fights: [...log.fights, entry].slice(-MAX_FIGHTS) } };
+}
+
+export function addNote(p: Profile, run: RunState, text: string, date: string): Profile {
+  const t = text.trim().slice(0, 500);
+  if (!t) return p;
+  const log = p.playtest ?? { notes: [], fights: [] };
+  const note: PlaytestNote = { runId: run.runId ?? `run-${run.seed}`, date, floor: run.company.floor, phase: run.phase, tier: run.rules?.tier ?? 1, spec: run.company.management, text: t };
+  return { ...p, playtest: { ...log, notes: [...log.notes, note].slice(-MAX_NOTES) } };
 }

@@ -195,3 +195,8 @@ html.reduced-motion * { transition: none !important; animation: none !important;
 .plate-leather, html[data-nameplate='leather'] .dash-title { color: #5a3a1a; font-style: italic; }
 .import-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; border: 2px outset #fff; background: #e6e3dc; padding: 4px 10px; cursor: pointer; min-height: 36px; }
 .import-btn input { width: 170px; }
+
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: grid; place-items: center; z-index: 60; }
+.modal { max-width: 480px; width: 92%; }
+.modal-body { padding: 10px 14px; }
+.modal textarea { width: 100%; font: inherit; font-size: 16px; padding: 6px; border: 2px inset #fff; }

@@ -27,9 +27,10 @@ import {
   FLOOR_ICON, FLOOR_LABEL, archetypeName, assetName, bossBlurb, bossName, deptName, envName, esc, gearName, money, pct, persName, planBlurb, planName, policyName, rankName, specBlurb, specName, traitName, traitPolarity,
 } from './fmt';
 import { corporate, dashboard, inventory, personnel } from './panels';
-import { SLOTS, saves, slotSummary, type SlotId } from './store';
+import { saves, slotSummary, type SlotId } from './store';
+import { askConfirm, askText } from './dialog';
 import { applyCosmetics, dailyCard, hqScreen, menuSlots, officeColors, rulesPanel, type HqTab } from './hq';
-import { ACHIEVEMENTS, buyResearch, deserializeProfile, equipCosmetic, newProfile, reputationAvailable, serializeProfile, syncRun, type Profile } from '../../sim/meta/profile';
+import { ACHIEVEMENTS, addNote, buyResearch, deserializeProfile, equipCosmetic, newProfile, reputationAvailable, serializeProfile, syncRun, type Profile } from '../../sim/meta/profile';
 import { TIERS, buildRules, type RunRules } from '../../sim/meta/rules';
 import { dailyConfig, localDate, type DailyConfig } from '../../sim/meta/daily';
 import { applySettings, loadSettings, saveSettings, type Settings } from './settings';
@@ -209,8 +210,9 @@ export class Game {
       case 'new': {
         const slot = (arg || '1') as SlotId;
         const info = this.slotInfo[slot];
-        if (info && info.phase !== 'gameOver' && info.phase !== 'victory' && !confirm(`Start a new run in this slot? "${info.name}" will be replaced once the new company is incorporated.`)) return;
-        return this.newSetup({ spec: 'SPEC-ENTREPRENEUR', seed: (Date.now() % 1_000_000) + 1, name: 'Silly Goose Inc.', tier: this.profile.tierUnlocked, mods: [], daily: null, slot });
+        const go = () => this.newSetup({ spec: 'SPEC-ENTREPRENEUR', seed: (Date.now() % 1_000_000) + 1, name: 'Silly Goose Inc.', tier: this.profile.tierUnlocked, mods: [], daily: null, slot });
+        if (info && info.phase !== 'gameOver' && info.phase !== 'victory') return void askConfirm(`Start a new run in this slot? "${info.name}" will be replaced once the new company is incorporated.`, 'Start new run').then((ok) => ok && go());
+        return go();
       }
       case 'daily': {
         const d = dailyConfig(localDate(new Date()));
@@ -218,8 +220,9 @@ export class Game {
       }
       case 'delete-slot': {
         const slot = arg as SlotId;
-        if (!confirm(`Delete the run in ${slot === 'daily' ? 'the daily slot' : 'slot ' + slot}? Progress already earned (reputation, records) is kept.`)) return;
-        return void saves.clear(slot).then(() => this.refreshSlots()).then(() => this.render());
+        return void askConfirm(`Delete the run in ${slot === 'daily' ? 'the daily slot' : 'slot ' + slot}? Progress already earned (reputation, records) is kept.`, 'Delete', true).then((ok) => {
+          if (ok) void saves.clear(slot).then(() => this.refreshSlots()).then(() => this.render());
+        });
       }
       case 'hq': this.hq = 'research'; return this.render();
       case 'hq-tab': this.hq = arg as HqTab; return this.render();
@@ -242,6 +245,14 @@ export class Game {
     }
     if (!run) return;
     switch (act) {
+      case 'note': {
+        return void askText(`Playtest note — floor ${run.company.floor}`, 'What did you notice? (balance, bugs, confusing bits, funny moments…)').then((text) => {
+          if (!text || !this.run) return;
+          this.profile = addNote(this.profile, this.run, text, localDate(new Date()));
+          void saves.saveProfile(serializeProfile(this.profile));
+          this.flash('Note saved. It goes into your next export.');
+        });
+      }
       case 'ride': return this.apply(R.enterFloor(run));
       case 'ack-incident': return this.apply(R.acknowledgeIncident(run));
       case 'start-battle': return this.startBattle();
@@ -260,7 +271,7 @@ export class Game {
       case 'elite-no': return this.apply(R.answerEliteOffer(run, false));
       case 'payday': this.sfx.play('payday'); return this.apply(R.settlePayday(run));
       case 'em-sell': return this.apply(R.emergencySellItem(run, arg));
-      case 'em-giveup': if (confirm('Declare bankruptcy? The run ends.')) this.apply(R.tryResolveEmergency(run, true)); return;
+      case 'em-giveup': return void askConfirm('Declare bankruptcy? The run ends.', 'Declare bankruptcy', true).then((ok) => ok && this.run && this.apply(R.tryResolveEmergency(this.run, true)));
       case 'em-retry': return this.apply(R.tryResolveEmergency(run));
       // management
       case 'unequip': return this.company((c) => unequip(c, arg), 'Unequipped.');
@@ -272,7 +283,7 @@ export class Game {
       case 'mastery': { const [id, ch] = arg.split('|'); return this.company((c) => resolveMastery(c, id!, ch!)); }
       case 'dismiss': {
         const emp = findEmployee(run.company, arg);
-        if (emp && confirm(`Dismiss ${emp.name}? Severance is paid and their gear returns to inventory.`)) this.company((c) => dismiss(c, arg), `${emp.name} was let go.`);
+        if (emp) void askConfirm(`Dismiss ${emp.name}? Severance is paid and their gear returns to inventory.`, 'Dismiss', true).then((ok) => ok && this.company((c) => dismiss(c, arg), `${emp.name} was let go.`));
         return;
       }
       case 'skill': return this.company((c) => buySkill(c, arg), 'Skill acquired.');
@@ -314,10 +325,30 @@ export class Game {
     const slots: Record<string, string | null> = {};
     for (const id of ['1', '2', '3', 'daily'] as SlotId[]) slots[id] = await saves.load(id);
     const bundle = JSON.stringify({ format: 'incorporated-bundle', version: 1, exported: localDate(new Date()), profile: serializeProfile(this.profile), slots });
+    const filename = `incorporated-backup-${localDate(new Date())}.json`;
+    // Hosted playtest build: the page's "downloads" capability; plain browsers: a normal download link.
+    const host = (window as unknown as { claude?: { use(n: string): Promise<{ save(o: { filename: string; data: string }): Promise<unknown> } | null> } }).claude;
+    if (host) {
+      try {
+        const dl = await host.use('downloads');
+        if (dl) {
+          await dl.save({ filename, data: bundle });
+          return this.flash('Exported. Send that file to Claude after your session.');
+        }
+      } catch {
+        /* declined or unavailable: fall through to copy */
+      }
+      try {
+        await navigator.clipboard.writeText(bundle);
+        return this.flash('Download unavailable here, so the backup was copied to your clipboard. Paste it into a message or a .json file.');
+      } catch {
+        return this.flash('Export could not be saved or copied in this view.');
+      }
+    }
     const url = URL.createObjectURL(new Blob([bundle], { type: 'application/json' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `incorporated-backup-${localDate(new Date())}.json`;
+    a.download = filename;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     this.flash('Exported. Keep that file somewhere safe.');
@@ -344,7 +375,7 @@ export class Game {
       }
       slots.push([id, t]);
     }
-    if (!confirm('Replace your profile and all run slots on this device with this backup?')) return;
+    if (!(await askConfirm('Replace your profile and all run slots on this device with this backup?', 'Replace everything', true))) return;
     for (const [id, t] of slots) {
       if (t) await saves.save(id, t);
       else await saves.clear(id);
@@ -495,7 +526,7 @@ export class Game {
       this.tab === 'personnel' ? personnel(run, manage) : this.tab === 'inventory' ? inventory(run, manage) : this.tab === 'corporate' ? corporate(run, manage) : this.tab === 'log' ? logView(run) : this.floorScreen(run);
     this.root.innerHTML = `
     <div class="win game">
-      <div class="titlebar">Incorporated.exe — ${esc(run.company.name)} <span class="tag-dim">internal build M6 · placeholder art</span><button class="tb-btn" data-act="menu" type="button">☰ Menu</button><button class="tb-btn" data-act="settings" type="button" aria-label="Settings">⚙</button></div>
+      <div class="titlebar">Incorporated.exe — ${esc(run.company.name)} <span class="tag-dim">playtest build M8 · placeholder art</span><button class="tb-btn" data-act="menu" type="button">☰ Menu</button><button class="tb-btn" data-act="settings" type="button" aria-label="Settings">⚙</button><button class="tb-btn" data-act="note" type="button" title="Write a playtest note">📝 Note</button></div>
       <div class="game-body">
         ${dashboard(run)}
         <section class="main">
@@ -523,7 +554,7 @@ export class Game {
           <button data-act="settings">⚙ Settings</button>
           <button data-act="lab">🧪 Combat Lab (internal)</button>
         </div>
-        <p class="dim small">Internal build (M7): placeholder stick figures and copy. Works offline once loaded. Everything saves on this device.</p>
+        <p class="dim small">Playtest build (M8): placeholder stick figures and copy. Works offline once loaded. Everything saves on this device.</p>
       </div>
       <div id="toast" class="toast" role="status">${esc(this.toast)}</div>
     </div>${this.settingsOpen ? settingsDialog(this.settings) : ''}`;

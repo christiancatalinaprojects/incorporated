@@ -15,6 +15,7 @@ const game = new Game(app, () => {
 void game.start();
 
 // Offline support (SAV-06): production builds register the generated service worker.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+// Inside a hosted frame (the playtest link) service workers aren't allowed, so don't try.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && window.top === window) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => undefined));
 }

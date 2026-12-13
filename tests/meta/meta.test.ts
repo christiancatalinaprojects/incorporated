@@ -206,3 +206,23 @@ describe('profile (idempotent reputation, research, achievements, records)', () 
     expect(deserializeProfile('nope').ok).toBe(false);
   });
 });
+
+describe('playtest data (M8)', () => {
+  it('logs each fight once and keeps notes with the run context', async () => {
+    const { addNote } = await import('../../src/sim/meta/profile');
+    let p = newProfile();
+    let run = R.newRun(quickStart('SPEC-ENTREPRENEUR', 12), 12, 1, { runId: 'pt', rules: buildRules({ tier: 1 }) });
+    for (let i = 0; i < 300 && run.phase !== 'gameOver'; i++) {
+      run = botStep(run, 'reasonable');
+      p = syncRun(p, run, 'd').profile;
+      p = syncRun(p, run, 'd').profile;
+    }
+    const fights = p.playtest!.fights;
+    expect(fights.length).toBe(run.completedEncounters.length);
+    expect(new Set(fights.map((f) => f.key)).size).toBe(fights.length);
+    p = addNote(p, run, '  boss felt unfair  ', 'd');
+    expect(p.playtest!.notes.at(-1)!.text).toBe('boss felt unfair');
+    expect(addNote(p, run, '   ', 'd')).toBe(p);
+    expect(validateProfile(p)).toEqual([]);
+  });
+});

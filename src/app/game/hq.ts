@@ -173,5 +173,7 @@ function data(p: Profile): string {
     <p>Export saves your profile (reputation, research, achievements, records, cosmetics) and all run slots into one file. Import replaces everything on this device after checking the file.</p>
     <button class="primary" data-act="export">⬇ Export profile and saves</button>
     <label class="import-btn"><span>⬆ Import from file</span><input type="file" id="import-file" accept=".json,application/json"></label>
-    <p class="dim small">Everything stays on this device. No accounts, no cloud. Profile has ${p.records.history.length} recent runs and ${p.research.length} research projects.</p></section></div>`;
+    <p class="dim small">Everything stays on this device. No accounts, no cloud. Profile has ${p.records.history.length} recent runs and ${p.research.length} research projects.</p></section>
+    <section class="wide"><h3>Playtest data</h3><p>${p.playtest?.fights.length ?? 0} fights logged · ${p.playtest?.notes.length ?? 0} notes. Use <strong>📝 Note</strong> during a run to jot anything down; it's all included in the export above.</p>
+    ${(p.playtest?.notes ?? []).slice(-8).reverse().map((n) => `<div class="small">F${n.floor} · ${esc(n.date)} — ${esc(n.text)}</div>`).join('')}</section></div>`;
 }
