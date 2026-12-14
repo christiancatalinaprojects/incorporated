@@ -17,6 +17,10 @@ export interface Settings {
   battleSpeed: 1 | 2 | 4;
   autoContinue: boolean;
   leaveCheck: boolean;
+  /** D-104: skip the elevator when it holds no decision (off by default). */
+  autoRide: boolean;
+  /** Frame-time meter in battles (testing aid). */
+  perfMeter: boolean;
 }
 
 const KEY = 'incorporated:settings:v1';
@@ -35,6 +39,8 @@ export function defaultSettings(): Settings {
     battleSpeed: 1,
     autoContinue: false,
     leaveCheck: true,
+    autoRide: false,
+    perfMeter: false,
   };
 }
 
@@ -56,6 +62,8 @@ export function loadSettings(): Settings {
       battleSpeed: raw.battleSpeed === 2 || raw.battleSpeed === 4 ? raw.battleSpeed : 1,
       autoContinue: raw.autoContinue === true,
       leaveCheck: raw.leaveCheck !== false,
+      autoRide: raw.autoRide === true,
+      perfMeter: raw.perfMeter === true,
     };
   } catch {
     return d;

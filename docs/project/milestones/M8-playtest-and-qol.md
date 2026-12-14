@@ -4,6 +4,7 @@
 |---|---|---|---|
 | Private playtest link, notes, fight log, export | Done (build 1, then build 2) | D-095, D-096, D-097 | meta.test.ts playtest test; viewer check, no errors |
 | QoL pass (HUD, battle, shop/gear, roster/help, run flow) | Done (build 2) | D-098 … D-101 | app/qol.test.ts; Playwright screenshots (desktop, phone); full suite 333 passed in 28 s |
+| Smoothness + engine layering (build 3) | Done | D-102 … D-105 | app/layers.test.ts; architecture tests; 347 passed; fight check 60 fps, draw 0.71 ms at 2× pixel density |
 | Baseline balance simulation | Done | Tuning input | m8/baseline-run-sim.txt (40 seeds × 6 starts, 86 s) |
 | Tuning round 1 | Waiting on the director's exported playtest file | D-096 target | — |
 

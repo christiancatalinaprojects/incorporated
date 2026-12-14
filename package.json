@@ -2,7 +2,7 @@
   "name": "incorporated",
   "version": "0.1.0",
   "private": true,
-  "description": "Incorporated \u2014 corporate management auto-battler roguelite (offline-first browser game)",
+  "description": "Incorporated — corporate management auto-battler roguelite (offline-first browser game)",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -23,6 +23,7 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "fast-check": "^3.23.2",
+    "happy-dom": "^15.11.7",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vite": "^5.4.21",

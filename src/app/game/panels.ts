@@ -15,6 +15,7 @@ import { canPromote, masteryReady, nextRank } from '../../sim/company/progressio
 import { severanceFor, strikeLabel } from '../../sim/company/discipline';
 import { incidentChanceBp } from '../../sim/run/events';
 import type { RunState } from '../../sim/run/run';
+import { suggestPick } from './helpers';
 import { badges, gearDelta, rarityRank, sortRoster, type GearSort, type RosterSort } from './qol';
 import { assetName, deptName, effectText, esc, gearName, masteryName, money, pct, persName, planName, policyName, rankName, skillName, specName, traitName, traitPolarity } from './fmt';
 
@@ -38,7 +39,7 @@ function employeeCard(c: Company, e: Employee, canManage: boolean): string {
     ${
       canManage && offers.length
         ? `<div class="offer"><strong>Level ${offers[0]!.level} — choose one:</strong>${offers[0]!.choices
-            .map((p, i) => `<button class="pick ${p.rarity}" data-act="level" data-arg="${e.id}|${offers[0]!.offerId}|${i}"><span class="rar">${p.rarity}</span> ${esc(p.label)}</button>`)
+            .map((p, i) => `<button class="pick ${p.rarity}${i === suggestPick(c, e, offers[0]!) ? ' suggested' : ''}" data-act="level" data-arg="${e.id}|${offers[0]!.offerId}|${i}"${i === suggestPick(c, e, offers[0]!) ? ' data-tip="Suggested: highest rarity that fits how this employee fights."' : ''}><span class="rar">${p.rarity}</span> ${i === suggestPick(c, e, offers[0]!) ? '★ ' : ''}${esc(p.label)}</button>`)
             .join('')}${offers.length > 1 ? `<span class="dim">+${offers.length - 1} more</span>` : ''}</div>`
         : ''
     }

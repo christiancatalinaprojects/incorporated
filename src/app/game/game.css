@@ -269,3 +269,34 @@ button[data-tip] { cursor: pointer; }
   .tabs button { min-width: 0; }
   .end-grid { grid-template-columns: 1fr; }
 }
+
+/* M8 smoothness pass (D-102…D-105) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.toasts { position: fixed; right: 14px; bottom: 74px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; max-width: min(420px, 90vw); }
+.toast-item { pointer-events: auto; cursor: pointer; background: #fffff0; color: #111; border: 1px solid #222; box-shadow: 3px 3px 0 rgba(0,0,0,0.35); padding: 7px 11px; font-size: 14px; animation: toast-in 160ms ease-out; }
+.toast-item.good { border-left: 6px solid #2b8a3e; }
+.toast-item.warn { border-left: 6px solid #d08a00; }
+.toast-item.bad { border-left: 6px solid #c92a2a; }
+.toast-item.info { border-left: 6px solid #1f3a6b; }
+.toast-item.out { opacity: 0; transform: translateX(16px); transition: opacity 200ms, transform 200ms; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.saved-badge { position: fixed; left: 50%; transform: translateX(-50%); bottom: 64px; z-index: 90; font-size: 12px; background: #1f3a6b; color: #fff; padding: 2px 8px; opacity: 0; transition: opacity 180ms; pointer-events: none; }
+.saved-badge.on { opacity: 0.9; }
+.t-enter { animation: screen-in 150ms ease-out; }
+@keyframes screen-in { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.reduced-motion .t-enter, .reduced-motion .toast-item { animation: none; }
+.reduced-motion .toast-item.out { transition: none; }
+@media (prefers-reduced-motion: reduce) { .t-enter, .toast-item { animation: none; } }
+.arena-wrap { position: relative; }
+.perf { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,0.7); color: #b2f2bb; font: 12px/1.3 ui-monospace, monospace; padding: 3px 6px; pointer-events: none; }
+.kbd-hint { min-width: 60px; }
+.helpers-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.helpers-bar:empty { display: none; }
+.pick.suggested { outline: 2px solid #1f5fbf; outline-offset: 1px; }
+@media (pointer: coarse) {
+  button, select, .tb-btn { min-height: 44px; }
+  .tabs button { min-height: 44px; }
+  input[type="checkbox"] { width: 22px; height: 22px; }
+  .st { padding: 6px 0; }
+  .toasts { bottom: 64px; }
+}

@@ -42,3 +42,23 @@ describe('simulation purity', () => {
     });
   }
 });
+
+describe('presentation layering (D-102, D-105)', () => {
+  const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  const files = (dir: string) => walk(dir);
+  it('screens are pure views: no DOM, storage or timers', () => {
+    for (const f of files('src/app/game/screens')) {
+      const src = strip(readFileSync(f, 'utf8'));
+      expect(/\bdocument\.|\bwindow\.|localStorage|indexedDB|setTimeout|addEventListener/.test(src), f).toBe(false);
+    }
+  });
+  it('core UI kit does not depend on the game or the simulation', () => {
+    for (const f of files('src/app/core')) expect(/from\s+['"]\.\.\/(game|\.\.\/sim)/.test(readFileSync(f, 'utf8')), f).toBe(false);
+  });
+  it('battle layers only read the battle: no stepping, no gameplay RNG', () => {
+    for (const f of [...files('src/app/battle/layers'), 'src/app/battle/fx.ts', 'src/app/battle/camera.ts', 'src/app/battle/interp.ts']) {
+      const src = strip(readFileSync(f, 'utf8'));
+      expect(/\.step\(|\.drainEvents\(|withStream|sfc32|Math\.random/.test(src), f).toBe(false);
+    }
+  });
+});
